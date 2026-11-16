@@ -26,7 +26,7 @@ Live page: https://antoinesjc.github.io/bubble-tea-island/events/
 
 ### Categories
 
-Networking · Business & Trade · Startup & Tech · Talks & Conferences · Social · Culture
+Networking · Business & Trade · Startup & Tech · Talks & Conferences · Social · Culture · Trade Shows (TWTC Hall 1 and Nangang Exhibition Center, added automatically)
 
 Featured events: tick **Featured** (Inbox column Q) on an approved event. It is pinned at the top of the list view and shown as a tile beside the month view until it has passed.
 
