@@ -34,17 +34,33 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(-
 .nav nav a{color:#4a4f54;text-decoration:none;padding:6px 0}
 .nav nav a:hover{color:var(--ink)}
 .nav .pill{margin-left:auto;min-height:42px}
-@media(max-width:860px){.nav .bar{border-radius:24px;padding:10px 14px}.nav nav{order:3;width:100%;overflow-x:auto;flex-wrap:nowrap;gap:16px}.nav nav a{flex:none}}
+.skip{position:absolute;left:-9999px;top:8px;z-index:20;background:#fff;padding:10px 16px;border-radius:8px}
+.skip:focus{left:16px}
+.nav nav .mob{display:none}
+.menu{display:none;margin-left:auto;width:44px;height:44px;border:0;border-radius:50%;background:#f3f3f3;color:var(--ink);cursor:pointer;align-items:center;justify-content:center}
+@media(max-width:900px){
+  .nav .bar{border-radius:24px;padding:8px 10px 8px 18px}
+  .menu{display:inline-flex}
+  .nav .bar>.pill{display:none}
+  .nav nav{display:none;order:3;width:100%;flex-direction:column;gap:0;padding:6px 8px 10px}
+  .nav nav a{padding:12px 4px;border-top:1px solid #eee;font-size:17px}
+  .nav.open nav{display:flex}
+  .nav nav .mob{display:block}
+}
 </style>
+<a class="skip" href="#week">Skip to this week's events</a>
 <div class="nav">
   <div class="bar">
     <a href="/" aria-label="Bubble Tea Island home"><img src="/img/logo.webp" alt="Bubble Tea Island" width="94" height="40"></a>
-    <nav aria-label="Main">
+    <button class="menu" type="button" aria-expanded="false" aria-controls="mainnav" aria-label="Open menu"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    <nav aria-label="Main" id="mainnav">
       <a href="/events/">Events in Taipei</a>
       <a href="#jobs">Jobs</a>
       <a href="#guides">Guides</a>
       <a href="#moving">Moving to Taipei</a>
       <a href="https://www.bubbleteaisland.com/about-us">About me</a>
+      <a href="#faq">FAQ</a>
+      <a class="mob" href="#newsletter">Newsletter</a>
     </nav>
     <a class="pill" href="#newsletter">Newsletter</a>
   </div>
@@ -70,8 +86,30 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(-
       <a class="pill big" href="#week">See what's on this week</a>
       <a class="pill big ghost" href="#moving">I'm moving to Taipei</a>
     </div>
+    <p class="small">Free to use. The events calendar is updated every week.</p>
   </div>
   <div class="photo" role="img" aria-label="Busy Taipei street with shop signs"></div>
+</section>
+
+<style>
+.hero p.small{margin:18px 0 0;font-size:14px;color:#666}
+.quick{padding:40px 0 56px}
+.quick .grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.qc{display:flex;gap:16px;align-items:flex-start;padding:22px;border:1px solid #e6e6e6;border-radius:12px;text-decoration:none;color:var(--ink);background:#fff}
+.qc:hover{border-color:var(--green);box-shadow:0 6px 18px rgba(0,0,0,.06)}
+.qc .ic{flex:none;width:48px;height:48px;border-radius:50%;background:var(--tint);display:grid;place-items:center;color:var(--green)}
+.qc b{display:block;font:600 17px Poppins,sans-serif;margin-bottom:2px}
+.qc span{font-size:15px;color:#555;font-weight:400}
+@media(max-width:1000px){.quick .grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.quick .grid{grid-template-columns:1fr}}
+</style>
+<section class="quick" aria-label="Where do you want to start?">
+  <div class="wrap grid">
+    <a class="qc" href="#week"><span class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span><span><b>Find an event</b><span>Meetups and mixers in Taipei this week</span></span></a>
+    <a class="qc" href="#jobs"><span class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5h6v2M3 12h18"/></svg></span><span><b>Look for a job</b><span>Roles open to foreigners, salary shown</span></span></a>
+    <a class="qc" href="#guides"><span class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h12v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5M8 7h6"/></svg></span><span><b>Read a guide</b><span>Visas, housing, apps and daily life</span></span></a>
+    <a class="qc" href="#moving"><span class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 16l8-3 4-8 2 1-2 7 6-2 2 2-18 6z"/></svg></span><span><b>Plan your move</b><span>Talk it through before you book flights</span></span></a>
+  </div>
 </section>
 
 <style>
@@ -88,6 +126,14 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(-
 .ev.more{background:var(--green);color:#fff;justify-content:space-between}
 .ev.more b{color:#fff;font-size:20px}
 .ev.more span{color:#e2eee5;font-weight:500}
+.ev .tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:auto;padding-top:8px}
+.ev .tag{font:500 12px Poppins,sans-serif;padding:3px 10px;border-radius:999px;background:#eef4ef;color:var(--green)}
+.ev .tag.free{background:var(--sand);color:var(--ink)}
+.ev.sk{min-height:190px;background:linear-gradient(90deg,#fff 0,#fbf3ea 50%,#fff 100%);background-size:200% 100%;animation:sk 1.2s linear infinite}
+@keyframes sk{to{background-position:-200% 0}}
+@media (prefers-reduced-motion:reduce){.ev.sk{animation:none}}
+.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
+.pill.line{background:transparent;box-shadow:inset 0 0 0 2px var(--green);color:var(--green)}
 @media(max-width:1000px){.events{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:560px){.events{grid-template-columns:1fr}}
 </style>
@@ -95,8 +141,12 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(-
   <div class="wrap">
     <div class="head"><h2><span class="g">What's on</span> in Taipei this week</h2><a href="/events/">Full calendar →</a></div>
     <p class="lede">Networking nights, chamber lunches, founder meetups and mixers for people who just arrived, checked by hand every week.</p>
-    <div class="events" id="events" aria-live="polite">
-      <a class="ev more" href="/events/"><b>See this week's events in Taipei</b><span>Open the calendar</span></a>
+    <div class="events" id="events" aria-live="polite" aria-busy="true">
+      <div class="ev sk"></div><div class="ev sk"></div><div class="ev sk"></div><div class="ev sk"></div>
+    </div>
+    <div class="actions">
+      <a class="pill" href="https://calendar.google.com/calendar/u/0?cid=MjY1MTY5NGE1ZTI5M2Y1NzQ0N2U1N2YzNTUwMGU4ZmJkZDA5YmNiZjNmYTkzNTEwZDIyM2U2M2MwZDc5OWJkOUBncm91cC5jYWxlbmRhci5nb29nbGUuY29t">Add the calendar to Google Calendar</a>
+      <a class="pill line" href="/events/">Suggest an event</a>
     </div>
   </div>
 </section>
@@ -129,7 +179,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(-
           <div class="job"><span><b>Backend Engineer (Go)</b><small>Taipei, remote two days a week</small></span><strong>NT$110k–150k</strong></div>
         </div>
         <span class="note">Sample listings until the job board opens.</span>
-        <p style="margin-top:18px"><a class="pill" href="#newsletter">Hiring? Post a role</a></p>
+        <p style="margin-top:18px;display:flex;gap:12px;flex-wrap:wrap"><a class="pill" href="#newsletter">Get new jobs by email</a><a class="pill line" href="https://www.bubbleteaisland.com/contactus">Hiring? Post a role</a></p>
       </div>
       <div class="block">
         <h2><span class="g">Why</span> this is different</h2>
@@ -145,6 +195,10 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(-
 .cta h2{color:#fff;margin-bottom:14px}
 .cta p{margin:0 0 26px;color:#e8f1ea;font-weight:400}
 .cta .pill{background:#f3efea}
+.ticks{list-style:none;margin:0 0 28px;padding:0;display:flex;flex-direction:column;gap:10px;font-weight:400;color:#fff}
+.ticks li{padding-left:30px;position:relative}
+.ticks li::before{content:"";position:absolute;left:0;top:6px;width:18px;height:18px;border-radius:50%;background:var(--sand) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23212529' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12l4 4 8-8'/%3E%3C/svg%3E") center/12px no-repeat}
+.ctaw .fine{font-size:13px;color:#666;font-weight:400;margin:0}
 .ctaw .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:stretch}
 .ctaw form{background:var(--tint);border-radius:6px;padding:48px 40px;display:flex;flex-direction:column;justify-content:center;gap:12px}
 .ctaw form h2{font-size:28px}
@@ -157,7 +211,12 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(-
   <div class="wrap">
     <div class="cta">
       <h2>Moving to Taipei?</h2>
-      <p>One conversation with someone who has actually been inside it is worth more than months of reading forums. Let's work out your visa route, your job search and your first month.</p>
+      <p>One conversation with someone who has actually been inside it is worth more than months of reading forums.</p>
+      <ul class="ticks">
+        <li>Which visa or permit fits your situation</li>
+        <li>How to look for work, and what salaries to expect</li>
+        <li>Housing, bank, phone and health insurance in your first month</li>
+      </ul>
       <a class="pill big" href="https://www.bubbleteaisland.com/contactus">Book a call</a>
     </div>
     <form id="newsletter">
@@ -165,7 +224,8 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(-
       <p style="margin:0 0 8px;font-weight:400">Twice a month: the best upcoming events, who is hiring, and what changed for foreigners in Taiwan.</p>
       <label for="email">Your email</label>
       <input id="email" type="email" placeholder="you@example.com" required>
-      <button class="pill big" type="submit">Subscribe</button>
+      <button class="pill big" type="submit">Subscribe for free</button>
+      <p class="fine">Free, twice a month. Unsubscribe anytime. Sent through Substack.</p>
       <div id="ok" role="status"></div>
     </form>
   </div>
@@ -198,6 +258,34 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(-
 </section>
 
 <style>
+#faq{padding:24px 0 80px}
+#faq .wrap{display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr);gap:56px;align-items:start}
+#faq details{border-bottom:1px solid #e5e5e5}
+#faq summary{list-style:none;cursor:pointer;padding:20px 40px 20px 0;font:600 18px/1.4 Poppins,sans-serif;position:relative}
+#faq summary::-webkit-details-marker{display:none}
+#faq summary::after{content:"+";position:absolute;right:6px;top:16px;font:400 26px Poppins,sans-serif;color:var(--green)}
+#faq details[open] summary::after{content:"–"}
+#faq details p{margin:0 0 20px;font-weight:400;max-width:44em}
+@media(max-width:900px){#faq .wrap{grid-template-columns:1fr;gap:16px}}
+</style>
+<section id="faq">
+  <div class="wrap">
+    <div>
+      <h2><span class="g">Questions</span> people ask</h2>
+      <p class="lede" style="margin-top:12px">Can't find your answer? <a href="https://www.bubbleteaisland.com/contactus">Send me a message</a>.</p>
+    </div>
+    <div>
+      <details open><summary>Is the events calendar free?</summary><p>Yes. Browse it here or add it to your Google Calendar, no sign-up needed. Each event links to the organiser, so you register and pay (if anything) directly with them.</p></details>
+      <details><summary>How are the events chosen?</summary><p>I check them by hand every week: chamber of commerce events, startup and tech meetups, mixers and cultural events that work for people who don't speak Mandarin, or who are still learning.</p></details>
+      <details><summary>I organise events in Taipei. Can I add mine?</summary><p>Yes. Use "Suggest an event" on the calendar page. Featured spots, pinned at the top of the calendar and included in the newsletter, are also available.</p></details>
+      <details><summary>Do I need to speak Mandarin to live in Taipei?</summary><p>No, many people get by in English, especially in central Taipei. Basic Mandarin makes daily life much easier, though. If you want to start, <a href="https://www.mandarinzest.com">Mandarin Zest</a> is a good place.</p></details>
+      <details><summary>Can you help with my visa or work permit?</summary><p>On a call I can walk you through the main routes, like the Gold Card, an employer-sponsored work permit or the digital nomad visa, and what each needs from you. For formal legal advice on your case, use a licensed immigration lawyer.</p></details>
+      <details><summary>When will the job board open?</summary><p>Soon. Subscribe to the Taiwan Career Brief and you'll get the first listings by email. Employers can already get in touch to post a role.</p></details>
+    </div>
+  </div>
+</section>
+
+<style>
 .refs{background:var(--tint);padding:56px 0 64px;text-align:center}
 .refs h2{font-size:28px;margin-bottom:28px}
 .logos{display:flex;justify-content:center;align-items:center;gap:56px;flex-wrap:wrap}
@@ -221,9 +309,29 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(-
   </div>
 </section>
 
-<footer class="wrap" style="display:flex;gap:20px;flex-wrap:wrap;align-items:center;justify-content:space-between;padding-top:32px;padding-bottom:32px;font-size:14px;font-weight:400">
-  <img src="/img/logo.webp" alt="Bubble Tea Island" width="94" height="40" style="height:40px;width:auto">
-  <span>Events, jobs and guides for internationals in Taipei.</span>
+<style>
+footer{background:#2b2f33;color:#d9dcdf;font-weight:400;font-size:15px}
+footer .cols{display:grid;grid-template-columns:minmax(0,1.4fr) repeat(3,minmax(0,1fr));gap:40px;padding:56px 24px 40px}
+footer h3{color:#fff;font:600 15px Poppins,sans-serif;margin-bottom:12px}
+footer ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+footer a{color:#d9dcdf;text-decoration:none}
+footer a:hover{color:#fff;text-decoration:underline}
+footer .logo{background:#fff;border-radius:999px;padding:8px 18px;display:inline-block;margin-bottom:14px}
+footer .base{border-top:1px solid #444a50;padding:18px 24px;font-size:13px;color:#a7adb3}
+@media(max-width:900px){footer .cols{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){footer .cols{grid-template-columns:1fr}}
+</style>
+<footer>
+  <div class="wrap cols">
+    <div>
+      <span class="logo"><img src="/img/logo.webp" alt="Bubble Tea Island" width="94" height="40" style="height:36px;width:auto;display:block"></span>
+      <p style="margin:0;max-width:24em">Events, jobs and honest guides for internationals in Taipei, by Antoine.</p>
+    </div>
+    <div><h3>Explore</h3><ul><li><a href="/events/">Events in Taipei</a></li><li><a href="#jobs">Jobs</a></li><li><a href="https://www.bubbleteaisland.com/blog/blog-1">Guides</a></li><li><a href="#moving">Moving to Taipei</a></li></ul></div>
+    <div><h3>About</h3><ul><li><a href="https://www.bubbleteaisland.com/about-us">About me</a></li><li><a href="https://www.bubbleteaisland.com/contactus">Contact</a></li><li><a href="#faq">FAQ</a></li><li><a href="https://polylocal.eu">Polylocal</a></li></ul></div>
+    <div><h3>Follow</h3><ul><li><a href="https://workingtaiwan.substack.com">Newsletter</a></li><li><a href="https://www.instagram.com/thebubbleteaisland/">Instagram</a></li><li><a href="https://www.linkedin.com/in/antoinecollard/">LinkedIn</a></li><li><a href="https://www.mandarinzest.com">Learn Mandarin</a></li></ul></div>
+  </div>
+  <div class="wrap base">© 2026 Bubble Tea Island</div>
 </footer>
 
 <script>
@@ -236,16 +344,21 @@ const now=new Date(new Date().toLocaleString('en-US',{timeZone:'Asia/Taipei'}));
 const today=`${now.getFullYear()}-${pad(now.getMonth()+1)}-${pad(now.getDate())}`;
 const nice=iso=>{const[a,b,c]=iso.split('-').map(Number);return new Date(a,b-1,c).toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short'})};
 const box=document.getElementById('events');
-const more='<a class="ev more" href="/events/"><b>See every event and subscribe in Google Calendar</b><span>Open the calendar →</span></a>';
+const more='<a class="ev more" href="/events/"><b>See every event this month, by day or by category</b><span>Open the full calendar →</span></a>';
 fetch(CSV+'&t='+Date.now()).then(r=>r.text()).then(text=>{
   const rows=parseCSV(text);const h=rows.shift().map(s=>s.trim());const ix=k=>h.indexOf(k);
   const ev=rows.filter(r=>r[ix('Title')]).map(r=>({date:r[ix('Date')],end:r[ix('End date')]||r[ix('Date')],start:r[ix('Start')],title:r[ix('Title')],venue:r[ix('Venue')],price:r[ix('Price')],link:r[ix('Link')],cat:r[ix('Category')],feat:String(r[ix('Featured')]).toUpperCase()=='TRUE'}))
     .filter(e=>/^\d{4}-\d{2}-\d{2}$/.test(e.date)&&e.end>=today&&e.cat!=='Trade Shows')
     .sort((a,b)=>(b.feat-a.feat)||a.date.localeCompare(b.date)||(a.start||'').localeCompare(b.start||''))
     .slice(0,3).sort((a,b)=>a.date.localeCompare(b.date));
-  box.innerHTML=ev.map(e=>`<a class="ev" href="${esc(/^https?:/.test(e.link)?e.link:'/events/')}"><span class="when">${esc(nice(e.date))}${e.start?', '+esc(e.start):''}</span><b>${esc(e.title)}</b><span>${esc(e.venue)}${e.price?'. '+esc(e.price):''}</span></a>`).join('')+more;
-}).catch(()=>{box.innerHTML=more});
-document.getElementById('newsletter').addEventListener('submit',e=>{e.preventDefault();document.getElementById('ok').textContent='Thanks. The signup will connect to Substack before launch.';});
+  box.innerHTML=ev.map(e=>{const free=/^free/i.test(e.price||'');return `<a class="ev" href="${esc(/^https?:/.test(e.link)?e.link:'/events/')}"><span class="when">${esc(nice(e.date))}${e.start?', '+esc(e.start):''}</span><b>${esc(e.title)}</b><span>${esc(e.venue)}${e.price&&!free?'. '+esc(e.price):''}</span><span class="tags">${e.cat?`<span class="tag">${esc(e.cat)}</span>`:''}${free?'<span class="tag free">Free</span>':''}</span></a>`}).join('')+more;
+  box.removeAttribute('aria-busy');
+}).catch(()=>{box.innerHTML=more;box.removeAttribute('aria-busy')});
+// mobile menu
+const navw=document.querySelector('.nav'),mb=document.querySelector('.menu');
+mb.addEventListener('click',()=>{const o=navw.classList.toggle('open');mb.setAttribute('aria-expanded',o);mb.setAttribute('aria-label',o?'Close menu':'Open menu')});
+navw.querySelectorAll('nav a').forEach(a=>a.addEventListener('click',()=>{navw.classList.remove('open');mb.setAttribute('aria-expanded','false')}));
+document.getElementById('newsletter').addEventListener('submit',e=>{e.preventDefault();const m=document.getElementById('email').value.trim();window.open('https://workingtaiwan.substack.com/subscribe?email='+encodeURIComponent(m),'_blank','noopener');document.getElementById('ok').textContent='Almost done: confirm your subscription in the Substack tab that just opened.';});
 }
 </script>
 </body>
