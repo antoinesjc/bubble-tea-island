@@ -10,15 +10,17 @@
     "run_worker_first": true
   },
   // Zero Trust team that guards /admin (not a secret)
-  "vars": { "ACCESS_TEAM_DOMAIN": "wandering-disk-373c.cloudflareaccess.com" },
+  "vars": { "ACCESS_TEAM_DOMAIN": "wandering-disk-373c.cloudflareaccess.com", "CANONICAL_HOST": "www.bubbleteaisland.com" },
   // Contact form messages are stored here (Cloudflare dashboard > D1 > bti-contact)
   "d1_databases": [
     { "binding": "DB", "database_name": "bti-contact", "database_id": "251dd146-99fa-427a-991f-4a9cd52e68db" }
   ],
   // Images copied from the old Odoo site, served at their old /web/image and /unsplash addresses
   "kv_namespaces": [ { "binding": "MEDIA", "id": "e1489d6b20d7457f91ef71937a2ff6f9" } ],
-  // Preview address while the main domain still runs on Odoo
+  // www is the main address; the bare domain and the old preview address redirect to it
   "routes": [
+    { "pattern": "www.bubbleteaisland.com", "custom_domain": true },
+    { "pattern": "bubbleteaisland.com", "custom_domain": true },
     { "pattern": "new.bubbleteaisland.com", "custom_domain": true }
   ]
 }
