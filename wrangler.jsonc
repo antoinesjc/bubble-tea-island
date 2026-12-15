@@ -8,6 +8,8 @@
     "binding": "ASSETS",
     "run_worker_first": ["/api/*", "/admin", "/admin/*"]
   },
+  // Zero Trust team that guards /admin (not a secret)
+  "vars": { "ACCESS_TEAM_DOMAIN": "wandering-disk-373c.cloudflareaccess.com" },
   // Contact form messages are stored here (Cloudflare dashboard > D1 > bti-contact)
   "d1_databases": [
     { "binding": "DB", "database_name": "bti-contact", "database_id": "251dd146-99fa-427a-991f-4a9cd52e68db" }

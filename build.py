@@ -35,6 +35,7 @@ PAGES = {
     "moving.html": "moving-to-taipei/index.html",
     "about.html": "about/index.html",
     "contact.html": "contact/index.html",
+    "privacy.html": "privacy/index.html",
 }
 CATS = {"moving": "Moving and visas", "work": "Work and career", "study": "Study and Mandarin", "life": "Daily life"}
 START_HERE = ["taiwan-digital-nomad-visa-a-great-way-to-stay-longer-in-taiwan",
@@ -181,7 +182,7 @@ for f in OUT.rglob("*.html"):
     if s2 != s: f.write_text(s2)
 
 # ---------- sitemap (guides hidden from menus stay findable by search engines on the old blog for now) ----------
-urls = ["/", "/events/", "/jobs/", "/guides/", "/moving-to-taipei/", "/about/", "/contact/"] + [g["url"] for g in guides]
+urls = ["/", "/events/", "/jobs/", "/guides/", "/moving-to-taipei/", "/about/", "/contact/", "/privacy/"] + [g["url"] for g in guides]
 (OUT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
     + "".join(f"  <url><loc>{SITE}{u}</loc></url>\n" for u in urls) + "</urlset>\n")
 print("done")
