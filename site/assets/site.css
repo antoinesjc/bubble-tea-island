@@ -47,7 +47,8 @@ footer .base{border-top:1px solid #444a50;padding:18px 24px;font-size:13px;color
 
 .nav nav a[aria-current=page]{color:var(--green);font-weight:500}
 .pagehead{position:relative;margin-top:-76px;padding:170px 0 90px;color:#fff;background:#333 center/cover no-repeat}
-.pagehead::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(20,24,22,.78),rgba(20,24,22,.25))}
+.pagehead::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(14,18,16,.86) 0%,rgba(14,18,16,.66) 50%,rgba(14,18,16,.42) 100%),linear-gradient(0deg,rgba(14,18,16,.35),rgba(14,18,16,0) 40%)}
+.pagehead h1,.pagehead p{text-shadow:0 1px 12px rgba(0,0,0,.35)}
 .pagehead .wrap{position:relative}
 .pagehead h1{color:#fff;font-size:clamp(34px,4.4vw,54px);max-width:14em}
 .pagehead h1 em{color:var(--sand)}

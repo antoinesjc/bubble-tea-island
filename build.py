@@ -20,6 +20,7 @@ PAGES = {
     "guides.html": "guides/index.html",
     "moving.html": "moving-to-taipei/index.html",
     "about.html": "about/index.html",
+    "contact.html": "contact/index.html",
 }
 
 layout = (T / "layout.html").read_text()

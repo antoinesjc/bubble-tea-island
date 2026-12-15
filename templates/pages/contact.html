@@ -1,0 +1,142 @@
+title: Contact and consultations · Bubble Tea Island
+desc: Book a consultation about moving to or working in Taipei, or send Bubble Tea Island a message about events, jobs, guides or partnerships.
+key: contact
+---
+<style>
+.chead{padding-top:150px;padding-bottom:40px;margin-top:-76px}
+.chead h1{font-size:clamp(34px,4vw,50px);max-width:14em}
+.chead h1 em{color:var(--green)}
+.chead p{font-size:18px;font-weight:400;max-width:36em;margin:18px 0 0}
+.book{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:40px;align-items:start}
+.book .info{background:var(--green);color:#fff;border-radius:14px;padding:40px}
+.book .info h2{color:#fff;margin-bottom:10px}
+.book .info p{color:#e3eee6;font-weight:400;margin:0 0 18px}
+.book .info ul{list-style:none;margin:0 0 24px;padding:0;display:flex;flex-direction:column;gap:12px;font-weight:400}
+.book .info li{padding-left:28px;position:relative}
+.book .info li::before{content:"";position:absolute;left:0;top:6px;width:16px;height:16px;border-radius:50%;background:var(--sand)}
+.book .info .meta{display:flex;gap:10px;flex-wrap:wrap}
+.book .info .meta span{background:rgba(255,255,255,.14);border-radius:999px;padding:6px 14px;font:500 14px Poppins,sans-serif}
+.slot{background:#fff;border:1px solid #e6e6e6;border-radius:14px;min-height:420px;overflow:hidden}
+.slot iframe{display:block;width:100%;height:640px;border:0}
+.slot .pend{padding:40px;display:flex;flex-direction:column;gap:14px;justify-content:center;min-height:420px}
+.slot .pend h3{font:700 22px Poppins,sans-serif}
+.slot .pend p{margin:0;font-weight:400;color:#555}
+.slot .pend .pill{align-self:start}
+@media(max-width:900px){.chead{margin-top:0;padding-top:48px}.book{grid-template-columns:1fr}.book .info,.slot .pend{padding:28px 22px}}
+</style>
+<div class="wrap chead">
+  <h1>Talk to <em>Bubble Tea Island</em>.</h1>
+  <p>Book a consultation about your move, or send us a message about events, jobs, guides or working together. We reply within two business days.</p>
+</div>
+
+<section class="sec" id="book" style="padding-top:16px">
+  <div class="wrap book">
+    <div class="info">
+      <h2>Book a consultation</h2>
+      <p>A one-to-one video call about your situation, with practical next steps afterwards.</p>
+      <ul>
+        <li>Which visa or permit route fits you: Gold Card, employer permit, digital nomad visa or study</li>
+        <li>Your job search, salary expectations and how hiring works in Taiwan</li>
+        <li>Your first month: housing, bank, phone, health insurance</li>
+        <li>Building a network in Taipei, in English or Mandarin</li>
+      </ul>
+      <div class="meta"><span>60 minutes</span><span>Video call</span><span>English, French, Spanish or Mandarin</span></div>
+    </div>
+    <div class="slot" id="slot">
+      <div class="pend">
+        <h3>Request a time</h3>
+        <p>Tell us a bit about your situation and when suits you. We'll reply with a time and a calendar invite.</p>
+        <a class="pill big" href="#message" id="reqbtn">Request a consultation</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.msg{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:40px;align-items:start}
+.msg .side p{font-weight:400;margin:12px 0 0}
+.msg .side ul{list-style:none;margin:24px 0 0;padding:0;display:flex;flex-direction:column;gap:14px}
+.msg .side li b{display:block;font:600 16px Poppins,sans-serif}
+.msg .side li span{font-weight:400;color:#555;font-size:15px}
+.msg .side a{font-weight:500}
+form.cf{background:#fff;border-radius:14px;padding:36px;display:grid;grid-template-columns:1fr 1fr;gap:16px}
+form.cf .full{grid-column:1/-1}
+form.cf label{display:block;font:500 15px Poppins,sans-serif;margin-bottom:6px}
+form.cf input,form.cf select,form.cf textarea{width:100%;border:1px solid #d6d6d6;border-radius:10px;padding:12px 14px;font:400 16px Roboto,sans-serif;background:#fff;color:var(--ink)}
+form.cf input,form.cf select{min-height:50px}
+form.cf textarea{min-height:150px;resize:vertical}
+form.cf input:focus,form.cf select:focus,form.cf textarea:focus{outline:2px solid var(--green);outline-offset:1px;border-color:var(--green)}
+form.cf .hp{position:absolute;left:-9999px}
+form.cf .when[hidden]{display:none}
+form.cf .row{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+form.cf .fine{font-size:13px;color:#777;font-weight:400;margin:0}
+#cfstatus{font:500 15px Poppins,sans-serif;min-height:22px}
+#cfstatus.ok{color:var(--green)}
+#cfstatus.err{color:#b3261e}
+@media(max-width:900px){.msg{grid-template-columns:1fr}form.cf{grid-template-columns:1fr;padding:24px 20px}}
+</style>
+<section class="sec tint" id="message">
+  <div class="wrap msg">
+    <div class="side">
+      <h2><span class="g">Send</span> a message</h2>
+      <p>Pick a topic so your message reaches the right place.</p>
+      <ul>
+        <li><b>Organising an event?</b><span>Send the link and date and we'll consider it for the calendar.</span></li>
+        <li><b>Hiring in Taiwan?</b><span>Tell us about the role. Listings stay up for 30 days.</span></li>
+        <li><b>Partnerships</b><span>Chambers, schools, relocation and community organisations: let's talk referrals and co-hosted events.</span></li>
+        <li><b>Follow us</b><span><a href="https://www.instagram.com/thebubbleteaisland/">Instagram</a> · <a href="https://www.linkedin.com/in/antoinecollard/">LinkedIn</a> · <a href="https://workingtaiwan.substack.com">Newsletter</a></span></li>
+      </ul>
+    </div>
+    <form class="cf" id="cf" novalidate>
+      <div><label for="cf-name">Name</label><input id="cf-name" name="name" autocomplete="name" required></div>
+      <div><label for="cf-email">Email</label><input id="cf-email" name="email" type="email" autocomplete="email" required></div>
+      <div class="full"><label for="cf-topic">What's it about?</label>
+        <select id="cf-topic" name="topic">
+          <option value="consult">Consultation request</option>
+          <option value="move">Help with my move to Taipei</option>
+          <option value="event">Suggest an event</option>
+          <option value="job">Post a job</option>
+          <option value="guide">Suggest a guide topic</option>
+          <option value="partner">Partnership</option>
+          <option value="other" selected>Something else</option>
+        </select></div>
+      <div class="full when" id="cf-when-wrap"><label for="cf-when">When suits you? Your time zone and a few options</label><input id="cf-when" name="when" placeholder="For example: weekday evenings, Taipei time"></div>
+      <div class="full"><label for="cf-msg">Message</label><textarea id="cf-msg" name="message" required placeholder="Where you are now, what you're planning, and what you'd like help with"></textarea></div>
+      <div class="hp" aria-hidden="true"><label for="cf-web">Website</label><input id="cf-web" name="website" tabindex="-1" autocomplete="off"></div>
+      <div class="full row"><button class="pill big" type="submit" id="cf-send">Send message</button><p class="fine">We only use your details to reply to you.</p></div>
+      <div class="full" id="cfstatus" role="status" aria-live="polite"></div>
+    </form>
+  </div>
+</section>
+
+<script>
+{
+// Paste the Google Calendar booking page link here once it exists, and the booking page appears on this page.
+const BOOKING_URL = '';
+const slot=document.getElementById('slot'), topic=document.getElementById('cf-topic'), when=document.getElementById('cf-when-wrap');
+if (BOOKING_URL) slot.innerHTML='<iframe src="'+BOOKING_URL+'?gv=true" title="Book a consultation" loading="lazy"></iframe>';
+const syncWhen=()=>{when.hidden=topic.value!=='consult'};
+const t=new URLSearchParams(location.search).get('topic');
+if (t && topic.querySelector('option[value="'+t+'"]')) topic.value=t;
+syncWhen(); topic.addEventListener('change',syncWhen);
+document.getElementById('reqbtn').addEventListener('click',()=>{topic.value='consult';syncWhen();setTimeout(()=>document.getElementById('cf-name').focus(),400)});
+const f=document.getElementById('cf'), st=document.getElementById('cfstatus'), btn=document.getElementById('cf-send');
+f.addEventListener('submit',async e=>{
+  e.preventDefault(); st.className=''; st.textContent='';
+  const d=Object.fromEntries(new FormData(f));
+  if(!d.name.trim()||!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.email.trim())||d.message.trim().length<5){st.className='err';st.textContent='Add your name, a valid email address and a short message, then send again.';return}
+  const label=topic.options[topic.selectedIndex].text;
+  const body={name:d.name,email:d.email,website:d.website,kind:d.topic,topic:label,page:location.pathname+location.search,message:(d.topic==='consult'&&d.when?'Availability: '+d.when+'\n\n':'')+d.message};
+  btn.disabled=true; btn.textContent='Sending…';
+  try{
+    const r=await fetch('/api/contact',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(body)});
+    const j=await r.json().catch(()=>({}));
+    if(!r.ok||!j.ok) throw new Error(j.error||'');
+    f.reset(); topic.value='other'; syncWhen();
+    st.className='ok'; st.textContent='Message sent. We\'ll reply by email within two business days.';
+  }catch(err){
+    st.className='err'; st.textContent=(err.message||'Your message could not be sent.')+' Please try again in a moment.';
+  }finally{btn.disabled=false;btn.textContent='Send message'}
+});
+}
+</script>
