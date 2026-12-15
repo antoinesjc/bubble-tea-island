@@ -46,7 +46,7 @@ For this path, bring:
 
 Everything above is about cars. Scooters are a separate question, and for most people living here, a more relevant one.
 
-![A rider on a scooter in a Taiwanese street](https://www.bubbleteaisland.com/unsplash/p4M4FF9bfEo/2479/taiwan%20scooters.jpg)
+![A rider on a scooter in a Taiwanese street](/unsplash/p4M4FF9bfEo/2479/taiwan%20scooters.jpg)
 
 Renting a scooter requires a Taiwanese scooter licence. Cities enforce that strictly; rural rental shops are often more relaxed about it, but you're still riding without the right licence.
 

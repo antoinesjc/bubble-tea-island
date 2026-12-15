@@ -12,7 +12,7 @@ Every year, the same question comes in: "I want to work in Taiwan. Where do I ev
 
 Most people do this in the wrong order. They polish a CV and start applying before checking whether they can legally work here.
 
-![A passport and visa documents](https://www.bubbleteaisland.com/unsplash/LPdaW746WAw/2273/visa.jpg)
+![A passport and visa documents](/unsplash/LPdaW746WAw/2273/visa.jpg)
 
 Unless you already have residency through marriage or family, the standard route is a company sponsoring your work permit. That generally means **a bachelor's degree plus two years of relevant experience, or a master's degree on its own**. That single requirement quietly filters out a lot of people who assumed the market was more open.
 
@@ -38,11 +38,11 @@ Our [job board](/jobs/) collects roles open to foreigners, with salaries and per
 
 ## Step 3: take networking seriously, not as a fallback
 
-![A business meeting in Taiwan](https://www.bubbleteaisland.com/unsplash/EuFxUs8SORM/2265/taiwan%20business.jpg)
+![A business meeting in Taiwan](/unsplash/EuFxUs8SORM/2265/taiwan%20business.jpg)
 
 In Taiwan, relationships tend to open doors before CVs do. Our full guide to [where to start networking](/guides/networking-in-taiwan-where-to-start-and-where-to-go/) goes deeper, but the short version is: show up in person, follow up after every conversation, and treat every event as a long game rather than a transaction.
 
-If you're already in Taipei, check the [events calendar](/events/). Chambers of commerce are underrated: they exist specifically to connect people, and membership often costs less than a month's rent.
+If you're already in Taipei, check the [events calendar](/events/), and browse our [Taiwan organisations directory](/taiwan-organisations-directory/) for chambers and professional groups worth joining. Chambers of commerce are underrated: they exist specifically to connect people, and membership often costs less than a month's rent.
 
 ## Step 4: get real about salary before you fall for an offer
 
@@ -57,7 +57,7 @@ This is the variable that changes everything about your search.
 
 Studying Chinese isn't the right call for everyone (see [when it's worth it, and when it's not](/guides/studying-chinese-in-taiwan-when-it-s-worth-it-and-when-it-s-not/)), but if you want a long career here rather than a two-year stint, it's the single highest-return investment you can make.
 
-![Chinese characters on a sign](https://www.bubbleteaisland.com/unsplash/sHcsEun6TSE/2267/chinese%20characters.jpg)
+![Chinese characters on a sign](/unsplash/sHcsEun6TSE/2267/chinese%20characters.jpg)
 
 ## Step 6: understand the hiring rhythm
 

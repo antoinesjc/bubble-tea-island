@@ -49,7 +49,7 @@ Pretty standard for digital nomad visas worldwide.
 
 ## Income requirements: why Taiwan stands out
 
-![Taiwan](https://www.bubbleteaisland.com/unsplash/lAgwos_WCIs/1411/Taiwan.jpg)
+![Taiwan](/unsplash/lAgwos_WCIs/1411/Taiwan.jpg)
 
 The income requirement depends on your age:
 
@@ -81,7 +81,7 @@ Something you only appreciate after slow travelling for a while: you can join a 
 
 ## Why Taiwan is a great base for remote workers
 
-![Taiwan](https://www.bubbleteaisland.com/unsplash/PNUxS6kiycM/1416/taiwan.jpg)
+![Taiwan](/unsplash/PNUxS6kiycM/1416/taiwan.jpg)
 
 Taiwan doesn't get as much attention as Thailand or Bali, but it should.
 

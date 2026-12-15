@@ -16,7 +16,7 @@ What makes them so useful is how much everyday admin they absorb. Staff are trai
 
 ## 7-Eleven: the one on every corner
 
-![People walking past a 7-Eleven in Taiwan](https://www.bubbleteaisland.com/unsplash/o948HzUm7hQ/2416/711.jpg)
+![People walking past a 7-Eleven in Taiwan](/unsplash/o948HzUm7hQ/2416/711.jpg)
 
 7-Eleven, run locally by Uni-President, is the biggest chain by a wide margin, with around **7,000 stores**. You'll default to it simply because it's everywhere. It also leans hardest into shop-in-shop formats: bookstore counters, draft beer corners and confectionery counters, sometimes all in one store.
 

@@ -19,13 +19,14 @@ A guide's URL is /guides/<file name without the trailing -NN>/.
 Run:  python3 build.py
 """
 import html, json, math, re
+from urllib.parse import quote
 from datetime import date
 from pathlib import Path
 
 ROOT = Path(__file__).parent
 T = ROOT / "templates"
 OUT = ROOT / "site"
-SITE = "https://new.bubbleteaisland.com"
+SITE = "https://www.bubbleteaisland.com"
 
 PAGES = {
     "home.html": "index.html",
@@ -36,6 +37,8 @@ PAGES = {
     "about.html": "about/index.html",
     "contact.html": "contact/index.html",
     "privacy.html": "privacy/index.html",
+    "directory.html": "taiwan-organisations-directory/index.html",
+    "404.html": "404.html",
 }
 CATS = {"moving": "Moving and visas", "work": "Work and career", "study": "Study and Mandarin", "life": "Daily life"}
 START_HERE = ["taiwan-digital-nomad-visa-a-great-way-to-stay-longer-in-taiwan",
@@ -74,7 +77,6 @@ def md(text):
         elif re.match(r"!\[", first):
             m = re.match(r'!\[([^\]]*)\]\((\S+)(?:\s+"([^"]*)")?\)', first)
             alt, src, cap = m.group(1), m.group(2), m.group(3)
-            if src.startswith("/web/") or src.startswith("/unsplash/"): src = ODOO + src
             fig = f'<img src="{esc(src)}" alt="{esc(alt)}" loading="lazy">'
             out.append(f"<figure>{fig}" + (f"<figcaption>{inline(cap)}</figcaption>" if cap else "") + "</figure>")
         elif re.match(r"!(tip|note|warn) ", first):
@@ -112,7 +114,7 @@ for f in sorted((ROOT / "content/guides").glob("*.md")):
         else: meta[k] = v
     odoo_slug = f.stem
     slug = re.sub(r"-\d+$", "", odoo_slug)
-    cover = ODOO + "/web/image/" + posts[odoo_slug][3] if odoo_slug in posts else ""
+    cover = "/web/image/" + posts[odoo_slug][3] if odoo_slug in posts else ""
     html_body, toc = md(body)
     words = len(re.sub(r"<[^>]+>", " ", html_body).split())
     guides.append(dict(meta, slug=slug, odoo=odoo_slug, short=short, body=html_body, toc=toc,
@@ -178,7 +180,7 @@ def new_tab(m):
     return tag[:-1] + ' target="_blank" rel="noopener">'
 for f in OUT.rglob("*.html"):
     s = f.read_text()
-    s2 = re.sub(r'<a\b[^>]*\bhref="https?://(?!new\.bubbleteaisland\.com)[^"]*"[^>]*>', new_tab, s)
+    s2 = re.sub(r'<a\b[^>]*\bhref="https?://(?!(?:new|www)\.bubbleteaisland\.com)[^"]*"[^>]*>', new_tab, s)
     if s2 != s: f.write_text(s2)
 
 
@@ -192,7 +194,7 @@ leg_page = re.sub(r'<a\b[^>]*\bhref="https?://(?!(?:new|www)\.bubbleteaisland\.c
 print("built worker/legacy_template.js")
 
 # ---------- sitemap (guides hidden from menus stay findable by search engines on the old blog for now) ----------
-urls = ["/", "/events/", "/jobs/", "/guides/", "/moving-to-taipei/", "/about/", "/contact/", "/privacy/"] + [g["url"] for g in guides]
+urls = ["/", "/events/", "/jobs/", "/guides/", "/moving-to-taipei/", "/about/", "/contact/", "/privacy/", "/taiwan-organisations-directory/"] + [g["url"] for g in guides] + ["/guides/" + quote(s) + "/" for s in json.loads((ROOT / "content/legacy_slugs.json").read_text())]
 (OUT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
     + "".join(f"  <url><loc>{SITE}{u}</loc></url>\n" for u in urls) + "</urlset>\n")
 print("done")

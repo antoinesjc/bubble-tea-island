@@ -24,7 +24,7 @@ That's a jump of roughly 60 to 65%. In return you get free delivery on eligible 
 
 ## Foodpanda: bigger reach, lower prices, and a takeover in progress
 
-![Steamed buns in a bamboo steamer](https://www.bubbleteaisland.com/unsplash/ZD-DQ37hb6c/2408/taiwan%20food.jpg)
+![Steamed buns in a bamboo steamer](/unsplash/ZD-DQ37hb6c/2408/taiwan%20food.jpg)
 
 Foodpanda has always won on coverage and price. It reaches areas Uber Eats doesn't, including outlying islands like Penghu and Kinmen. Its membership, **pandapro**, costs less and has a lower free-delivery threshold (orders over NT$179). Pandapro also unlocks **dine-in discounts of 15 to 25%** at partner restaurants when you show the app at checkout.
 

@@ -26,7 +26,7 @@ If you're used to starting with 25 or 30 days, this is a real adjustment, especi
 
 ## Sick leave: the half-pay detail catches almost everyone out
 
-![Mountains and coastline near Hualien, Taiwan](https://www.bubbleteaisland.com/unsplash/BNZyrmMV51c/2287/hualien.jpg)
+![Mountains and coastline near Hualien, Taiwan](/unsplash/BNZyrmMV51c/2287/hualien.jpg)
 
 This surprises newcomers most. Regular sick leave in Taiwan is **up to 30 days a year, paid at 50%** of your normal salary, not full pay. For something more serious that needs hospital treatment, you can take up to a year of unpaid leave within a two-year window.
 

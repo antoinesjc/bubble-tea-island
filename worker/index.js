@@ -91,6 +91,9 @@ export default {
   async fetch(request, env) {
     const url = new URL(request.url);
     const p = url.pathname;
+    // One main address: other bubbleteaisland.com hostnames redirect to it (set CANONICAL_HOST in wrangler.jsonc)
+    if (env.CANONICAL_HOST && url.hostname !== env.CANONICAL_HOST && /(^|\.)bubbleteaisland\.com$/.test(url.hostname))
+      return Response.redirect(`https://${env.CANONICAL_HOST}${p}${url.search}`, 301);
     if (p === "/api/contact") {
       if (request.method !== "POST") return json({ ok: false, error: "Use POST" }, 405);
       return contact(request, env);
@@ -105,8 +108,10 @@ export default {
     }
     if (p === "/admin" || p.startsWith("/admin/")) return admin(request, env, url);
 
-    // Everything below only runs for addresses that aren't files of the new site
     if (p.startsWith("/web/image/") || p.startsWith("/unsplash/")) return (await serveMedia(env, p)) || env.ASSETS.fetch(request);
+    // Files of the new site first; old Odoo addresses only when nothing matches
+    const asset = await env.ASSETS.fetch(request);
+    if (asset.status !== 404) return asset;
     const to = legacyRedirect(url);
     if (to) return Response.redirect(to.startsWith("http") ? to : url.origin + encodeURI(to), 301);
     const g = p.match(/^\/guides\/([^/]+)\/?$/);
@@ -116,6 +121,6 @@ export default {
       const page = await renderLegacy(env, slug);
       if (page) return page;
     }
-    return env.ASSETS.fetch(request);
+    return asset;
   },
 };

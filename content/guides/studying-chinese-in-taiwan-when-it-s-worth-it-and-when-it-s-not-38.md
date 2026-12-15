@@ -16,7 +16,7 @@ But learning Mandarin in Taiwan isn't automatically effective, and many learners
 
 ### Traditional vs simplified characters
 
-![Traditional and simplified Chinese characters compared](https://www.bubbleteaisland.com/web/image/1280-47b4397d)
+![Traditional and simplified Chinese characters compared](/web/image/1280-47b4397d)
 
 The most visible difference is the writing system: Taiwan uses **traditional** characters, mainland China uses **simplified** ones.
 

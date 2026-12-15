@@ -12,7 +12,7 @@ You don't need to be vegetarian to notice it: after a few months in Taiwan, many
 
 If you've spent time in East Asia, you might assume vegetarian food is equally hard everywhere. Meat and fish are deeply embedded in many Asian cuisines.
 
-![Vegetarian food in Taiwan](https://www.bubbleteaisland.com/web/image/1299-55fce935)
+![Vegetarian food in Taiwan](/web/image/1299-55fce935)
 
 Taiwan is different. In Japan, "vegetarian" often still means fish stock, bonito flakes or pork-based broth. In Korea, meat is so central to many dishes that removing it can feel like removing the dish.
 
@@ -22,7 +22,7 @@ In Taiwan, vegetarian food is **its own category**, not a modified version of so
 
 If you've walked around Taipei, you've seen them, even if you didn't realise what they were: modest shopfronts, often with green signs, stainless steel counters and rows of dishes behind glass. No fancy branding. Just food.
 
-![Dishes at a Taiwanese vegetarian buffet](https://www.bubbleteaisland.com/web/image/1297-c9e4f037)
+![Dishes at a Taiwanese vegetarian buffet](/web/image/1297-c9e4f037)
 
 They're everywhere. In many neighbourhoods, such as Yonghe in New Taipei, there's one on almost every street.
 
@@ -34,7 +34,7 @@ They're everywhere. In many neighbourhoods, such as Yonghe in New Taipei, there'
 
 !warn Mock meat is usually made from wheat gluten. If you have a gluten intolerance, be careful.
 
-![A plate from a vegetarian buffet](https://www.bubbleteaisland.com/web/image/1298-09a54e90)
+![A plate from a vegetarian buffet](/web/image/1298-09a54e90)
 
 Nothing feels performative. Nobody is trying to convince you of anything; you're just eating lunch. They're ideal even if you're not vegetarian but want to eat less meat: you leave full, satisfied, and usually surprised by how good it all was.
 
@@ -60,7 +60,7 @@ If you cook with garlic and onion as the base of everything, that seems unimagin
 
 ## "Because they make you fart"
 
-![A vegetarian meal in Taiwan](https://www.bubbleteaisland.com/web/image/1303-ab1a4259)
+![A vegetarian meal in Taiwan](/web/image/1303-ab1a4259)
 
 Ask a Buddhist friend and you may get a completely serious answer: "Because they make you fart, and that disturbs meditation."
 

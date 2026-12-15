@@ -15,7 +15,7 @@ This surprises a lot of people who assume Taiwan works the way China does: entir
 
 Taiwan's Ministry of Education puts the country at almost **500 English-taught degree programmes**, spread across more than 40 universities. They cover everything from computer science and semiconductor engineering to business, public health and international relations. That's not a handful of token programmes bolted on to look international. It's a genuinely broad system.
 
-![Students walking down a palm-lined university avenue in Taiwan](https://www.bubbleteaisland.com/unsplash/enjZTo0U-Pk/2583/taiwan%20university.jpg)
+![Students walking down a palm-lined university avenue in Taiwan](/unsplash/enjZTo0U-Pk/2583/taiwan%20university.jpg)
 
 It's working, too. According to Ministry of Education data reported by Focus Taiwan, international student enrolment hit **123,188** in the 2024/25 academic year, a five-year high and roughly 7% up on the year before. ICEF Monitor reports that Taiwan's official target is **320,000 international students by 2030**, more than double today's number, with a goal of keeping about two-thirds of foreign graduates working in Taiwan afterwards.
 
@@ -50,7 +50,7 @@ The "no Chinese required" pathway is real, but it's concentrated in specific tra
 
 It is not the default across the Taiwanese job market.
 
-![Chinese characters on a sign](https://www.bubbleteaisland.com/unsplash/sHcsEun6TSE/2267/chinese%20characters.jpg)
+![Chinese characters on a sign](/unsplash/sHcsEun6TSE/2267/chinese%20characters.jpg)
 
 ## Our honest advice
 
