@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Dashboard · Bubble Tea Island</title>
+<link rel="icon" href="/img/favicon.png">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Roboto:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site.css">
+<style>
+body{background:#f7f3ee}
+.top{background:#fff;border-bottom:1px solid #ece6df}
+.top .wrap{display:flex;align-items:center;gap:18px;min-height:68px}
+.top img{height:36px}
+.top .me{margin-left:auto;font-size:14px;color:#666}
+.tabs{display:flex;gap:6px;padding:20px 0 0}
+.tabs button{border:0;background:transparent;border-radius:999px;padding:10px 18px;font:500 15px Poppins,sans-serif;cursor:pointer;color:#555}
+.tabs button[aria-pressed=true]{background:#fff;color:var(--ink);box-shadow:0 0 0 1px #e6dfd7}
+.tabs .n{background:var(--sand);border-radius:999px;padding:1px 8px;margin-left:6px;font-size:13px}
+main{padding:22px 0 80px}
+.banner{border-radius:14px;padding:18px 22px;margin-bottom:18px;display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.banner.warn{background:#fff1e2;box-shadow:inset 4px 0 0 #d9893d}
+.banner.ok{background:#e7f1ea}
+.card{background:#fff;border-radius:16px;box-shadow:0 0 0 1px #ece6df;padding:22px 24px;margin-bottom:14px}
+.req{display:grid;grid-template-columns:170px minmax(0,1fr) auto;gap:22px;align-items:start}
+.when b{display:block;font:700 20px Poppins,sans-serif}
+.when span{display:block;font-size:14px;color:#666}
+.req h3{font:600 18px Poppins,sans-serif;margin-bottom:2px}
+.req .em{font-size:14px;color:#666}
+.req dl{margin:12px 0 0;display:grid;gap:10px}
+.req dt{font:600 13px Poppins,sans-serif;color:#856e57}
+.req dd{margin:2px 0 0;font-weight:400;white-space:pre-wrap}
+.acts{display:flex;flex-direction:column;gap:8px;min-width:150px}
+.btn{border:0;border-radius:999px;min-height:42px;padding:0 18px;font:600 14px Poppins,sans-serif;cursor:pointer}
+.btn.g{background:var(--green);color:#fff}
+.btn.s{background:#f3eee8;color:var(--ink)}
+.btn.r{background:#fff;color:#b3261e;box-shadow:inset 0 0 0 1.5px #e5b8b4}
+.btn[disabled]{opacity:.5;cursor:wait}
+.st{font:600 12px Poppins,sans-serif;border-radius:999px;padding:3px 10px;display:inline-block}
+.st.pending{background:#fff1e2;color:#a5601c}.st.accepted{background:#e2efe6;color:var(--green)}.st.declined,.st.cancelled{background:#eee;color:#777}
+.empty{text-align:center;color:#777;padding:40px;font-weight:400}
+.week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px}
+.week .d{background:#fff;border-radius:12px;box-shadow:0 0 0 1px #ece6df;padding:10px;min-height:120px}
+.week .d b{font:600 14px Poppins,sans-serif;display:block;margin-bottom:6px}
+.week .sl{font-size:13px;background:#eef5f0;color:var(--green);border-radius:6px;padding:2px 6px;margin:0 3px 3px 0;display:inline-block}
+.week .none{font-size:13px;color:#999}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.f label{display:block;font:600 14px Poppins,sans-serif;margin:0 0 6px}
+.f input,.f select{width:100%;min-height:44px;border:1px solid #ddd5cc;border-radius:10px;padding:0 12px;font:400 15px Roboto,sans-serif;background:#fff}
+.f .hint{font-size:13px;color:#777;margin-top:4px;font-weight:400}
+.hours{display:grid;grid-template-columns:120px 1fr;gap:8px 14px;align-items:center}
+.cals{display:grid;gap:8px}
+.cals label{display:flex;gap:10px;align-items:center;font-weight:400}
+.cals i{width:12px;height:12px;border-radius:3px;display:inline-block}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;border-radius:999px;padding:12px 22px;font:500 15px Poppins,sans-serif;display:none;z-index:50}
+.msg{border-top:1px solid #eee;padding:14px 0}
+.msg:first-child{border:0;padding-top:0}
+.msg b{font:600 15px Poppins,sans-serif}
+.msg p{margin:6px 0 0;font-weight:400;white-space:pre-wrap}
+@media(max-width:800px){.req{grid-template-columns:1fr}.acts{flex-direction:row;flex-wrap:wrap}.week{grid-template-columns:1fr 1fr}.grid2{grid-template-columns:1fr}.hours{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="top"><div class="wrap"><a href="/"><img src="/img/logo.webp" alt="Bubble Tea Island"></a><b style="font-family:Poppins">Dashboard</b><span class="me" id="me"></span></div></div>
+<div class="wrap">
+  <div class="tabs" role="tablist">
+    <button type="button" data-tab="requests" aria-pressed="true">Requests<span class="n" id="npend">0</span></button>
+    <button type="button" data-tab="upcoming" aria-pressed="false">Upcoming calls</button>
+    <button type="button" data-tab="week" aria-pressed="false">Open slots</button>
+    <button type="button" data-tab="messages" aria-pressed="false">Messages</button>
+    <button type="button" data-tab="settings" aria-pressed="false">Settings</button>
+  </div>
+</div>
+<main class="wrap" id="app"><div class="empty">Loading…</div></main>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let S=null, tab="requests";
+const DAYS=["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
+const EVENTS_CAL="2651694a5e293f57447e57f35500e8fbdd09bcbf3fa93510d223e63c0d799bd9@group.calendar.google.com";
+function toast(t){const e=$("#toast");e.textContent=t;e.style.display="block";clearTimeout(e._t);e._t=setTimeout(()=>e.style.display="none",3500)}
+const fmt=(iso,tz,o)=>new Date(iso).toLocaleString("en-GB",{timeZone:tz,...o});
+async function api(path,body){const r=await fetch(path,body?{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify(body)}:{});const j=await r.json().catch(()=>({ok:false,error:"Unexpected response"}));if(!r.ok||j.ok===false)throw new Error(j.error||"Something went wrong");return j}
+
+function banner(){
+  if(!S.connected) return `<div class="banner warn"><div><b>Google isn't connected yet.</b> Online booking stays closed until it is. Connecting lets the site read your busy times, create Meet links and send emails.</div><a class="pill" href="/admin/oauth/start">Connect Google</a></div>`;
+  if(S.calError) return `<div class="banner warn"><div><b>Google connection problem:</b> ${esc(S.calError)}</div><a class="pill" href="/admin/oauth/start">Reconnect Google</a></div>`;
+  return "";
+}
+function reqCard(b,actions){
+  const tz=S.settings.tz;
+  return `<div class="card req"><div class="when"><b>${fmt(b.start_utc,tz,{weekday:"short",day:"numeric",month:"short"})}</b><span>${fmt(b.start_utc,tz,{hour:"2-digit",minute:"2-digit"})}–${fmt(b.end_utc,tz,{hour:"2-digit",minute:"2-digit"})} your time</span><span>${fmt(b.start_utc,b.guest_tz||"UTC",{hour:"2-digit",minute:"2-digit"})} for them (${esc(b.guest_tz)})</span></div>
+  <div><h3>${esc(b.name)} <span class="st ${b.status}">${b.status}</span></h3><div class="em"><a href="mailto:${esc(b.email)}">${esc(b.email)}</a> · requested ${fmt(b.created_at.replace(" ","T")+"Z",tz,{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"})}</div>
+  <dl><div><dt>Where they are in their move</dt><dd>${esc(b.stage)||"–"}</dd></div><div><dt>What they'd like help with</dt><dd>${esc(b.topic)||"–"}</dd></div>${b.meet_link?`<div><dt>Meet link</dt><dd><a href="${esc(b.meet_link)}" target="_blank" rel="noopener">${esc(b.meet_link)}</a></dd></div>`:""}${b.note?`<div><dt>Note</dt><dd>${esc(b.note)}</dd></div>`:""}</dl></div>
+  <div class="acts">${actions}</div></div>`;
+}
+function render(){
+  document.querySelectorAll("[data-tab]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.tab===tab));
+  const pend=S.bookings.filter(b=>b.status==="pending"), up=S.bookings.filter(b=>b.status==="accepted"&&b.end_utc>S.now);
+  $("#npend").textContent=pend.length; $("#npend").style.display=pend.length?"":"none";
+  let h=banner();
+  if(tab==="requests") h+=pend.length?pend.map(b=>reqCard(b,`<button class="btn g" data-accept="${b.id}">Accept and send invite</button><button class="btn r" data-decline="${b.id}">Decline</button>`)).join(""):`<div class="card empty">No requests waiting. New ones appear here, and you also get an email.</div>`;
+  if(tab==="upcoming") h+=up.length?up.map(b=>reqCard(b,`${b.meet_link?`<a class="btn g" style="display:inline-flex;align-items:center;justify-content:center;text-decoration:none" href="${esc(b.meet_link)}" target="_blank" rel="noopener">Open Meet</a>`:""}<button class="btn r" data-cancel="${b.id}">Cancel call</button>`)).join(""):`<div class="card empty">No confirmed calls coming up.</div>`;
+  if(tab==="week") h+=`<div class="card"><p style="margin:0 0 14px;font-weight:400">What visitors can book right now, after your calendars and pending requests are taken into account (times in ${esc(S.settings.tz)}).</p><div id="weekgrid" class="empty">Loading…</div></div>`;
+  if(tab==="messages") h+=`<div class="card">${S.messages.length?S.messages.map(m=>`<div class="msg"><b>${esc(m.name)}</b> · <a href="mailto:${esc(m.email)}">${esc(m.email)}</a> · ${esc(m.topic||m.kind)} · <span style="color:#888;font-size:13px">${esc(m.created_at)} UTC</span><p>${esc(m.message)}</p></div>`).join(""):`<div class="empty">No messages yet.</div>`}</div>`;
+  if(tab==="settings") h+=settingsForm();
+  $("#app").innerHTML=h;
+  if(tab==="week") loadWeek();
+}
+function settingsForm(){
+  const c=S.settings, ranges=d=>(c.hours[d]||[]).map(r=>r.join("-")).join(", ");
+  const calOpts=S.calendars.filter(x=>["owner","writer"].includes(x.role)).map(x=>`<option value="${esc(x.id)}" ${x.id===c.bookingCalendar?"selected":""}>${esc(x.name)}${x.id===EVENTS_CAL?" (public events calendar, don't use)":""}</option>`).join("");
+  const busy=S.calendars.map(x=>`<label><input type="checkbox" name="busy" value="${esc(x.id)}" ${c.busyCalendars.includes(x.id)?"checked":""}><i style="background:${esc(x.color||"#ccc")}"></i>${esc(x.name)}${x.id===EVENTS_CAL?" (public events)":""}</label>`).join("");
+  return `<form id="sf" class="f">
+  <div class="card"><h3 style="font:600 18px Poppins,sans-serif;margin-bottom:14px">When you take calls</h3>
+   <div class="hours">${[1,2,3,4,5,6,0].map(d=>`<label for="h${d}">${DAYS[d]}</label><input id="h${d}" data-day="${d}" value="${esc(ranges(d))}" placeholder="Not available">`).join("")}</div>
+   <p class="hint">Write time ranges like 10:00-12:00, 14:00-19:00. Leave a day empty to block it. Anything outside these hours, like the night, can't be booked.</p></div>
+  <div class="card grid2">
+   <div><label for="tz">Your time zone</label><select id="tz">${["Asia/Taipei","Europe/Brussels","Europe/Paris","Europe/Warsaw","Europe/London","UTC"].map(z=>`<option ${z===c.tz?"selected":""}>${z}</option>`).join("")}</select><p class="hint">Switch this when you're in Europe. Visitors always see times in their own zone.</p></div>
+   <div><label for="adm">Alerts and login email</label><input id="adm" type="email" value="${esc(c.adminEmail)}"><p class="hint">Must match the email you sign in to this dashboard with.</p></div>
+   <div><label for="mind">Earliest booking</label><select id="mind">${[[1,"From tomorrow (no same-day)"],[2,"From the day after tomorrow"],[3,"3 days ahead"]].map(([v,l])=>`<option value="${v}" ${+c.minDays===v?"selected":""}>${l}</option>`).join("")}</select></div>
+   <div><label for="win">Latest booking</label><select id="win">${[7,10,14,21].map(v=>`<option value="${v}" ${+c.windowDays===v?"selected":""}>${v} days ahead</option>`).join("")}</select></div>
+   <div><label for="dur">Call length</label><select id="dur">${[30,45,60].map(v=>`<option value="${v}" ${+c.duration===v?"selected":""}>${v} minutes</option>`).join("")}</select></div>
+   <div><label for="buf">Break between calls and other events</label><select id="buf">${[0,10,15,30].map(v=>`<option value="${v}" ${+c.buffer===v?"selected":""}>${v?v+" minutes":"None"}</option>`).join("")}</select></div>
+  </div>
+  <div class="card"><h3 style="font:600 18px Poppins,sans-serif;margin-bottom:6px">Calendars</h3>
+   ${S.connected?`<label for="bcal">Save confirmed calls in</label><select id="bcal">${calOpts}</select>
+   <p class="hint" style="margin-bottom:16px">Calls are added here with a Google Meet link, and the guest gets the invitation.</p>
+   <label>Block times when I'm busy in</label><div class="cals">${busy}</div>`:`<p class="hint">Connect Google first to choose calendars.</p>`}
+  </div>
+  <button class="btn g" type="submit">Save settings</button></form>`;
+}
+async function loadWeek(){
+  try{const j=await api("/admin/api/slots");const el=$("#weekgrid");if(!el)return;
+    if(!j.live){el.textContent="Booking is closed until Google is connected.";return}
+    el.className="week";el.innerHTML=j.days.map(d=>`<div class="d"><b>${new Date(d.date+"T12:00:00Z").toLocaleDateString("en-GB",{weekday:"short",day:"numeric",month:"short"})}</b>${d.slots.length?d.slots.map(s=>`<span class="sl">${fmt(s,j.tz,{hour:"2-digit",minute:"2-digit"})}</span>`).join(""):'<span class="none">No open slots</span>'}</div>`).join("")}
+  catch(e){const el=$("#weekgrid");if(el)el.textContent=e.message}
+}
+async function load(){S=await api("/admin/api/state");$("#me").textContent="Signed in as "+S.me;render()}
+
+document.addEventListener("click",async e=>{
+  const t=e.target.closest("button");if(!t)return;
+  if(t.dataset.tab){tab=t.dataset.tab;render();return}
+  const run=async(fn,msg)=>{t.disabled=true;try{await fn();toast(msg);await load()}catch(err){toast(err.message);t.disabled=false}};
+  if(t.dataset.accept) return run(()=>api("/admin/api/accept",{id:t.dataset.accept}),"Accepted. The invite with the Meet link is on its way.");
+  if(t.dataset.decline){const reason=prompt("Optional message to include in the decline email:","");if(reason===null)return;return run(()=>api("/admin/api/decline",{id:t.dataset.decline,reason}),"Declined. They've been emailed.")}
+  if(t.dataset.cancel){if(!confirm("Cancel this call? The guest will get a cancellation from Google Calendar."))return;return run(()=>api("/admin/api/cancel",{id:t.dataset.cancel}),"Call cancelled.")}
+});
+document.addEventListener("submit",async e=>{
+  if(e.target.id!=="sf")return;e.preventDefault();
+  const hours={},bad=[];
+  document.querySelectorAll("[data-day]").forEach(i=>{const v=i.value.trim();if(!v)return;const r=v.split(",").map(x=>x.trim().split("-").map(y=>y.trim()));
+    if(r.some(p=>p.length!==2||!p.every(t=>/^\d{1,2}:\d{2}$/.test(t))))bad.push(DAYS[i.dataset.day]);else hours[i.dataset.day]=r.map(p=>p.map(t=>t.padStart(5,"0")))});
+  if(bad.length)return toast("Check the hours for "+bad.join(", ")+". Use a format like 10:00-12:00.");
+  const body={hours,tz:$("#tz").value,adminEmail:$("#adm").value,minDays:$("#mind").value,windowDays:$("#win").value,duration:$("#dur").value,buffer:$("#buf").value};
+  if(S.connected){body.bookingCalendar=$("#bcal").value;body.busyCalendars=[...document.querySelectorAll("[name=busy]:checked")].map(i=>i.value)}
+  try{await api("/admin/api/settings",body);toast("Settings saved.");await load()}catch(err){toast(err.message)}
+});
+const q=new URLSearchParams(location.search).get("google");
+if(q==="connected")setTimeout(()=>toast("Google connected."),300);
+load().catch(e=>$("#app").innerHTML=`<div class="card empty">${esc(e.message)}</div>`);
+</script>
+</body>
+</html>

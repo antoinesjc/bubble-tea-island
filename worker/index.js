@@ -1,25 +1,96 @@
-// Handles the contact form. Everything else is served from ./site.
+// API for the website: contact form, consultation booking, and the private /admin dashboard.
+// Everything else is served from ./site.
+import { accessEmail } from "./access.js";
+import { allSettings, getSetting, setSetting } from "./store.js";
+import { authUrl, connected, exchangeCode, listCalendars } from "./google.js";
+import { accept, cancel, config, decline, openSlots, requestBooking } from "./booking.js";
+
 const json = (body, status = 200) =>
-  new Response(JSON.stringify(body), { status, headers: { "content-type": "application/json" } });
+  new Response(JSON.stringify(body), { status, headers: { "content-type": "application/json", "cache-control": "no-store" } });
+
+async function contact(request, env) {
+  let d;
+  try { d = await request.json(); } catch { return json({ ok: false, error: "Invalid request" }, 400); }
+  if (d.website) return json({ ok: true });
+  const s = (v, n) => String(v ?? "").trim().slice(0, n);
+  const name = s(d.name, 120), email = s(d.email, 200), message = s(d.message, 5000);
+  const kind = s(d.kind, 40) || "message", topic = s(d.topic, 120), page = s(d.page, 200);
+  if (!name || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || message.length < 5)
+    return json({ ok: false, error: "Please add your name, a valid email and a message." }, 400);
+  await env.DB.prepare("INSERT INTO messages (kind,name,email,topic,message,page,country) VALUES (?,?,?,?,?,?,?)")
+    .bind(kind, name, email, topic, message, page, request.cf?.country || "").run();
+  return json({ ok: true });
+}
+
+async function admin(request, env, url) {
+  const who = await accessEmail(request, env);
+  const allowed = (await getSetting(env, "admin_email")).toLowerCase();
+  if (!who || who !== allowed) {
+    return new Response("This page is private. Sign in through the Bubble Tea Island admin login.", { status: 403 });
+  }
+  const p = url.pathname, origin = url.origin;
+  try {
+    if (p === "/admin" ) return Response.redirect(origin + "/admin/", 302);
+    if (p === "/admin/oauth/start") {
+      const state = crypto.randomUUID();
+      await setSetting(env, "oauth_state", state);
+      return Response.redirect(authUrl(env, origin, state), 302);
+    }
+    if (p === "/admin/oauth/callback") {
+      if (url.searchParams.get("state") !== (await getSetting(env, "oauth_state"))) return new Response("Sign-in expired. Go back to /admin and try again.", { status: 400 });
+      if (url.searchParams.get("error")) return Response.redirect(origin + "/admin/?google=cancelled", 302);
+      await exchangeCode(env, origin, url.searchParams.get("code"));
+      return Response.redirect(origin + "/admin/?google=connected", 302);
+    }
+    if (p === "/admin/api/state") {
+      const s = await allSettings(env), c = config(s), isOn = await connected(env);
+      const { results: bookings } = await env.DB.prepare(
+        "SELECT id,created_at,status,start_utc,end_utc,name,email,guest_tz,stage,topic,meet_link,note FROM bookings WHERE status IN ('pending','accepted') OR created_at > datetime('now','-30 days') ORDER BY start_utc").all();
+      const { results: messages } = await env.DB.prepare(
+        "SELECT id,created_at,kind,name,email,topic,message FROM messages ORDER BY id DESC LIMIT 30").all();
+      let calendars = [], calError = "";
+      if (isOn) { try { calendars = await listCalendars(env); } catch (e) { calError = e.message; } }
+      return json({ me: who, connected: isOn, googleEmail: s.google_email || "", settings: c, calendars, calError, bookings, messages, now: new Date().toISOString() });
+    }
+    if (p === "/admin/api/slots") return json(await openSlots(env, { fresh: true }));
+    if (request.method === "POST") {
+      const d = await request.json().catch(() => ({}));
+      if (p === "/admin/api/accept") return json({ ok: true, ...(await accept(env, +d.id)) });
+      if (p === "/admin/api/decline") { await decline(env, +d.id, String(d.reason || "").slice(0, 1000), origin); return json({ ok: true }); }
+      if (p === "/admin/api/cancel") { await cancel(env, +d.id); return json({ ok: true }); }
+      if (p === "/admin/api/settings") {
+        const map = { tz: "tz", windowDays: "window_days", minDays: "min_days", duration: "duration", buffer: "buffer", bookingCalendar: "booking_calendar", adminEmail: "admin_email" };
+        for (const [k, key] of Object.entries(map)) if (d[k] !== undefined) await setSetting(env, key, String(d[k]).trim());
+        if (d.hours) await setSetting(env, "hours", JSON.stringify(d.hours));
+        if (d.busyCalendars) await setSetting(env, "busy_calendars", JSON.stringify(d.busyCalendars));
+        return json({ ok: true });
+      }
+    }
+    // the dashboard page itself
+    if (p === "/admin/" || p === "/admin/index.html") return env.ASSETS.fetch(new Request(origin + "/admin/index.html", request));
+    return json({ ok: false, error: "Not found" }, 404);
+  } catch (e) {
+    return json({ ok: false, error: e.message }, 500);
+  }
+}
 
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
-    if (url.pathname === "/api/contact") {
+    const p = url.pathname;
+    if (p === "/api/contact") {
       if (request.method !== "POST") return json({ ok: false, error: "Use POST" }, 405);
-      let d;
-      try { d = await request.json(); } catch { return json({ ok: false, error: "Invalid request" }, 400); }
-      if (d.website) return json({ ok: true }); // honeypot: bots fill the hidden field
-      const s = (v, n) => String(v ?? "").trim().slice(0, n);
-      const name = s(d.name, 120), email = s(d.email, 200), message = s(d.message, 5000);
-      const kind = s(d.kind, 40) || "message", topic = s(d.topic, 120), page = s(d.page, 200);
-      if (!name || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || message.length < 5)
-        return json({ ok: false, error: "Please add your name, a valid email and a message." }, 400);
-      await env.DB.prepare(
-        "INSERT INTO messages (kind,name,email,topic,message,page,country) VALUES (?,?,?,?,?,?,?)"
-      ).bind(kind, name, email, topic, message, page, request.cf?.country || "").run();
-      return json({ ok: true });
+      return contact(request, env);
     }
+    if (p === "/api/slots") {
+      try { return json(await openSlots(env)); } catch (e) { return json({ live: false, error: "Booking is temporarily unavailable." }); }
+    }
+    if (p === "/api/book" && request.method === "POST") {
+      const d = await request.json().catch(() => ({}));
+      try { const r = await requestBooking(env, d, url.origin); return json(r, r.ok ? 200 : 400); }
+      catch (e) { return json({ ok: false, error: "Booking failed. Please try again or use the message form." }, 500); }
+    }
+    if (p === "/admin" || p.startsWith("/admin/")) return admin(request, env, url);
     return env.ASSETS.fetch(request);
   },
 };

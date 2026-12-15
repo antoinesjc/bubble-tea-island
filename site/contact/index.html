@@ -50,6 +50,32 @@
 .slot .pend h3{font:700 22px Poppins,sans-serif}
 .slot .pend p{margin:0;font-weight:400;color:#555}
 .slot .pend .pill{align-self:start}
+.bk{padding:26px}
+.bk h3{font:700 22px Poppins,sans-serif;margin-bottom:4px}
+.bk .tzn{font-size:14px;color:#666;font-weight:400;margin:0 0 16px}
+.bdays{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin-bottom:14px}
+.bday{flex:none;width:72px;border:1px solid #e6dfd7;background:#fff;border-radius:12px;padding:8px 0;text-align:center;cursor:pointer;font-family:Poppins,sans-serif;color:var(--ink)}
+.bday .w{display:block;font-size:12px;color:#888;font-weight:500}
+.bday .d{display:block;font-size:20px;font-weight:700;line-height:1.25}
+.bday .c{display:block;font-size:11px;color:var(--green);font-weight:500}
+.bday[disabled]{opacity:.4;cursor:default}
+.bday[aria-pressed=true]{background:var(--green);border-color:var(--green);color:#fff}
+.bday[aria-pressed=true] .w,.bday[aria-pressed=true] .c{color:#d7e8dc}
+.btimes{display:grid;grid-template-columns:repeat(auto-fill,minmax(86px,1fr));gap:8px;max-height:260px;overflow:auto;padding:2px}
+.btime{border:1.5px solid #cfe0d4;background:#fff;color:var(--green);border-radius:10px;min-height:42px;font:600 15px Poppins,sans-serif;cursor:pointer}
+.btime:hover{background:#eef5f0}
+.btime[aria-pressed=true]{background:var(--green);color:#fff;border-color:var(--green)}
+.bform{display:none;margin-top:18px;border-top:1px solid #eee;padding-top:18px;gap:12px}
+.bform.on{display:grid}
+.bform label{font:500 14px Poppins,sans-serif;display:block;margin-bottom:4px}
+.bform input,.bform textarea{width:100%;border:1px solid #d6d6d6;border-radius:10px;padding:10px 12px;font:400 15px Roboto,sans-serif}
+.bform textarea{min-height:80px;resize:vertical}
+.bform .chosen{font:600 15px Poppins,sans-serif;color:var(--green)}
+.bmsg{font:500 15px Poppins,sans-serif;min-height:20px}
+.bmsg.err{color:#b3261e}
+.bdone{padding:34px 26px;text-align:center}
+.bdone b{display:block;font:700 22px Poppins,sans-serif;margin-bottom:8px}
+.bdone p{margin:0 auto;max-width:28em;font-weight:400;color:#555}
 @media(max-width:900px){.chead{margin-top:0;padding-top:48px}.book{grid-template-columns:1fr}.book .info,.slot .pend{padding:28px 22px}}
 </style>
 <div class="wrap chead">
@@ -70,7 +96,7 @@
       </ul>
       <div class="meta"><span>Free</span><span>30 minutes</span><span>Video call</span><span>English, French, Spanish or Mandarin</span></div>
     </div>
-    <div class="slot" id="slot">
+    <div class="slot" id="slot" aria-live="polite">
       <div class="pend">
         <h3>Request a time</h3>
         <p>Tell us a bit about your situation and when suits you. We'll reply with a time and a calendar invite.</p>
@@ -139,15 +165,56 @@ form.cf .fine{font-size:13px;color:#777;font-weight:400;margin:0}
 
 <script>
 {
-// Paste the Google Calendar booking page link here once it exists, and the booking page appears on this page.
-const BOOKING_URL = '';
 const slot=document.getElementById('slot'), topic=document.getElementById('cf-topic'), when=document.getElementById('cf-when-wrap');
-if (BOOKING_URL) slot.innerHTML='<iframe src="'+BOOKING_URL+'?gv=true" title="Book a consultation" loading="lazy"></iframe>';
 const syncWhen=()=>{when.hidden=topic.value!=='consult'};
 const t=new URLSearchParams(location.search).get('topic');
 if (t && topic.querySelector('option[value="'+t+'"]')) topic.value=t;
 syncWhen(); topic.addEventListener('change',syncWhen);
 document.getElementById('reqbtn').addEventListener('click',()=>{topic.value='consult';syncWhen();setTimeout(()=>document.getElementById('cf-name').focus(),400)});
+// Live booking calendar: shows open slots from /api/slots; falls back to the request form if booking is closed
+const fmtT=(iso,o)=>new Date(iso).toLocaleString("en-GB",{...o});
+const myTz=Intl.DateTimeFormat().resolvedOptions().timeZone||"UTC";
+let BK=null, pickDay=null, pickTime=null;
+function drawBooking(){
+  const days=BK.days, el=slot;
+  const day=days.find(d=>d.date===pickDay)||days.find(d=>d.slots.length);
+  if(!day){el.innerHTML='<div class="pend"><h3>Fully booked this week</h3><p>All free consultation slots for the next 7 days are taken. Send us a message and we\'ll find a time.</p><a class="pill big" href="#message" id="reqbtn2">Send a message</a></div>';return}
+  pickDay=day.date;
+  const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+  el.innerHTML=`<div class="bk"><h3>Pick a time</h3><p class="tzn">Free, 30 minutes, on Google Meet. Times shown in your time zone (${esc(myTz)}).</p>
+  <div class="bdays" role="group" aria-label="Day">${days.map(d=>{const dt=new Date(d.date+"T12:00:00Z");return`<button type="button" class="bday" data-bd="${d.date}" aria-pressed="${d.date===pickDay}" ${d.slots.length?"":"disabled"}><span class="w">${dt.toLocaleDateString("en-GB",{weekday:"short",timeZone:"UTC"})}</span><span class="d">${dt.getUTCDate()}</span><span class="c">${d.slots.length?d.slots.length+" free":"Full"}</span></button>`}).join("")}</div>
+  <div class="btimes" role="group" aria-label="Time">${day.slots.map(s=>`<button type="button" class="btime" data-bt="${s}" aria-pressed="${s===pickTime}">${fmtT(s,{hour:"2-digit",minute:"2-digit"})}</button>`).join("")}</div>
+  <form class="bform${pickTime?" on":""}" id="bform" novalidate>
+    <div class="chosen" id="bchosen">${pickTime?fmtT(pickTime,{weekday:"long",day:"numeric",month:"long",hour:"2-digit",minute:"2-digit"}):""}</div>
+    <div><label for="b-name">Name</label><input id="b-name" autocomplete="name" required></div>
+    <div><label for="b-email">Email</label><input id="b-email" type="email" autocomplete="email" required></div>
+    <div><label for="b-stage">Where are you in your move?</label><textarea id="b-stage" placeholder="For example: still deciding, moving in March, already in Taipei"></textarea></div>
+    <div><label for="b-topic">What would you like help with?</label><textarea id="b-topic" placeholder="Visa route, job search, housing, first month…"></textarea></div>
+    <input id="b-web" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true">
+    <button class="pill big" type="submit" id="bsend">Request this time</button>
+    <div class="bmsg" id="bmsg" role="status"></div>
+  </form></div>`;
+}
+async function loadBooking(){
+  try{const r=await fetch("/api/slots");const j=await r.json();if(!j.live)return;BK=j;drawBooking()}catch(e){}
+}
+slot.addEventListener("click",e=>{
+  const d=e.target.closest("[data-bd]"),t=e.target.closest("[data-bt]");
+  if(d){pickDay=d.dataset.bd;pickTime=null;drawBooking();return}
+  if(t){pickTime=t.dataset.bt;drawBooking();setTimeout(()=>{const n=document.getElementById("b-name");n&&n.focus()},50);return}
+  if(e.target.id==="reqbtn2"){topic.value='consult';syncWhen()}
+});
+slot.addEventListener("submit",async e=>{
+  if(e.target.id!=="bform")return;e.preventDefault();
+  const v=id=>document.getElementById(id).value.trim(),m=document.getElementById("bmsg"),b=document.getElementById("bsend");
+  if(!v("b-name")||!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v("b-email"))){m.className="bmsg err";m.textContent="Add your name and a valid email address.";return}
+  b.disabled=true;b.textContent="Sending…";m.textContent="";
+  try{const r=await fetch("/api/book",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({start:pickTime,name:v("b-name"),email:v("b-email"),stage:v("b-stage"),topic:v("b-topic"),tz:myTz,website:v("b-web")})});
+    const j=await r.json();if(!j.ok){if(j.taken){pickTime=null;await loadBooking()}throw new Error(j.error)}
+    slot.innerHTML=`<div class="bdone"><b>Request received</b><p>We've emailed you a confirmation of your request for ${fmtT(pickTime,{weekday:"long",day:"numeric",month:"long",hour:"2-digit",minute:"2-digit"})}. Once it's confirmed, you'll get a calendar invitation with the Google Meet link.</p></div>`;
+  }catch(err){const mm=document.getElementById("bmsg");if(mm){mm.className="bmsg err";mm.textContent=err.message||"Something went wrong. Please try again."}const bb=document.getElementById("bsend");if(bb){bb.disabled=false;bb.textContent="Request this time"}}
+});
+loadBooking();
 const f=document.getElementById('cf'), st=document.getElementById('cfstatus'), btn=document.getElementById('cf-send');
 f.addEventListener('submit',async e=>{
   e.preventDefault(); st.className=''; st.textContent='';
