@@ -67,7 +67,12 @@ async function admin(request, env, url) {
       }
     }
     // the dashboard page itself
-    if (p === "/admin/" || p === "/admin/index.html") return env.ASSETS.fetch(new Request(origin + "/admin/index.html", request));
+    if (p === "/admin/index.html") return Response.redirect(origin + "/admin/", 302);
+    if (p === "/admin/") {
+      // ask the static files for the folder URL itself, so no trailing-slash redirect happens
+      const page = await env.ASSETS.fetch(new Request(origin + "/admin/", { headers: request.headers }));
+      return new Response(page.body, { status: page.status, headers: { "content-type": "text/html; charset=utf-8", "cache-control": "no-store" } });
+    }
     return json({ ok: false, error: "Not found" }, 404);
   } catch (e) {
     return json({ ok: false, error: e.message }, 500);
