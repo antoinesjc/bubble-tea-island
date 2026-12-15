@@ -1,0 +1,12 @@
+{
+  // New bubbleteaisland.com site: static files only, served from ./site
+  "name": "bubble-tea-island",
+  "compatibility_date": "2026-12-15",
+  "assets": {
+    "directory": "./site"
+  },
+  // Preview address while the main domain still runs on Odoo
+  "routes": [
+    { "pattern": "new.bubbleteaisland.com", "custom_domain": true }
+  ]
+}

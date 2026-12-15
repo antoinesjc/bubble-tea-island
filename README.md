@@ -1,5 +1,11 @@
 # Bubble Tea Island
 
+## New website (`/site`)
+
+The new bubbleteaisland.com homepage, deployed to Cloudflare Workers as static files (`wrangler.jsonc`).
+Every push to `main` redeploys it through Workers Builds. It is served at https://new.bubbleteaisland.com
+while the main domain still runs on Odoo.
+
 Tools and widgets for [bubbleteaisland.com](https://www.bubbleteaisland.com).
 
 ## Taipei events calendar (`/events`)
