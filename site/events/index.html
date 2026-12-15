@@ -25,7 +25,7 @@
       <a href="/contact/" data-k="contact">Contact</a>
       <a class="mob" href="/#newsletter">Newsletter</a>
     </nav>
-    <a class="pill" href="/contact/#book">Book a consultation</a>
+    <a class="pill" href="/contact/#book">Free consultation</a>
   </div>
 </div>
 
@@ -34,7 +34,7 @@
   <div class="wrap">
     <h1>Events in <em>Taipei</em>, picked by hand every week.</h1>
     <p>Chamber lunches, founder meetups, tech nights and relaxed mixers for people who just arrived. Free to browse, free to subscribe.</p>
-    <p style="display:flex;gap:12px;flex-wrap:wrap;margin-top:28px"><a class="pill big" href="#calendar">Browse the calendar</a><a class="pill big white" href="https://calendar.google.com/calendar/u/0?cid=MjY1MTY5NGE1ZTI5M2Y1NzQ0N2U1N2YzNTUwMGU4ZmJkZDA5YmNiZjNmYTkzNTEwZDIyM2U2M2MwZDc5OWJkOUBncm91cC5jYWxlbmRhci5nb29nbGUuY29t">Add to Google Calendar</a></p>
+    <p style="display:flex;gap:12px;flex-wrap:wrap;margin-top:28px"><a class="pill big" href="#calendar">Browse the calendar</a><a class="pill big white" href="https://calendar.google.com/calendar/u/0?cid=MjY1MTY5NGE1ZTI5M2Y1NzQ0N2U1N2YzNTUwMGU4ZmJkZDA5YmNiZjNmYTkzNTEwZDIyM2U2M2MwZDc5OWJkOUBncm91cC5jYWxlbmRhci5nb29nbGUuY29t" target="_blank" rel="noopener">Add to Google Calendar</a></p>
   </div>
 </section>
 
@@ -44,9 +44,8 @@
 .how b{display:block;font:600 18px Poppins,sans-serif;margin-bottom:6px}
 .how span{font-weight:400;font-size:15px;color:#555}
 .how .n{width:36px;height:36px;border-radius:50%;background:var(--tint);color:var(--green);display:grid;place-items:center;font:700 16px Poppins,sans-serif;margin-bottom:12px}
-.calcard{background:#fff;border-radius:14px;box-shadow:0 0 0 1px #ececec;overflow:hidden}
-.calcard iframe{display:block;width:100%;border:0;height:900px}
 @media(max-width:900px){.how{grid-template-columns:1fr;margin-top:24px}}
+@media(max-width:700px){.how{display:none}}
 </style>
 <div class="wrap"><div class="how">
   <div><span class="n">1</span><b>Checked every week</b><span>Each event is chosen by hand from chambers of commerce, startup hubs and community groups.</span></div>
@@ -54,13 +53,298 @@
   <div><span class="n">3</span><b>Never miss one</b><span>Add the calendar to Google Calendar, or get the best picks twice a month by email.</span></div>
 </div></div>
 
-<section class="sec" id="calendar">
+<style>
+#calendar{padding:72px 0 80px;background:linear-gradient(180deg,#fff 0,#fbf7f2 260px,#fbf7f2 100%)}
+.ctop{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;margin-bottom:26px}
+.ctop h2{font-size:clamp(30px,3.4vw,42px)}
+.ctop p{margin:8px 0 0;font-weight:400;color:#555}
+.ctop .acts{display:flex;gap:10px;flex-wrap:wrap}
+.ctop .acts .pill{min-height:46px;font-size:15px}
+.pill.ghost{background:#fff;box-shadow:inset 0 0 0 1.5px var(--green);color:var(--green)}
+.pill.ghost:hover{background:#eef5f0}
+
+.cbar{background:#fff;border-radius:18px;box-shadow:0 0 0 1px #ece6df,0 12px 30px rgba(60,40,20,.06);padding:18px;display:flex;flex-direction:column;gap:14px;position:relative;z-index:2}
+.crow{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.seg{display:inline-flex;background:#f3eee8;border-radius:999px;padding:4px}
+.seg button{border:0;background:transparent;border-radius:999px;min-height:38px;padding:0 16px;font:500 15px Poppins,sans-serif;color:#5b5f63;cursor:pointer}
+.seg button[aria-pressed=true]{background:#fff;color:var(--ink);box-shadow:0 1px 4px rgba(0,0,0,.12)}
+.seg button .c{color:#9a9a9a;font-weight:400;margin-left:4px;font-size:13px}
+.csearch{flex:1;min-width:200px;position:relative}
+.csearch input{width:100%;min-height:46px;border:1px solid #e3ddd6;border-radius:999px;padding:0 16px 0 42px;font:400 16px Roboto,sans-serif;background:#fff}
+.csearch svg{position:absolute;left:15px;top:50%;transform:translateY(-50%);color:#8a8f94}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{border:1px solid #e3ddd6;background:#fff;border-radius:999px;min-height:38px;padding:0 14px;font:500 14px Poppins,sans-serif;color:#3a3f44;cursor:pointer;display:inline-flex;align-items:center;gap:8px}
+.chip .dot{width:9px;height:9px;border-radius:50%;background:var(--c)}
+.chip .c{color:#9a9a9a;font-weight:400}
+.chip[aria-pressed=true]{background:var(--c,var(--green));border-color:var(--c,var(--green));color:#fff}
+.chip[aria-pressed=true] .dot{background:#fff}
+.chip[aria-pressed=true] .c{color:rgba(255,255,255,.8)}
+
+.strip{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 6px;scrollbar-width:thin;scroll-snap-type:x proximity}
+.day{flex:none;width:64px;border:1px solid #ece6df;background:#fff;border-radius:14px;padding:8px 0 9px;text-align:center;cursor:pointer;scroll-snap-align:start;font-family:Poppins,sans-serif;color:var(--ink)}
+.day .w{display:block;font-size:12px;color:#8a8f94;font-weight:500}
+.day .d{display:block;font-size:21px;font-weight:700;line-height:1.25}
+.day .dots{display:flex;gap:3px;justify-content:center;height:6px;margin-top:3px}
+.day .dots i{width:6px;height:6px;border-radius:50%;background:var(--c)}
+.day.all{width:auto;padding:0 16px;display:flex;align-items:center;font:600 14px Poppins,sans-serif}
+.day.empty{opacity:.55}
+.day.today .w{color:var(--green)}
+.day[aria-pressed=true]{background:var(--green);border-color:var(--green);color:#fff}
+.day[aria-pressed=true] .w{color:#d7e8dc}
+.day[aria-pressed=true] .dots i{background:#fff}
+
+.cbody{margin-top:28px}
+.feat{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);background:#fff;border-radius:18px;overflow:hidden;box-shadow:0 0 0 1px #ece6df;margin-bottom:28px}
+.feat .ph{min-height:260px;background:#bbb center/cover;position:relative}
+.feat .ph::after{content:"Featured";position:absolute;left:16px;top:16px;background:var(--sand);color:var(--ink);font:600 13px Poppins,sans-serif;border-radius:999px;padding:6px 12px}
+.feat .tx{padding:28px 30px;display:flex;flex-direction:column;gap:10px}
+.feat .when{font:600 14px Poppins,sans-serif;color:var(--c)}
+.feat h3{font:700 26px/1.25 Poppins,sans-serif}
+.feat h3 a{color:var(--ink);text-decoration:none}
+.feat p{margin:0;font-weight:400;color:#555}
+
+.expo{margin-bottom:30px}
+.expo h3,.agenda .dh{font:600 15px Poppins,sans-serif;color:#5b5f63;margin:0 0 12px;display:flex;align-items:center;gap:10px}
+.expo .row{display:flex;gap:12px;overflow-x:auto;padding-bottom:6px;scrollbar-width:thin}
+.ex{flex:none;width:260px;background:#fff;border-radius:14px;box-shadow:0 0 0 1px #ece6df;padding:14px 16px;display:flex;flex-direction:column;gap:4px;text-decoration:none;color:var(--ink);border-top:4px solid var(--c)}
+.ex:hover{box-shadow:0 0 0 1px var(--c),0 8px 18px rgba(0,0,0,.06)}
+.ex .r{font:600 13px Poppins,sans-serif;color:var(--c)}
+.ex b{font:600 16px/1.35 Poppins,sans-serif;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.ex span{font-size:14px;color:#666;font-weight:400;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+.agenda .group{display:grid;grid-template-columns:120px minmax(0,1fr);gap:20px;padding:22px 0;border-top:1px solid #ebe4dc}
+.agenda .group:first-child{border-top:0;padding-top:0}
+.dlabel{position:sticky;top:104px;align-self:start;font-family:Poppins,sans-serif}
+.dlabel .w{display:block;font-size:14px;font-weight:600;color:var(--green)}
+.dlabel .d{display:block;font-size:38px;font-weight:700;line-height:1.05}
+.dlabel .m{display:block;font-size:14px;color:#777;font-weight:500}
+.evs{display:flex;flex-direction:column;gap:12px}
+.ev{display:grid;grid-template-columns:150px minmax(0,1fr) auto;gap:18px;background:#fff;border-radius:16px;box-shadow:0 0 0 1px #ece6df;overflow:hidden;align-items:stretch}
+.ev:hover{box-shadow:0 0 0 1px #d8cfc4,0 10px 24px rgba(60,40,20,.08)}
+.ev .th{background:#ccc center/cover;position:relative;min-height:118px}
+.ev .th::after{content:"";position:absolute;inset:0;box-shadow:inset 5px 0 0 var(--c)}
+.ev .mid{padding:16px 0;display:flex;flex-direction:column;gap:6px;min-width:0}
+.ev .top{display:flex;gap:10px;align-items:center;flex-wrap:wrap;font:600 13px Poppins,sans-serif}
+.ev .time{color:var(--ink)}
+.ev .cat{color:var(--c)}
+.ev h3{font:600 18px/1.35 Poppins,sans-serif}
+.ev h3 a{color:var(--ink);text-decoration:none}
+.ev h3 a:hover{color:var(--green)}
+.ev .info{display:flex;gap:14px;flex-wrap:wrap;font-size:14px;color:#666;font-weight:400}
+.ev .info span{display:inline-flex;gap:5px;align-items:center}
+.tagl{display:flex;gap:6px;flex-wrap:wrap}
+.tg{font:500 12px Poppins,sans-serif;border-radius:999px;padding:3px 10px;background:#f3eee8;color:#5b5f63}
+.tg.free{background:#e2efe6;color:var(--green)}
+.ev .side{padding:16px 18px 16px 0;display:flex;flex-direction:column;justify-content:center;gap:8px;align-items:flex-end}
+.ev .side .pill{min-height:40px;font-size:14px;padding:0 18px}
+.ev .side .add{font:500 13px Poppins,sans-serif;color:var(--green);text-decoration:none;white-space:nowrap}
+.ev .side .add:hover{text-decoration:underline}
+.more{display:flex;justify-content:center;margin-top:24px}
+.cempty,.cload{background:#fff;border-radius:16px;box-shadow:0 0 0 1px #ece6df;padding:40px;text-align:center;font-weight:400;color:#555}
+.cempty b{display:block;font:600 18px Poppins,sans-serif;color:var(--ink);margin-bottom:6px}
+.sk{height:118px;border-radius:16px;background:linear-gradient(90deg,#f1ebe4,#f8f4ef,#f1ebe4);background-size:200% 100%;animation:sk 1.4s linear infinite;margin-bottom:12px}
+@keyframes sk{to{background-position:-200% 0}}
+
+.mhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+.mhead h3{font:700 26px Poppins,sans-serif}
+.mnav{display:flex;gap:8px}
+.mnav button{width:42px;height:42px;border-radius:50%;border:1px solid #e3ddd6;background:#fff;cursor:pointer;font:500 18px Poppins,sans-serif;color:var(--ink)}
+.mnav .t{width:auto;border-radius:999px;padding:0 16px;font-size:14px}
+.mgrid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.mgrid .wd{text-align:center;font:600 12px Poppins,sans-serif;color:#8a8f94;padding:4px 0}
+.cell{background:#fff;border-radius:12px;min-height:118px;padding:8px;box-shadow:0 0 0 1px #ece6df;display:flex;flex-direction:column;gap:4px;text-align:left;border:0;cursor:pointer;font:inherit;color:inherit}
+.cell:hover{box-shadow:0 0 0 1.5px var(--green)}
+.cell.out{background:transparent;box-shadow:0 0 0 1px #f0ebe5;opacity:.55}
+.cell .n{font:600 14px Poppins,sans-serif;display:flex;justify-content:space-between;align-items:center}
+.cell.today .n b{background:var(--green);color:#fff;border-radius:999px;padding:1px 8px}
+.cell .x{font-size:11px;color:#8a8f94;font-weight:500}
+.mini{font:500 12px/1.3 Roboto,sans-serif;padding:3px 6px;border-radius:6px;background:color-mix(in srgb,var(--c) 14%,#fff);color:#2c3136;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;border-left:3px solid var(--c)}
+.cell .plus{font:600 12px Poppins,sans-serif;color:var(--green)}
+.mlegend{margin-top:12px;font-size:14px;color:#777;font-weight:400}
+
+@media(max-width:1000px){
+  .feat{grid-template-columns:1fr}.feat .ph{min-height:200px}
+  .agenda .group{grid-template-columns:1fr;gap:10px}
+  .dlabel{position:static;display:flex;gap:8px;align-items:baseline}
+  .dlabel .d{font-size:22px}
+}
+@media(max-width:700px){
+  .ev{grid-template-columns:96px minmax(0,1fr);gap:14px}
+  .ev .th{min-height:100%}
+  .ev .side{grid-column:2;flex-direction:row;justify-content:flex-start;padding:0 14px 14px 0;align-items:center;margin-top:-6px}
+  .ev .mid{padding:14px 14px 0 0}
+  .mgrid{gap:3px}.cell{min-height:64px;padding:5px}.mini{display:none}
+  .cell .dotrow{display:flex;gap:3px;flex-wrap:wrap}
+  .cbar{padding:14px}
+  .chips{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px;margin:0 -14px;padding-left:14px;padding-right:14px}
+  .chip{flex:none}
+  .ctop .acts{width:100%}.ctop .acts .pill{flex:1}
+}
+@media(min-width:701px){.cell .dotrow{display:none}}
+.cell .dotrow i{width:6px;height:6px;border-radius:50%;background:var(--c)}
+@media (prefers-reduced-motion:reduce){.sk{animation:none}}
+</style>
+
+<section id="calendar">
   <div class="wrap">
-    <div class="head"><h2><span class="g">This month</span> in Taipei</h2><a href="/contact/?topic=event">Suggest an event →</a></div>
-    <p class="lede">Switch between the list and the month view, or filter by category.</p>
-    <div class="calcard"><iframe id="cal" src="/events/calendar.html" title="Calendar of networking and social events in Taipei" loading="lazy"></iframe></div>
+    <div class="ctop">
+      <div><h2><span class="g">What's on</span> in Taipei</h2><p id="csub">Loading this week's events…</p></div>
+      <div class="acts"><a class="pill ghost" id="subscribe" href="https://calendar.google.com/calendar/u/0?cid=MjY1MTY5NGE1ZTI5M2Y1NzQ0N2U1N2YzNTUwMGU4ZmJkZDA5YmNiZjNmYTkzNTEwZDIyM2U2M2MwZDc5OWJkOUBncm91cC5jYWxlbmRhci5nb29nbGUuY29t" target="_blank" rel="noopener">+ Add to Google Calendar</a><a class="pill" href="/contact/?topic=event">Suggest an event</a></div>
+    </div>
+
+    <div class="cbar">
+      <div class="crow">
+        <div class="seg" role="group" aria-label="View"><button type="button" data-view="agenda" aria-pressed="true">Agenda</button><button type="button" data-view="month" aria-pressed="false">Month</button></div>
+        <label class="csearch"><span style="position:absolute;left:-9999px">Search events</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="cq" type="search" placeholder="Search events, venues or organisers"></label>
+        <div class="seg" role="group" aria-label="Price" id="cost"></div>
+      </div>
+      <div class="chips" id="cats" role="group" aria-label="Event type"></div>
+      <div class="strip" id="strip" role="group" aria-label="Pick a day"></div>
+    </div>
+
+    <div class="cbody" id="cbody" aria-live="polite"><div class="sk"></div><div class="sk"></div><div class="sk"></div></div>
   </div>
 </section>
+
+<script>
+{
+const CSV="https://docs.google.com/spreadsheets/d/e/2PACX-1vTLqj3zEUAcQnqZ_zY0eUTSl1aOH71JWYHNOHmdHkQo7J4_kpDlG8rEDTRJ8BdDgjVigbc5HWELlbr0/pub?gid=1&single=true&output=csv";
+const TZ="Asia/Taipei";
+const CATS={"Networking":["#41754e","networking"],"Business & Trade":["#9a6233","business-event"],"Startup & Tech":["#4f67a6","meetup"],"Talks & Conferences":["#c07a22","talk"],"Social":["#cc5f78","mixer"],"Culture":["#7d5ba6","night-market"],"Trade Shows":["#2f7f86","expo"]};
+const col=c=>(CATS[c]||["#41754e"])[0], img=c=>'/img/photos/'+((CATS[c]||[0,"taipei-skyline"])[1])+'-sm.webp';
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const pad=n=>String(n).padStart(2,"0");
+const iso=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+const D=s=>{const[y,m,d]=s.split("-").map(Number);return new Date(y,m-1,d)};
+const TODAY=(()=>{const d=new Date(new Date().toLocaleString("en-US",{timeZone:TZ}));return iso(d)})();
+const addDays=(s,n)=>{const d=D(s);d.setDate(d.getDate()+n);return iso(d)};
+const fmt=(s,o)=>D(s).toLocaleDateString("en-GB",o);
+const ICON={clock:'<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',pin:'<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>',org:'<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3 20a6 6 0 0 1 12 0M16 4a3 3 0 0 1 0 6M21 20a6 6 0 0 0-4-5.6"/></svg>'};
+
+function parseCSV(t){const R=[];let r=[],f="",q=false;for(let i=0;i<t.length;i++){const c=t[i];if(q){if(c=='"'){if(t[i+1]=='"'){f+='"';i++}else q=false}else f+=c}else if(c=='"')q=true;else if(c==","){r.push(f);f=""}else if(c=="\n"||c=="\r"){if(c=="\r"&&t[i+1]=="\n")i++;r.push(f);R.push(r);r=[];f=""}else f+=c}if(f!==""||r.length){r.push(f);R.push(r)}return R}
+function nDate(v){v=(v||"").trim();if(/^\d{4}-\d{2}-\d{2}$/.test(v))return v;const m=v.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/);if(m)return`${m[3]}-${pad(m[1])}-${pad(m[2])}`;const d=new Date(v);return isNaN(d)?"":iso(d)}
+const nTime=v=>{const m=(v||"").match(/(\d{1,2}):(\d{2})/);return m?`${pad(m[1])}:${m[2]}`:""};
+function cost(p){p=(p||"").trim().toLowerCase();if(!p)return"unknown";if(/^(free|免費|complimentary)\b|free entry|free admission|^nt\$\s*0$/.test(p))return"free";if(/\d|nt\$|us\$|€|\$|paid|ticket/.test(p))return"paid";return"unknown"}
+function gcal(e){const d=e.date.replace(/-/g,"");let dates;if(e.start&&!e.endDate){dates=d+"T"+e.start.replace(":","")+"00/"+d+"T"+(e.end||e.start).replace(":","")+"00"}else{dates=d+"/"+addDays(e.endDate||e.date,1).replace(/-/g,"")}const p=new URLSearchParams({action:"TEMPLATE",text:e.title,dates,ctz:TZ,location:e.venue,details:`${e.description}\n\n${e.link}\n\nVia Bubble Tea Island`});return"https://calendar.google.com/calendar/render?"+p}
+
+let EV=[];
+const S={view:"agenda",cats:new Set(),cost:"all",q:"",day:"",month:null,shown:14};
+const multi=e=>!!e.endDate;
+const on=(e,day)=>e.date<=day&&(e.endDate||e.date)>=day;
+function match(e){
+  if(S.cats.size&&!S.cats.has(e.category))return false;
+  if(S.cost!=="all"&&e.cost!==S.cost)return false;
+  if(S.q){const q=S.q.toLowerCase();if(!(e.title+" "+e.venue+" "+e.organizer+" "+e.category+" "+e.description).toLowerCase().includes(q))return false}
+  return true;
+}
+const upcoming=()=>EV.filter(e=>(e.endDate||e.date)>=TODAY);
+
+function tags(e){return`<div class="tagl">${e.cost==="free"?'<span class="tg free">Free</span>':e.price&&!/^see /i.test(e.price)?`<span class="tg">${esc(e.price)}</span>`:""}${e.language?`<span class="tg">${esc(e.language)}</span>`:""}</div>`}
+function evCard(e){
+  const c=col(e.category);
+  const time=e.start?`${e.start}${e.end?"–"+e.end:""}`:"All day";
+  const title=e.link?`<a href="${esc(e.link)}" target="_blank" rel="noopener">${esc(e.title)}</a>`:esc(e.title);
+  return`<article class="ev" style="--c:${c}"><div class="th" style="background-image:url('${img(e.category)}')" aria-hidden="true"></div>
+  <div class="mid"><div class="top"><span class="time">${esc(time)}</span><span class="cat">${esc(e.category)}</span></div><h3>${title}</h3>
+  <div class="info">${e.venue?`<span>${ICON.pin}${esc(e.venue)}</span>`:""}${e.organizer?`<span>${ICON.org}${esc(e.organizer)}</span>`:""}</div>${tags(e)}</div>
+  <div class="side">${e.link?`<a class="pill" href="${esc(e.link)}" target="_blank" rel="noopener">Details</a>`:""}<a class="add" href="${esc(gcal(e))}" target="_blank" rel="noopener">+ Add to calendar</a></div></article>`;
+}
+function featCard(e){
+  const c=col(e.category);
+  const when=multi(e)?`${fmt(e.date,{weekday:"short",day:"numeric",month:"short"})} to ${fmt(e.endDate,{day:"numeric",month:"short"})}`:fmt(e.date,{weekday:"long",day:"numeric",month:"long"})+(e.start?" · "+e.start:"");
+  return`<article class="feat" style="--c:${c}"><div class="ph" style="background-image:url('${img(e.category).replace("-sm","")}')" aria-hidden="true"></div><div class="tx">
+  <span class="when">${esc(when)}</span><h3>${e.link?`<a href="${esc(e.link)}" target="_blank" rel="noopener">${esc(e.title)}</a>`:esc(e.title)}</h3>
+  ${e.description?`<p>${esc(e.description.length>220?e.description.slice(0,217)+"…":e.description)}</p>`:""}
+  <div class="info" style="display:flex;gap:14px;flex-wrap:wrap;font-size:14px;color:#666">${e.venue?`<span>${ICON.pin} ${esc(e.venue)}</span>`:""}${e.organizer?`<span>${ICON.org} ${esc(e.organizer)}</span>`:""}</div>${tags(e)}
+  <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:6px">${e.link?`<a class="pill" href="${esc(e.link)}" target="_blank" rel="noopener">Details and registration</a>`:""}<a class="add" style="font:500 14px Poppins,sans-serif;color:var(--green)" href="${esc(gcal(e))}" target="_blank" rel="noopener">+ Add to calendar</a></div></div></article>`;
+}
+function exCard(e){return`<a class="ex" style="--c:${col(e.category)}" href="${esc(e.link||gcal(e))}" target="_blank" rel="noopener"><span class="r">${fmt(e.date,{day:"numeric",month:"short"})} – ${fmt(e.endDate,{day:"numeric",month:"short"})}</span><b>${esc(e.title)}</b><span>${esc(e.venue||e.organizer||e.category)}</span></a>`}
+
+function renderFilters(){
+  const up=upcoming(),cnt={};up.forEach(e=>cnt[e.category]=(cnt[e.category]||0)+1);
+  $("cats").innerHTML=`<button type="button" class="chip" data-cat="" aria-pressed="${!S.cats.size}">All types <span class="c">${up.length}</span></button>`+
+    Object.keys(CATS).filter(c=>cnt[c]).map(c=>`<button type="button" class="chip" data-cat="${esc(c)}" style="--c:${col(c)}" aria-pressed="${S.cats.has(c)}"><span class="dot"></span>${esc(c)} <span class="c">${cnt[c]}</span></button>`).join("");
+  $("cost").innerHTML=[["all","Any price"],["free","Free"],["paid","Paid"]].map(([k,l])=>`<button type="button" data-cost="${k}" aria-pressed="${S.cost===k}">${l}${k!=="all"?`<span class="c">${up.filter(e=>e.cost===k).length}</span>`:""}</button>`).join("");
+  const days=[...Array(21)].map((_,i)=>addDays(TODAY,i)),vis=up.filter(match);
+  $("strip").innerHTML=`<button type="button" class="day all" data-day="" aria-pressed="${!S.day}">All dates</button>`+days.map(d=>{
+    const es=vis.filter(e=>!multi(e)&&e.date===d);
+    const dots=es.slice(0,4).map(e=>`<i style="--c:${col(e.category)}"></i>`).join("");
+    const w=d===TODAY?"Today":d===addDays(TODAY,1)?"Tmrw":fmt(d,{weekday:"short"});
+    return`<button type="button" class="day${d===TODAY?" today":""}${es.length?"":" empty"}" data-day="${d}" aria-pressed="${S.day===d}" aria-label="${fmt(d,{weekday:"long",day:"numeric",month:"long"})}, ${es.length} events"><span class="w">${w}</span><span class="d">${D(d).getDate()}</span><span class="dots">${dots}</span></button>`}).join("");
+  document.querySelectorAll("[data-view]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.view===S.view));
+  $("strip").style.display=S.view==="agenda"?"":"none";
+}
+
+function renderAgenda(){
+  const vis=upcoming().filter(match);
+  const single=vis.filter(e=>!multi(e)&&(!S.day||e.date===S.day));
+  const ex=vis.filter(e=>multi(e)&&(!S.day||on(e,S.day)));
+  const feat=S.day||S.q?[]:vis.filter(e=>e.featured).slice(0,1);
+  const featSet=new Set(feat);
+  let h=feat.map(featCard).join("");
+  if(ex.length)h+=`<div class="expo"><h3>${S.day?"Exhibitions and trade shows open that day":"Exhibitions and trade shows running soon"} <span class="tg">${ex.length}</span></h3><div class="row">${ex.map(exCard).join("")}</div></div>`;
+  const list=single.filter(e=>!featSet.has(e));
+  if(!list.length&&!ex.length&&!feat.length)return`<div class="cempty"><b>No events match yet</b>${S.day?"Nothing listed for that day. Try another date.":"Try fewer filters, or check back next week: new events are added every week."}</div>`;
+  if(!list.length)return h;
+  const groups={};list.slice(0,S.shown).forEach(e=>(groups[e.date]||=[]).push(e));
+  h+=`<div class="agenda">`+Object.entries(groups).map(([d,es])=>{
+    const w=d===TODAY?"Today":d===addDays(TODAY,1)?"Tomorrow":fmt(d,{weekday:"long"});
+    return`<div class="group"><div class="dlabel"><span class="w">${w}</span><span class="d">${D(d).getDate()}</span><span class="m">${fmt(d,{month:"short",year:"numeric"})}</span></div><div class="evs">${es.map(evCard).join("")}</div></div>`}).join("")+`</div>`;
+  if(list.length>S.shown)h+=`<div class="more"><button type="button" class="pill ghost" data-more>Show more events (${list.length-S.shown} left)</button></div>`;
+  return h;
+}
+
+function renderMonth(){
+  if(!S.month){const t=D(TODAY);S.month=new Date(t.getFullYear(),t.getMonth(),1)}
+  const f=S.month,y=f.getFullYear(),m=f.getMonth(),off=(f.getDay()+6)%7;
+  const total=Math.ceil((off+new Date(y,m+1,0).getDate())/7)*7;
+  const vis=EV.filter(match);
+  let cells="";
+  for(let i=0;i<total;i++){
+    const d=iso(new Date(y,m,1-off+i)),inM=D(d).getMonth()===m;
+    const es=vis.filter(e=>!multi(e)&&e.date===d).sort((a,b)=>(a.start||"").localeCompare(b.start||""));
+    const nx=vis.filter(e=>multi(e)&&on(e,d)).length;
+    cells+=`<button type="button" class="cell${inM?"":" out"}${d===TODAY?" today":""}" data-pick="${d}" aria-label="${fmt(d,{weekday:"long",day:"numeric",month:"long"})}: ${es.length} events${nx?", "+nx+" exhibitions":""}">
+      <span class="n"><b>${D(d).getDate()}</b>${nx?`<span class="x">${nx} expo</span>`:""}</span>
+      ${es.slice(0,3).map(e=>`<span class="mini" style="--c:${col(e.category)}">${e.start?e.start+" ":""}${esc(e.title)}</span>`).join("")}
+      ${es.length>3?`<span class="plus">+${es.length-3} more</span>`:""}
+      <span class="dotrow">${es.slice(0,5).map(e=>`<i style="--c:${col(e.category)}"></i>`).join("")}</span></button>`;
+  }
+  return`<div class="mhead"><h3>${f.toLocaleDateString("en-GB",{month:"long",year:"numeric"})}</h3><div class="mnav"><button type="button" class="t" data-nav="0">Today</button><button type="button" data-nav="-1" aria-label="Previous month">‹</button><button type="button" data-nav="1" aria-label="Next month">›</button></div></div>
+  <div class="mgrid">${["Mon","Tue","Wed","Thu","Fri","Sat","Sun"].map(w=>`<div class="wd">${w}</div>`).join("")}${cells}</div>
+  <p class="mlegend">Click a day to see its events. Multi-day exhibitions are counted in the corner of each day.</p>`;
+}
+
+function render(){
+  renderFilters();
+  $("cbody").innerHTML=S.view==="agenda"?renderAgenda():renderMonth();
+  const n=upcoming().filter(e=>!multi(e)&&e.date<=addDays(TODAY,6)).length;
+  $("csub").textContent=`${n} event${n===1?"":"s"} in the next 7 days, plus ${upcoming().filter(multi).length} exhibitions and trade shows. Updated every week.`;
+}
+
+document.getElementById("calendar").addEventListener("click",ev=>{
+  const t=ev.target.closest("button");if(!t)return;
+  if(t.dataset.view){S.view=t.dataset.view;render();return}
+  if("cost"in t.dataset){S.cost=t.dataset.cost;S.shown=14;render();return}
+  if("cat"in t.dataset){const c=t.dataset.cat;if(!c)S.cats.clear();else S.cats.has(c)?S.cats.delete(c):S.cats.add(c);S.shown=14;render();return}
+  if("day"in t.dataset){S.day=S.day===t.dataset.day?"":t.dataset.day;S.shown=14;render();return}
+  if("more"in t.dataset){S.shown+=14;render();return}
+  if(t.dataset.nav){const n=Number(t.dataset.nav),b=D(TODAY);S.month=n?new Date(S.month.getFullYear(),S.month.getMonth()+n,1):new Date(b.getFullYear(),b.getMonth(),1);render();return}
+  if(t.dataset.pick){S.view="agenda";S.day=t.dataset.pick>=TODAY?t.dataset.pick:"";render();$("cbody").scrollIntoView({behavior:"smooth",block:"start"});return}
+});
+let qt;$("cq").addEventListener("input",e=>{clearTimeout(qt);qt=setTimeout(()=>{S.q=e.target.value.trim();S.shown=14;render()},150)});
+
+fetch(CSV+"&t="+Date.now()).then(r=>{if(!r.ok)throw 0;return r.text()}).then(text=>{
+  const rows=parseCSV(text),head=rows.shift().map(h=>h.trim().toLowerCase()),c=n=>head.indexOf(n),g=(r,n)=>(r[c(n)]||"").trim();
+  EV=rows.map(r=>({date:nDate(g(r,"date")),start:nTime(g(r,"start")),end:nTime(g(r,"end")),title:g(r,"title"),category:g(r,"category"),organizer:g(r,"organizer"),venue:g(r,"venue"),price:g(r,"price"),language:g(r,"language"),link:g(r,"link"),description:g(r,"description"),endDate:nDate(g(r,"end date")),featured:/^(true|yes|y|x|1|✓|✔)$/i.test(g(r,"featured"))}))
+    .map(e=>({...e,endDate:e.endDate&&e.endDate>e.date?e.endDate:"",cost:cost(e.price)})).filter(e=>e.date&&e.title)
+    .sort((a,b)=>(a.date+a.start).localeCompare(b.date+b.start));
+  render();
+}).catch(()=>{$("cbody").innerHTML=`<div class="cempty"><b>The calendar couldn't load right now</b>Please refresh the page in a moment, or <a href="${$("subscribe").href}" target="_blank" rel="noopener">open it in Google Calendar</a>.</div>`;$("csub").textContent="Updated every week."});
+}
+</script>
+
 
 <style>
 .mosaic{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:16px}
@@ -122,12 +406,6 @@
   </div>
 </section>
 
-<script>
-{
-const f=document.getElementById('cal');
-addEventListener('message',e=>{if(e.data&&e.data.type==='bti-events-height'){f.style.height=Math.max(600,e.data.height)+'px'}});
-}
-</script>
 
 </main>
 <footer>
@@ -137,8 +415,8 @@ addEventListener('message',e=>{if(e.data&&e.data.type==='bti-events-height'){f.s
       <p style="margin:14px 0 0;max-width:24em">Events, jobs and honest guides for internationals building a life in Taipei.</p>
     </div>
     <div><h3>Explore</h3><ul><li><a href="/events/">Events in Taipei</a></li><li><a href="/jobs/">Jobs</a></li><li><a href="/guides/">Guides</a></li><li><a href="/moving-to-taipei/">Moving to Taipei</a></li></ul></div>
-    <div><h3>About</h3><ul><li><a href="/about/">About</a></li><li><a href="/contact/">Contact</a></li><li><a href="/contact/#book">Book a consultation</a></li><li><a href="/#faq">FAQ</a></li><li><a href="https://polylocal.eu">Polylocal</a></li></ul></div>
-    <div><h3>Follow</h3><ul><li><a href="https://workingtaiwan.substack.com">Newsletter</a></li><li><a href="https://www.instagram.com/thebubbleteaisland/">Instagram</a></li><li><a href="https://www.linkedin.com/in/antoinecollard/">LinkedIn</a></li><li><a href="https://www.mandarinzest.com">Learn Mandarin</a></li></ul></div>
+    <div><h3>About</h3><ul><li><a href="/about/">About</a></li><li><a href="/contact/">Contact</a></li><li><a href="/contact/#book">Free consultation</a></li><li><a href="/#faq">FAQ</a></li><li><a href="https://polylocal.eu" target="_blank" rel="noopener">Polylocal</a></li></ul></div>
+    <div><h3>Follow</h3><ul><li><a href="https://workingtaiwan.substack.com" target="_blank" rel="noopener">Newsletter</a></li><li><a href="https://www.instagram.com/thebubbleteaisland/" target="_blank" rel="noopener">Instagram</a></li><li><a href="https://www.linkedin.com/in/antoinecollard/" target="_blank" rel="noopener">LinkedIn</a></li><li><a href="https://www.mandarinzest.com" target="_blank" rel="noopener">Learn Mandarin</a></li></ul></div>
   </div>
   <div class="wrap base">© 2026 Bubble Tea Island</div>
 </footer>

@@ -16,9 +16,8 @@ key: events
 .how b{display:block;font:600 18px Poppins,sans-serif;margin-bottom:6px}
 .how span{font-weight:400;font-size:15px;color:#555}
 .how .n{width:36px;height:36px;border-radius:50%;background:var(--tint);color:var(--green);display:grid;place-items:center;font:700 16px Poppins,sans-serif;margin-bottom:12px}
-.calcard{background:#fff;border-radius:14px;box-shadow:0 0 0 1px #ececec;overflow:hidden}
-.calcard iframe{display:block;width:100%;border:0;height:900px}
 @media(max-width:900px){.how{grid-template-columns:1fr;margin-top:24px}}
+@media(max-width:700px){.how{display:none}}
 </style>
 <div class="wrap"><div class="how">
   <div><span class="n">1</span><b>Checked every week</b><span>Each event is chosen by hand from chambers of commerce, startup hubs and community groups.</span></div>
@@ -26,13 +25,7 @@ key: events
   <div><span class="n">3</span><b>Never miss one</b><span>Add the calendar to Google Calendar, or get the best picks twice a month by email.</span></div>
 </div></div>
 
-<section class="sec" id="calendar">
-  <div class="wrap">
-    <div class="head"><h2><span class="g">This month</span> in Taipei</h2><a href="/contact/?topic=event">Suggest an event →</a></div>
-    <p class="lede">Switch between the list and the month view, or filter by category.</p>
-    <div class="calcard"><iframe id="cal" src="/events/calendar.html" title="Calendar of networking and social events in Taipei" loading="lazy"></iframe></div>
-  </div>
-</section>
+{{CALENDAR}}
 
 <style>
 .mosaic{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:16px}
@@ -94,9 +87,3 @@ key: events
   </div>
 </section>
 
-<script>
-{
-const f=document.getElementById('cal');
-addEventListener('message',e=>{if(e.data&&e.data.type==='bti-events-height'){f.style.height=Math.max(600,e.data.height)+'px'}});
-}
-</script>

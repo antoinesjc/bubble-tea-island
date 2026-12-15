@@ -1,17 +1,31 @@
-"""Builds the static site in ./site from ./templates.
+"""Builds the static site in ./site from ./templates and ./content.
 
-Each page in templates/pages/ starts with three lines:
+Pages: each file in templates/pages/ starts with three lines
   title: ...
   desc: ...
   key: ...   (which menu item to highlight)
 followed by a line with --- and then the page body.
+
+Guides: each file in content/guides/*.md starts with meta lines
+  title / desc / cat (study, life, work, moving) / date / short (repeatable)
+then --- and the article in a small markdown dialect:
+  ## heading, ### subheading, paragraphs, "- " and "1. " lists,
+  ![alt](src "caption"), [text](url), **bold**, *italic*,
+  | table | rows  (first row is the header),
+  !tip / !note / !warn text   (callouts),
+  !list Title  followed by "- " lines   (checklist box).
+A guide's URL is /guides/<file name without the trailing -NN>/.
+
 Run:  python3 build.py
 """
+import html, json, math, re
+from datetime import date
 from pathlib import Path
 
 ROOT = Path(__file__).parent
 T = ROOT / "templates"
 OUT = ROOT / "site"
+SITE = "https://new.bubbleteaisland.com"
 
 PAGES = {
     "home.html": "index.html",
@@ -22,22 +36,152 @@ PAGES = {
     "about.html": "about/index.html",
     "contact.html": "contact/index.html",
 }
+CATS = {"moving": "Moving and visas", "work": "Work and career", "study": "Study and Mandarin", "life": "Daily life"}
+START_HERE = ["taiwan-digital-nomad-visa-a-great-way-to-stay-longer-in-taiwan",
+              "how-i-d-actually-go-about-finding-a-job-in-taiwan",
+              "networking-in-taiwan-where-to-start-and-where-to-go"]
+ODOO = "https://www.bubbleteaisland.com"
 
 layout = (T / "layout.html").read_text()
 header = (T / "header.html").read_text()
 footer = (T / "footer.html").read_text()
+esc = lambda s: html.escape(s, quote=True)
 
+
+# ---------- markdown ----------
+def inline(s):
+    s = esc(s).replace("&#x27;", "'")
+    s = re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", s)
+    s = re.sub(r"(?<![\w*])\*(?!\s)(.+?)(?<!\s)\*(?![\w*])", r"<em>\1</em>", s)
+    s = re.sub(r"\[([^\]]+)\]\(([^)\s]+)\)", lambda m: f'<a href="{m.group(2)}">{m.group(1)}</a>', s)
+    return s
+
+def slugify(s):
+    return re.sub(r"[^a-z0-9]+", "-", s.lower()).strip("-")[:60]
+
+def md(text):
+    out, toc = [], []
+    blocks = re.split(r"\n\s*\n", text.strip())
+    for b in blocks:
+        lines = b.strip().split("\n")
+        first = lines[0]
+        if first.startswith("## "):
+            t = first[3:].strip(); i = slugify(t); toc.append((i, t))
+            out.append(f'<h2 id="{i}">{inline(t)}</h2>')
+        elif first.startswith("### "):
+            t = first[4:].strip(); out.append(f'<h3 id="{slugify(t)}">{inline(t)}</h3>')
+        elif re.match(r"!\[", first):
+            m = re.match(r'!\[([^\]]*)\]\((\S+)(?:\s+"([^"]*)")?\)', first)
+            alt, src, cap = m.group(1), m.group(2), m.group(3)
+            if src.startswith("/web/") or src.startswith("/unsplash/"): src = ODOO + src
+            fig = f'<img src="{esc(src)}" alt="{esc(alt)}" loading="lazy">'
+            out.append(f"<figure>{fig}" + (f"<figcaption>{inline(cap)}</figcaption>" if cap else "") + "</figure>")
+        elif re.match(r"!(tip|note|warn) ", first):
+            kind, rest = first[1:].split(" ", 1)
+            body = " ".join([rest] + lines[1:])
+            out.append(f'<div class="call {kind}">{inline(body)}</div>')
+        elif first.startswith("!list"):
+            title = first[5:].strip()
+            items = "".join(f"<li>{inline(l[2:])}</li>" for l in lines[1:] if l.startswith("- "))
+            out.append(f'<div class="box">' + (f'<b class="t">{inline(title)}</b>' if title else "") + f"<ul>{items}</ul></div>")
+        elif first.startswith("|"):
+            rows = [[c.strip() for c in l.strip().strip("|").split("|")] for l in lines]
+            th = "".join(f"<th>{inline(c)}</th>" for c in rows[0])
+            trs = "".join("<tr>" + "".join(f"<td>{inline(c)}</td>" for c in r) + "</tr>" for r in rows[1:])
+            out.append(f'<div class="tablewrap"><table><thead><tr>{th}</tr></thead><tbody>{trs}</tbody></table></div>')
+        elif all(re.match(r"- ", l) for l in lines):
+            out.append("<ul>" + "".join(f"<li>{inline(l[2:])}</li>" for l in lines) + "</ul>")
+        elif all(re.match(r"\d+\. ", l) for l in lines):
+            out.append("<ol>" + "".join(f"<li>{inline(l.split('. ', 1)[1])}</li>" for l in lines) + "</ol>")
+        else:
+            out.append(f"<p>{inline(' '.join(l.strip() for l in lines))}</p>")
+    return "\n".join(out), toc
+
+
+# ---------- guides ----------
+posts = {p[0]: p for p in json.loads((ROOT / "content/posts.json").read_text())}
+guides = []
+for f in sorted((ROOT / "content/guides").glob("*.md")):
+    raw = f.read_text()
+    meta_part, body = raw.split("\n---\n", 1)
+    meta, short = {}, []
+    for line in meta_part.strip().splitlines():
+        k, v = line.split(": ", 1)
+        if k == "short": short.append(v)
+        else: meta[k] = v
+    odoo_slug = f.stem
+    slug = re.sub(r"-\d+$", "", odoo_slug)
+    cover = ODOO + "/web/image/" + posts[odoo_slug][3] if odoo_slug in posts else ""
+    html_body, toc = md(body)
+    words = len(re.sub(r"<[^>]+>", " ", html_body).split())
+    guides.append(dict(meta, slug=slug, odoo=odoo_slug, short=short, body=html_body, toc=toc,
+                       cover=cover, minutes=max(1, math.ceil(words / 220)), url=f"/guides/{slug}/"))
+guides.sort(key=lambda g: g["date"], reverse=True)
+by_slug = {g["slug"]: g for g in guides}
+
+def card(g, extra=""):
+    return (f'<a class="gc{extra}" data-c="{g["cat"]}" href="{g["url"]}"><span class="cov" style="background-image:url(\'{g["cover"]}\')"></span>'
+            f'<span class="tx"><span class="cat">{CATS[g["cat"]]} · {g["minutes"]} min read</span><b>{esc(g["title"])}</b><span class="more">Read the guide</span></span></a>')
+
+def nice_date(d):
+    y, m, dd = map(int, d.split("-")); return date(y, m, dd).strftime("%-d %B %Y")
+
+art_tpl = (T / "article.html").read_text()
+for g in guides:
+    related = [x for x in guides if x["cat"] == g["cat"] and x is not g] + [x for x in guides if x["cat"] != g["cat"]]
+    tocl = "".join(f'<li><a href="#{i}">{inline(t)}</a></li>' for i, t in g["toc"])
+    short = "".join(f"<li>{inline(s)}</li>" for s in g["short"])
+    body = (art_tpl.replace("{{COVER}}", g["cover"]).replace("{{CAT}}", CATS[g["cat"]]).replace("{{CATKEY}}", g["cat"])
+            .replace("{{TITLE}}", esc(g["title"])).replace("{{DATE}}", nice_date(g["date"])).replace("{{MIN}}", str(g["minutes"]))
+            .replace("{{TOC}}", tocl).replace("{{SHORT}}", short).replace("{{BODY}}", g["body"])
+            .replace("{{RELATED}}", "".join(card(x) for x in related[:3])))
+    page = (layout.replace("{{header}}", header).replace("{{footer}}", footer)
+            .replace("{{title}}", esc(g["title"]) + " · Bubble Tea Island").replace("{{desc}}", esc(g["desc"]))
+            .replace("{{key}}", "guides").replace("{{body}}", body))
+    out = OUT / "guides" / g["slug"] / "index.html"
+    out.parent.mkdir(parents=True, exist_ok=True); out.write_text(page)
+print("built", len(guides), "guides")
+
+counts = {k: sum(1 for g in guides if g["cat"] == k) for k in CATS}
+FILL = {
+    "{{GUIDE_START}}": "".join(card(by_slug[s], " big") for s in START_HERE),
+    "{{GUIDE_CARDS}}": "".join(card(g) for g in guides),
+    "{{GUIDE_TABS}}": f'<button type="button" class="tab" data-c="" aria-pressed="true">All <span>{len(guides)}</span></button>'
+                      + "".join(f'<button type="button" class="tab" data-c="{k}" aria-pressed="false">{v} <span>{counts[k]}</span></button>' for k, v in CATS.items()),
+    "{{CALENDAR}}": (T / "partials/calendar.html").read_text(),
+    "{{LATEST_GUIDES}}": "".join(
+        f'<a class="post" href="{g["url"]}"><span class="cov" style="background-image:url(\'{g["cover"]}\')"></span><div><b>{esc(g["title"])}</b><span>{esc(g["desc"])}</span></div></a>'
+        for g in guides[:4]),
+}
+
+
+# ---------- pages ----------
 for src, dst in PAGES.items():
     raw = (T / "pages" / src).read_text()
     meta_part, body = raw.split("\n---\n", 1)
     meta = dict(line.split(": ", 1) for line in meta_part.strip().splitlines())
-    html = (layout.replace("{{header}}", header)
-                  .replace("{{footer}}", footer)
-                  .replace("{{title}}", meta["title"])
-                  .replace("{{desc}}", meta["desc"])
-                  .replace("{{key}}", meta.get("key", ""))
-                  .replace("{{body}}", body))
+    for k, v in FILL.items(): body = body.replace(k, v)
+    page = (layout.replace("{{header}}", header).replace("{{footer}}", footer)
+                  .replace("{{title}}", meta["title"]).replace("{{desc}}", meta["desc"])
+                  .replace("{{key}}", meta.get("key", "")).replace("{{body}}", body))
     out = OUT / dst
     out.parent.mkdir(parents=True, exist_ok=True)
-    out.write_text(html)
+    out.write_text(page)
     print("built", dst)
+
+
+# ---------- links to other websites open in a new tab ----------
+def new_tab(m):
+    tag = m.group(0)
+    if "target=" in tag: return tag
+    return tag[:-1] + ' target="_blank" rel="noopener">'
+for f in OUT.rglob("*.html"):
+    s = f.read_text()
+    s2 = re.sub(r'<a\b[^>]*\bhref="https?://(?!new\.bubbleteaisland\.com)[^"]*"[^>]*>', new_tab, s)
+    if s2 != s: f.write_text(s2)
+
+# ---------- sitemap (guides hidden from menus stay findable by search engines on the old blog for now) ----------
+urls = ["/", "/events/", "/jobs/", "/guides/", "/moving-to-taipei/", "/about/", "/contact/"] + [g["url"] for g in guides]
+(OUT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+    + "".join(f"  <url><loc>{SITE}{u}</loc></url>\n" for u in urls) + "</urlset>\n")
+print("done")
