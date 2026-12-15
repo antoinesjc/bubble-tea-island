@@ -4,6 +4,7 @@ import { accessEmail } from "./access.js";
 import { allSettings, getSetting, setSetting } from "./store.js";
 import { authUrl, connected, exchangeCode, listCalendars } from "./google.js";
 import { accept, cancel, config, decline, openSlots, requestBooking } from "./booking.js";
+import { importMedia, legacyRedirect, odooPage, renderLegacy, saveLegacy, serveMedia } from "./legacy.js";
 
 const json = (body, status = 200) =>
   new Response(JSON.stringify(body), { status, headers: { "content-type": "application/json", "cache-control": "no-store" } });
@@ -53,10 +54,17 @@ async function admin(request, env, url) {
       return json({ me: who, connected: isOn, googleEmail: s.google_email || "", settings: c, calendars, calError, bookings, messages, now: new Date().toISOString() });
     }
     if (p === "/admin/api/slots") return json(await openSlots(env, { fresh: true }));
+    if (p === "/admin/api/odoo") return odooPage(url.searchParams.get("path") || "");
+    if (p === "/admin/api/legacy-list") {
+      const { results } = await env.DB.prepare("SELECT slug, old_path, title, length(html) AS size FROM legacy_posts ORDER BY slug").all();
+      return json(results);
+    }
     if (request.method === "POST") {
       const d = await request.json().catch(() => ({}));
       if (p === "/admin/api/accept") return json({ ok: true, ...(await accept(env, +d.id)) });
       if (p === "/admin/api/decline") { await decline(env, +d.id, String(d.reason || "").slice(0, 1000), origin); return json({ ok: true }); }
+      if (p === "/admin/api/media") return json(await importMedia(env, d.paths || []));
+      if (p === "/admin/api/legacy") { await saveLegacy(env, d); return json({ ok: true }); }
       if (p === "/admin/api/cancel") { await cancel(env, +d.id); return json({ ok: true }); }
       if (p === "/admin/api/settings") {
         const map = { tz: "tz", windowDays: "window_days", minDays: "min_days", duration: "duration", buffer: "buffer", bookingCalendar: "booking_calendar", adminEmail: "admin_email" };
@@ -96,6 +104,18 @@ export default {
       catch (e) { return json({ ok: false, error: "Booking failed. Please try again or use the message form." }, 500); }
     }
     if (p === "/admin" || p.startsWith("/admin/")) return admin(request, env, url);
+
+    // Everything below only runs for addresses that aren't files of the new site
+    if (p.startsWith("/web/image/") || p.startsWith("/unsplash/")) return (await serveMedia(env, p)) || env.ASSETS.fetch(request);
+    const to = legacyRedirect(url);
+    if (to) return Response.redirect(to.startsWith("http") ? to : url.origin + encodeURI(to), 301);
+    const g = p.match(/^\/guides\/([^/]+)\/?$/);
+    if (g) {
+      const slug = decodeURIComponent(g[1]);
+      if (!p.endsWith("/")) return Response.redirect(url.origin + p + "/", 301);
+      const page = await renderLegacy(env, slug);
+      if (page) return page;
+    }
     return env.ASSETS.fetch(request);
   },
 };

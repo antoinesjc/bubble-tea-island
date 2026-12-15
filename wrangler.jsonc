@@ -14,6 +14,8 @@
   "d1_databases": [
     { "binding": "DB", "database_name": "bti-contact", "database_id": "251dd146-99fa-427a-991f-4a9cd52e68db" }
   ],
+  // Images copied from the old Odoo site, served at their old /web/image and /unsplash addresses
+  "kv_namespaces": [ { "binding": "MEDIA", "id": "e1489d6b20d7457f91ef71937a2ff6f9" } ],
   // Preview address while the main domain still runs on Odoo
   "routes": [
     { "pattern": "new.bubbleteaisland.com", "custom_domain": true }

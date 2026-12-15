@@ -1,0 +1,118 @@
+// Everything that keeps the old Odoo website's addresses working:
+// images copied into KV (served at their old /web/image and /unsplash paths),
+// old blog posts copied into D1 (served, unlisted, at /guides/<slug>/),
+// and permanent redirects from every other old address.
+import { LEGACY_PAGE } from "./legacy_template.js";
+
+const ODOO = "https://www.bubbleteaisland.com";
+
+// One storage key per image, whatever file name or size suffix the link uses
+export function mediaKey(path) {
+  const p = decodeURIComponent(path.split("?")[0]);
+  let m = p.match(/^\/web\/image\/(\d+)(?:-[0-9a-f]+)?(?:\/|$)/);
+  if (m) return "web/" + m[1];
+  m = p.match(/^\/unsplash\/([^/]+)\//);
+  if (m) return "unsplash/" + m[1];
+  return null;
+}
+
+export async function serveMedia(env, path) {
+  const key = mediaKey(path);
+  if (!key) return null;
+  const { value, metadata } = await env.MEDIA.getWithMetadata(key, { type: "stream" });
+  if (!value) return new Response("Image not found", { status: 404 });
+  return new Response(value, { headers: { "content-type": (metadata && metadata.type) || "image/jpeg", "cache-control": "public, max-age=31536000, immutable" } });
+}
+
+// Admin: copy a list of old image paths from Odoo into KV (max ~40 per call)
+export async function importMedia(env, paths) {
+  const out = [];
+  for (const path of paths.slice(0, 40)) {
+    const key = mediaKey(path);
+    if (!key) { out.push({ path, ok: false, error: "not an image path" }); continue; }
+    const existing = await env.MEDIA.get(key, { type: "stream" });
+    if (existing) { await existing.cancel(); out.push({ path, ok: true, skipped: true }); continue; }
+    try {
+      const r = await fetch(ODOO + path.split("?")[0], { headers: { "user-agent": "BTI migration" } });
+      const type = r.headers.get("content-type") || "";
+      if (!r.ok || !type.startsWith("image/")) throw new Error("HTTP " + r.status + " " + type);
+      const buf = await r.arrayBuffer();
+      await env.MEDIA.put(key, buf, { metadata: { type, from: path.split("?")[0], size: buf.byteLength } });
+      out.push({ path, ok: true, size: buf.byteLength });
+    } catch (e) { out.push({ path, ok: false, error: e.message }); }
+  }
+  return out;
+}
+
+// Admin: raw HTML of an old Odoo page, so the migration page can clean it up
+export async function odooPage(path) {
+  if (!path.startsWith("/")) throw new Error("bad path");
+  const r = await fetch(ODOO + path, { headers: { "user-agent": "BTI migration" } });
+  return new Response(await r.text(), { status: r.status, headers: { "content-type": "text/plain; charset=utf-8" } });
+}
+
+export async function saveLegacy(env, d) {
+  const s = (v, n) => String(v ?? "").slice(0, n);
+  if (!d.slug || !d.html) throw new Error("slug and html are required");
+  await env.DB.prepare("INSERT OR REPLACE INTO legacy_posts (slug,old_path,title,description,date,category,cover,html) VALUES (?,?,?,?,?,?,?,?)")
+    .bind(s(d.slug, 200), s(d.old_path, 400), s(d.title, 300), s(d.description, 600), s(d.date, 40), s(d.category, 60), s(d.cover, 400), s(d.html, 400000)).run();
+}
+
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const CAT = { "old-posts": "Life in Taiwan", "language-learning": "Taiwanese and Mandarin", "blog": "Life in Taiwan", "news": "News" };
+
+export async function renderLegacy(env, slug) {
+  const p = await env.DB.prepare("SELECT * FROM legacy_posts WHERE slug=?").bind(slug).first();
+  if (!p) return null;
+  // headings get ids for the side menu
+  const toc = [];
+  const html = p.html.replace(/<h2>(.*?)<\/h2>/g, (m, inner) => {
+    const id = inner.replace(/<[^>]+>/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 60) || "s" + toc.length;
+    toc.push([id, inner.replace(/<[^>]+>/g, "")]);
+    return `<h2 id="${id}">${inner}</h2>`;
+  });
+  const words = html.replace(/<[^>]+>/g, " ").split(/\s+/).length;
+  let date = "";
+  try { date = new Date(p.date).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" }); } catch {}
+  const tocHtml = toc.map(([i, t]) => `<li><a href="#${i}">${esc(t)}</a></li>`).join("");
+  const page = LEGACY_PAGE
+    .replaceAll("{{TITLE}}", esc(p.title)).replace("{{DESC}}", esc(p.description))
+    .replace("{{COVER}}", esc(p.cover)).replaceAll("{{CAT}}", CAT[p.category] || "Guides")
+    .replace("{{MIN}}", String(Math.max(1, Math.ceil(words / 220)))).replace("{{DATE}}", date || "")
+    .replaceAll("{{TOC}}", tocHtml).replace("{{BODY}}", html);
+  return new Response(page, { headers: { "content-type": "text/html; charset=utf-8", "cache-control": "public, max-age=300" } });
+}
+
+// Old Odoo addresses -> new ones
+const PAGES = {
+  "/about-us": "/about/",
+  "/contactus": "/contact/",
+  "/tell-me-about-your-situation": "/contact/#book",
+  "/networking-social-events-in-taiwan": "/events/",
+  "/relocation-to-taiwan-study-or-work": "/moving-to-taipei/",
+  "/taiwan-salary-check": "/jobs/",
+  "/taiwan-book-recommendations": "/guides/",
+  "/taiwan-bubble-tea-ranking": "/guides/",
+  "/privacy": "/privacy/",
+  "/terms": "/privacy/",
+  "/digital-marketing-services": "https://polylocal.eu",
+  "/ou-zhou-shu-wei-xing-xiao-fu-wu": "https://polylocal.eu",
+  "/https/www-mandarinzest-com": "https://www.mandarinzest.com",
+  "/blog": "/guides/",
+  "/shop": "/",
+  "/events": "/events/",
+  "/jobs": "/jobs/",
+};
+
+export function legacyRedirect(url) {
+  let p = decodeURIComponent(url.pathname), stripped = false;
+  // Odoo language prefixes such as /zh_TW/... or /en/...
+  const lm = p.match(/^\/(en|en_US|en_GB|zh_TW|zh_CN|zh_HK|fr|fr_FR|fr_BE|es|es_ES)(\/.*)?$/);
+  if (lm) { p = lm[2] || "/"; stripped = true; }
+  const clean = p.replace(/\/+$/, "") || "/";
+  if (PAGES[clean]) return PAGES[clean];
+  const m = clean.match(/^\/blog\/[^/]+\/(?!tag\/|page\/)(.+?)-\d+$/);
+  if (m && m[1] !== "feed") return "/guides/" + m[1] + "/";
+  if (/^\/blog(\/|$)/.test(clean)) return "/guides/";
+  return stripped ? p : null;
+}
