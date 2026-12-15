@@ -3,178 +3,231 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Bubble Tea Island · Find your people in Taipei</title>
-<meta name="description" content="Meetups, chamber events and mixers across Taipei every week, plus jobs open to foreigners and plain guides to settling in.">
+<title>Bubble Tea Island · Life, work and events in Taipei</title>
+<meta name="description" content="Events worth going to in Taipei, jobs open to foreigners, and honest guides to settling in, from someone who lived and worked here in Mandarin for six years.">
 <link rel="icon" href="/img/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,400;0,500;0,600;0,700;1,700&family=Roboto:wght@300;400;500&display=swap" rel="stylesheet">
 <style>
-:root{--green:#41754e;--sand:#eec399;--brown:#856e57;--sky:#cfdfff;--cream:#ffe8d2;--mint:#c9e4d0;--ink:#2f2f2f;--soft:#5f554c}
+:root{--ink:#212529;--green:#41754e;--sand:#eec399;--tint:#f6e0ca;--mint:#b9ccbd;--brown:#856e57}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:#fff;color:var(--ink);font:17px/1.6 Montserrat,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{margin:0;line-height:1.05}
+html{scroll-padding-top:110px}
+body{margin:0;background:#fff;color:var(--ink);font:300 17px/1.65 Roboto,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Poppins,sans-serif;font-weight:700;margin:0;line-height:1.2;color:var(--ink)}
+h2{font-size:clamp(28px,3.2vw,36px)}
+h2 .g,h1 .g{color:var(--green)}
 a{color:var(--green)}
-.wrap{max-width:1240px;margin:0 auto;padding:0 32px}
-.btn{display:inline-flex;align-items:center;min-height:50px;padding:0 24px;border-radius:999px;font-weight:700;text-decoration:none;border:2px solid var(--green);background:var(--green);color:#fff}
-.btn.line{background:#fff;color:var(--green)}
-a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--brown);outline-offset:3px}
-h2{font-size:clamp(32px,4vw,44px);font-weight:900;letter-spacing:-.01em}
-.lead{color:var(--soft);margin:12px 0 0;max-width:36em}
-@media(max-width:700px){.wrap{padding:0 20px}}
+.wrap{max-width:1290px;margin:0 auto;padding:0 24px}
+.pill{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 26px;border-radius:999px;background:var(--sand);color:var(--ink);font:500 16px Poppins,sans-serif;text-decoration:none;border:0;cursor:pointer}
+.pill:hover{background:#e6b380}
+.pill.big{min-height:56px;font-weight:700;font-size:18px}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--green);outline-offset:3px}
 </style>
 </head>
 <body>
 
-<header class="wrap" style="display:flex;align-items:center;gap:24px;flex-wrap:wrap;padding-top:18px;padding-bottom:18px">
-  <a href="/" aria-label="Bubble Tea Island home"><img src="/img/logo.webp" alt="Bubble Tea Island" width="122" height="52" style="display:block;height:52px;width:auto"></a>
-  <nav aria-label="Main" style="display:flex;gap:24px;margin-left:auto;flex-wrap:wrap;font-weight:700;font-size:15px">
-    <a href="/events/" style="color:var(--brown);text-decoration:none">Events</a>
-    <a href="#jobs" style="color:var(--brown);text-decoration:none">Jobs</a>
-    <a href="https://www.bubbleteaisland.com/blog/blog-1" style="color:var(--brown);text-decoration:none">Guides</a>
-    <a href="#moving" style="color:var(--brown);text-decoration:none">Moving to Taipei</a>
-  </nav>
-</header>
+<style>
+.nav{position:sticky;top:14px;z-index:10;margin:14px auto 0;max-width:1322px;padding:0 24px}
+.nav .bar{background:#fff;border-radius:999px;box-shadow:0 0 0 1px #e7e7e7,0 6px 18px rgba(0,0,0,.08);display:flex;align-items:center;gap:22px;padding:8px 10px 8px 28px;flex-wrap:wrap}
+.nav img{height:40px;width:auto;display:block}
+.nav nav{display:flex;gap:18px;flex-wrap:wrap;font:400 16px Poppins,sans-serif}
+.nav nav a{color:#4a4f54;text-decoration:none;padding:6px 0}
+.nav nav a:hover{color:var(--ink)}
+.nav .pill{margin-left:auto;min-height:42px}
+@media(max-width:860px){.nav .bar{border-radius:24px;padding:10px 14px}.nav nav{order:3;width:100%;overflow-x:auto;flex-wrap:nowrap;gap:16px}.nav nav a{flex:none}}
+</style>
+<div class="nav">
+  <div class="bar">
+    <a href="/" aria-label="Bubble Tea Island home"><img src="/img/logo.webp" alt="Bubble Tea Island" width="94" height="40"></a>
+    <nav aria-label="Main">
+      <a href="/events/">Events in Taipei</a>
+      <a href="#jobs">Jobs</a>
+      <a href="#guides">Guides</a>
+      <a href="#moving">Moving to Taipei</a>
+      <a href="https://www.bubbleteaisland.com/about-us">About me</a>
+    </nav>
+    <a class="pill" href="#newsletter">Newsletter</a>
+  </div>
+</div>
 
 <style>
-.hero{position:relative;padding:40px 0 64px}
-.hero .bar{position:absolute;left:0;right:0;top:calc(40px + min(450px, (100vw - 104px) * 450 / 1120));height:min(110px, (100vw - 104px) * 110 / 1120);background:var(--sand)}
-.hero .river{position:absolute;left:0;right:0;top:calc(40px + min(560px, (100vw - 104px) * 560 / 1120));height:min(80px, (100vw - 104px) * 80 / 1120);background:var(--sky)}
-.hero .grid{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:start}
-.dot{width:22px;height:22px;border-radius:50%;background:var(--brown);margin:30px 0 28px}
-.hero h1{font-size:clamp(46px,6.4vw,84px);font-weight:900;letter-spacing:-.025em;line-height:.98}
-.hero .copy{background:#fff;margin-top:72px;padding:24px 28px 28px 0;max-width:480px}
-.hero .copy p{margin:0 0 24px;font-size:19px;color:var(--soft)}
-.ctas{display:flex;gap:12px;flex-wrap:wrap}
-.art{display:block;width:100%;max-width:560px;height:auto;margin-left:auto}
-.art .mbar{display:none}
-@media(max-width:900px){
-  .hero .grid{grid-template-columns:1fr}
-  .hero .bar,.hero .river{display:none}
-  .hero .copy{margin-top:28px;padding:0}
-  .art{margin:8px auto 0}
-  .art .mbar{display:inline}
-}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);margin-top:-76px;min-height:720px}
+.hero .txt{padding:150px 48px 64px max(24px,calc((100vw - 1290px)/2 + 40px));display:flex;flex-direction:column;justify-content:center}
+.hero h1{font-size:clamp(34px,3.4vw,44px);max-width:12.5em}
+.hero h1 em{color:var(--green)}
+.hero .sub{display:block;margin-top:14px;color:var(--green);font-style:italic}
+.hero p{margin:36px 0 40px;max-width:30em;font-size:17px;font-weight:400}
+.hero .ctas{display:flex;gap:14px;flex-wrap:wrap}
+.hero .ghost{background:transparent;box-shadow:inset 0 0 0 2px var(--sand)}
+.hero .photo{background:#ccc url("https://www.bubbleteaisland.com/web/image/1076-e401517c/Polylocal%20posts%20%285%29.webp") center/cover no-repeat}
+@media(max-width:900px){.hero{grid-template-columns:1fr;margin-top:0}.hero .txt{padding:48px 24px}.hero .photo{min-height:320px}}
 </style>
 <section class="hero">
-  <div class="bar" aria-hidden="true"></div>
-  <div class="river" aria-hidden="true"></div>
-  <div class="wrap grid">
-    <div>
-      <div class="dot" aria-hidden="true"></div>
-      <h1>Find your people in Taipei.</h1>
-      <div class="copy">
-        <p>Meetups, chamber events and mixers across the city every week, plus jobs open to foreigners and plain guides to settling in.</p>
-        <div class="ctas">
-          <a class="btn" href="#week">This week in Taipei</a>
-          <a class="btn line" href="#moving">I'm moving here</a>
-        </div>
-      </div>
+  <div class="txt">
+    <h1><em>Taipei</em> is more complex than it looks on paper. <span class="sub">Here's how to make it home.</span></h1>
+    <p>Events worth going to every week, jobs open to foreigners, and honest guides to visas, housing and daily life. Written by someone who spent six years here, working inside Taiwanese companies, in Mandarin.</p>
+    <div class="ctas">
+      <a class="pill big" href="#week">See what's on this week</a>
+      <a class="pill big ghost" href="#moving">I'm moving to Taipei</a>
     </div>
-    <svg class="art" viewBox="0 0 560 640" role="img" aria-label="Flat illustration of Taipei: Elephant Mountain, Taipei 101, city blocks and the Keelung River">
-      <rect class="mbar" x="0" y="450" width="560" height="110" fill="#eec399"/>
-      <circle cx="110" cy="120" r="40" fill="#856e57"/>
-      <polygon points="0,560 170,330 330,560" fill="#c9e4d0"/>
-      <polygon points="300,560 470,370 560,470 560,560" fill="#c9e4d0"/>
-      <polygon points="0,560 0,470 110,400 240,560" fill="#41754e"/>
-      <rect x="150" y="440" width="56" height="120" fill="#ffe8d2"/><rect x="212" y="400" width="60" height="160" fill="#eec399"/><rect x="278" y="470" width="50" height="90" fill="#ffe8d2"/>
-      <rect x="440" y="420" width="54" height="140" fill="#eec399"/><rect x="500" y="470" width="50" height="90" fill="#856e57"/>
-      <g id="t101"></g>
-      <rect x="0" y="560" width="560" height="80" fill="#cfdfff"/>
-      <rect x="40" y="586" width="140" height="8" fill="#fff"/><rect x="250" y="606" width="200" height="8" fill="#fff"/>
-    </svg>
   </div>
+  <div class="photo" role="img" aria-label="Busy Taipei street with shop signs"></div>
 </section>
 
 <style>
-#week{background:var(--mint);padding:72px 0}
-.head{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:32px}
-.head a{font-weight:800}
-.events{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
-.ev{background:#fff;padding:22px;border-radius:12px;text-decoration:none;color:var(--ink);display:flex;flex-direction:column;gap:8px}
-.ev:hover{box-shadow:0 0 0 2px var(--green)}
-.ev .when{font-weight:800;color:var(--green);font-size:15px}
-.ev b{font-size:19px;line-height:1.3}
-.ev span{font-size:15px;color:var(--soft)}
-.ev.more{background:var(--sand);justify-content:space-between}
-.ev.more b{font-size:22px}
-.ev.more:hover{box-shadow:0 0 0 2px var(--ink)}
+#week{background:var(--tint);padding:64px 0 72px}
+.head{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:10px}
+.head a{font:400 16px Poppins,sans-serif;text-decoration:none}
+.lede{margin:0 0 28px;max-width:46em}
+.events{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.ev{background:#fff;border-radius:10px;padding:22px;text-decoration:none;color:var(--ink);display:flex;flex-direction:column;gap:6px;box-shadow:0 1px 2px rgba(0,0,0,.05)}
+.ev:hover{box-shadow:0 6px 18px rgba(0,0,0,.1)}
+.ev .when{font:600 14px Poppins,sans-serif;color:var(--green)}
+.ev b{font:600 18px/1.35 Poppins,sans-serif}
+.ev span{font-size:15px;color:#555}
+.ev.more{background:var(--green);color:#fff;justify-content:space-between}
+.ev.more b{color:#fff;font-size:20px}
+.ev.more span{color:#e2eee5;font-weight:500}
 @media(max-width:1000px){.events{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:560px){.events{grid-template-columns:1fr}}
 </style>
 <section id="week">
   <div class="wrap">
-    <div class="head"><h2>This week in Taipei</h2><a href="/events/">Full calendar</a></div>
+    <div class="head"><h2><span class="g">What's on</span> in Taipei this week</h2><a href="/events/">Full calendar →</a></div>
+    <p class="lede">Networking nights, chamber lunches, founder meetups and mixers for people who just arrived, checked by hand every week.</p>
     <div class="events" id="events" aria-live="polite">
-      <a class="ev" href="/events/"><span class="when">Loading</span><b>Upcoming events</b><span>Pulling the latest from the calendar.</span></a>
+      <a class="ev more" href="/events/"><b>See this week's events in Taipei</b><span>Open the calendar</span></a>
     </div>
   </div>
 </section>
 
 <style>
-#jobs{padding:80px 0}
-#jobs .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:center}
-.jobs{display:flex;flex-direction:column;gap:12px}
-.job{display:flex;justify-content:space-between;gap:16px;padding:18px 22px;background:var(--cream);border-radius:12px}
-.job small{display:block;font-size:15px;color:var(--soft)}
-.job strong{color:var(--green);white-space:nowrap}
-.note{font-size:13px;color:var(--soft)}
-@media(max-width:900px){#jobs .wrap{grid-template-columns:1fr}}
+.show{padding:80px 0}
+.show .wrap{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1fr);gap:96px;align-items:start}
+.show .img{border-radius:8px;aspect-ratio:3/4;background:#bcd url("https://www.bubbleteaisland.com/unsplash/TZldfnLPZ3Q/1097/taiwan.jpg?unique=76037178") center/cover}
+.show h2{margin-bottom:12px}
+.show p{margin:0 0 18px;text-align:justify}
+.jobs{display:flex;flex-direction:column;gap:12px;margin:8px 0 14px}
+.job{display:flex;justify-content:space-between;gap:16px;padding:16px 20px;border-radius:10px;background:var(--tint)}
+.job b{font:600 16px Poppins,sans-serif}
+.job small{display:block;font-size:14px;color:#555}
+.job strong{font:600 15px Poppins,sans-serif;color:var(--green);white-space:nowrap}
+.note{font-size:13px;color:#666}
+.block+.block{margin-top:56px}
+@media(max-width:900px){.show .wrap{grid-template-columns:1fr;gap:40px}.show .img{aspect-ratio:4/3}}
 </style>
-<section id="jobs">
+<section class="show" id="jobs">
   <div class="wrap">
+    <div class="img" role="img" aria-label="Taipei 101 above the city and mountains"></div>
     <div>
-      <h2>Jobs where English works</h2>
-      <p class="lead">Every listing shows the salary and whether the employer sponsors a work permit or welcomes Gold Card holders.</p>
-      <p style="margin:24px 0 0;font-weight:800"><a href="#moving">Hiring? Post a role</a></p>
-    </div>
-    <div class="jobs">
-      <div class="job"><span><b>Partnerships Manager, Europe</b><small>Hsinchu, work permit sponsored</small></span><strong>NT$90k–120k</strong></div>
-      <div class="job"><span><b>Content Marketing Lead</b><small>Taipei, hybrid, Gold Card welcome</small></span><strong>NT$70k–90k</strong></div>
-      <div class="job"><span><b>Backend Engineer (Go)</b><small>Taipei, remote two days a week</small></span><strong>NT$110k–150k</strong></div>
-      <span class="note">Sample listings until the job board opens.</span>
+      <div class="block">
+        <h2><span class="g">Jobs</span> where English works</h2>
+        <p>Roles that are open to foreigners, with the salary on the listing and a clear answer on work permits or the Gold Card.</p>
+        <div class="jobs">
+          <div class="job"><span><b>Partnerships Manager, Europe</b><small>Hsinchu, work permit sponsored</small></span><strong>NT$90k–120k</strong></div>
+          <div class="job"><span><b>Content Marketing Lead</b><small>Taipei, hybrid, Gold Card welcome</small></span><strong>NT$70k–90k</strong></div>
+          <div class="job"><span><b>Backend Engineer (Go)</b><small>Taipei, remote two days a week</small></span><strong>NT$110k–150k</strong></div>
+        </div>
+        <span class="note">Sample listings until the job board opens.</span>
+        <p style="margin-top:18px"><a class="pill" href="#newsletter">Hiring? Post a role</a></p>
+      </div>
+      <div class="block">
+        <h2><span class="g">Why</span> this is different</h2>
+        <p>I'm not writing about Taipei from a distance. I lived and worked here for six years, inside local companies, in Mandarin, and did my Master's at National Taiwan University in Chinese. Every event, job and guide on this site is something I'd send to a friend who just landed.</p>
+      </div>
     </div>
   </div>
 </section>
 
 <style>
-#moving{background:var(--sky);padding:72px 0}
-#moving .wrap{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:48px;align-items:center}
-form{display:flex;flex-direction:column;gap:10px}
-label{font-weight:700;font-size:15px}
-input{min-height:54px;font:inherit;font-size:16px;padding:0 20px;border:0;border-radius:999px}
-button{min-height:54px;border:0;border-radius:999px;background:var(--green);color:#fff;font:800 16px Montserrat,sans-serif;cursor:pointer}
-#ok{min-height:24px;font-weight:700;color:var(--green)}
-@media(max-width:900px){#moving .wrap{grid-template-columns:1fr}}
+.ctaw{padding:0 0 32px}
+.cta{background:var(--green);color:#fff;border-radius:6px;padding:48px 40px}
+.cta h2{color:#fff;margin-bottom:14px}
+.cta p{margin:0 0 26px;color:#e8f1ea;font-weight:400}
+.cta .pill{background:#f3efea}
+.ctaw .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:stretch}
+.ctaw form{background:var(--tint);border-radius:6px;padding:48px 40px;display:flex;flex-direction:column;justify-content:center;gap:12px}
+.ctaw form h2{font-size:28px}
+.ctaw label{font:500 15px Poppins,sans-serif}
+.ctaw input{min-height:52px;border-radius:999px;border:0;padding:0 20px;font:inherit;font-size:16px;font-weight:400}
+#ok{min-height:22px;font:500 14px Poppins,sans-serif;color:var(--green)}
+@media(max-width:900px){.ctaw .wrap{grid-template-columns:1fr}.cta,.ctaw form{padding:36px 24px}}
 </style>
-<section id="moving">
+<section class="ctaw" id="moving">
   <div class="wrap">
-    <div>
+    <div class="cta">
       <h2>Moving to Taipei?</h2>
-      <p class="lead" style="color:#3c4452">Get the Taiwan Career Brief twice a month: the best events, who is hiring and what changed for foreigners. Or book an hour to plan your visa, job search and first month.</p>
+      <p>One conversation with someone who has actually been inside it is worth more than months of reading forums. Let's work out your visa route, your job search and your first month.</p>
+      <a class="pill big" href="https://www.bubbleteaisland.com/contactus">Book a call</a>
     </div>
-    <form id="nl">
+    <form id="newsletter">
+      <h2>The <span style="color:var(--green)">Taiwan Career Brief</span></h2>
+      <p style="margin:0 0 8px;font-weight:400">Twice a month: the best upcoming events, who is hiring, and what changed for foreigners in Taiwan.</p>
       <label for="email">Your email</label>
       <input id="email" type="email" placeholder="you@example.com" required>
-      <button type="submit">Subscribe to the Brief</button>
+      <button class="pill big" type="submit">Subscribe</button>
       <div id="ok" role="status"></div>
     </form>
   </div>
 </section>
 
-<footer class="wrap" style="display:flex;gap:20px;flex-wrap:wrap;align-items:center;padding-top:36px;padding-bottom:36px;font-size:14px;color:var(--brown)">
+<style>
+#guides{padding:72px 0 88px;position:relative}
+#guides::before{content:"";position:absolute;left:5%;right:5%;top:150px;bottom:40px;background:var(--mint);opacity:.55;border-radius:48% 52% 40% 60% / 22% 30% 70% 78%}
+#guides .wrap{position:relative}
+.posts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.post{background:#fff;border:1px solid #e3e3e3;border-radius:8px;overflow:hidden;text-decoration:none;color:var(--ink);display:flex;flex-direction:column}
+.post .cov{aspect-ratio:16/7;background:#6c757d center/cover}
+.post div{padding:16px 16px 20px}
+.post b{display:block;font:700 18px/1.35 Poppins,sans-serif;margin-bottom:8px}
+.post span{font-size:15px;font-weight:400;color:#444}
+@media(max-width:1000px){.posts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.posts{grid-template-columns:1fr}}
+</style>
+<section id="guides">
+  <div class="wrap">
+    <div class="head"><h2>Latest guides</h2><a href="https://www.bubbleteaisland.com/blog/blog-1">See all →</a></div>
+    <p class="lede">Everything I wish I'd known about Taiwan.</p>
+    <div class="posts">
+      <a class="post" href="https://www.bubbleteaisland.com/blog/blog-1/can-you-study-in-taiwan-without-speaking-chinese-yes-here-s-how-55"><span class="cov" style="background-image:url('https://www.bubbleteaisland.com/web/image/2582-e201fedb/Blog%20Post%20%27Can%20You%20Study%20in%20Taiwan%20Without%20Speaking%20Chinese%3F%20Yes%2C%20Here%27s%20How%27%20cover%20image.webp')"></span><div><b>Can You Study in Taiwan Without Speaking Chinese?</b><span>Yes. You can apply, enrol and graduate from a Taiwanese university without reading a word of Chinese.</span></div></a>
+      <a class="post" href="https://www.bubbleteaisland.com/blog/blog-1/how-to-get-an-international-driving-license-in-taiwan-and-what-nobody-tells-you-54"><span class="cov" style="background-image:url('https://www.bubbleteaisland.com/web/image/2478-7d3699cf/Blog%20Post%20%27How%20to%20Get%20an%20International%20Driving%20License%20in%20Taiwan%20%28And%20What%20Nobody%20Tells%20You%29%27%20cover%20image.webp')"></span><div><b>How to Get an International Driving License in Taiwan</b><span>It sounds simple until you actually try to do it. What the official pages leave out.</span></div></a>
+      <a class="post" href="https://www.bubbleteaisland.com/blog/blog-1/convenience-stores-in-taiwan-the-real-reason-you-ll-never-go-hungry-here-53"><span class="cov" style="background-image:url('https://www.bubbleteaisland.com/web/image/2415-f59459ec/Blog%20Post%20%27Convenience%20Stores%20in%20Taiwan%3A%20The%20Real%20Reason%20You%27ll%20Never%20Go%20Hungry%20Here%27%20cover%20image.webp')"></span><div><b>Convenience Stores in Taiwan</b><span>Paying bills, printing, parcels and 11pm dinners: why you'll never go hungry here.</span></div></a>
+      <a class="post" href="https://www.bubbleteaisland.com/blog/blog-1/food-delivery-apps-in-taiwan-what-actually-works-when-you-re-new-here-52"><span class="cov" style="background-image:url('https://www.bubbleteaisland.com/web/image/2407-1053c8f0/Blog%20Post%20%27Food%20Delivery%20Apps%20in%20Taiwan%3A%20What%20Actually%20Works%20When%20You%27re%20New%20Here%27%20cover%20image.webp')"></span><div><b>Food Delivery Apps in Taiwan</b><span>What actually works in your first weeks, before you can read a menu.</span></div></a>
+    </div>
+  </div>
+</section>
+
+<style>
+.refs{background:var(--tint);padding:56px 0 64px;text-align:center}
+.refs h2{font-size:28px;margin-bottom:28px}
+.logos{display:flex;justify-content:center;align-items:center;gap:56px;flex-wrap:wrap}
+.logos img{height:110px;width:auto;mix-blend-mode:multiply}
+.refs .logos+h2{margin-top:44px}
+</style>
+<section class="refs">
+  <div class="wrap">
+    <h2>I worked with</h2>
+    <div class="logos">
+      <img src="https://www.bubbleteaisland.com/web/image/1999-a8aa7b7d/Logo_VISITWallonia.be_.webp" alt="Visit Wallonia" loading="lazy">
+      <img src="https://www.bubbleteaisland.com/web/image/1998-c5e2d326/profile%20and%20logo%20%2879%29.webp" alt="Client logo" loading="lazy">
+      <img src="https://www.bubbleteaisland.com/web/image/1997-92ef5b48/profile%20and%20logo%20%2878%29.webp" alt="Client logo" loading="lazy">
+    </div>
+    <h2>My partners</h2>
+    <div class="logos">
+      <img src="https://www.bubbleteaisland.com/web/image/2000-6b8d75c0/profile%20and%20logo%20-%202026-06-23T161033.639.webp" alt="Partner logo" loading="lazy">
+      <img src="https://www.bubbleteaisland.com/web/image/1139-7f71b02f/polylocal%20full%20logo.webp" alt="Polylocal" loading="lazy">
+      <img src="https://www.bubbleteaisland.com/web/image/1138-92572f20/profile%20and%20logo%20%2851%29.webp" alt="Partner logo" loading="lazy">
+    </div>
+  </div>
+</section>
+
+<footer class="wrap" style="display:flex;gap:20px;flex-wrap:wrap;align-items:center;justify-content:space-between;padding-top:32px;padding-bottom:32px;font-size:14px;font-weight:400">
   <img src="/img/logo.webp" alt="Bubble Tea Island" width="94" height="40" style="height:40px;width:auto">
-  <span>Partners: <a href="https://polylocal.eu">Polylocal</a>, <a href="https://www.mandarinzest.com">Mandarin Zest</a>, <a href="https://formosanetwork.com">Formosa Network</a></span>
+  <span>Events, jobs and guides for internationals in Taipei.</span>
 </footer>
 
 <script>
 {
-// Taipei 101 built from stacked blocks
-let y=520,out='';
-for(let i=0;i<8;i++){const t=y-40;out+=`<polygon points="356,${y} 404,${y} 412,${t} 348,${t}" fill="${i%2?'#9a8269':'#856e57'}"/><rect x="348" y="${t}" width="64" height="6" fill="#eec399"/>`;y=t;}
-out+=`<rect x="364" y="${y-34}" width="32" height="34" fill="#856e57"/><rect x="374" y="${y-62}" width="12" height="28" fill="#856e57"/><rect x="378" y="${y-104}" width="4" height="42" fill="#856e57"/><rect x="340" y="520" width="80" height="40" fill="#856e57"/><circle cx="380" cy="540" r="7" fill="#eec399"/>`;
-document.getElementById('t101').innerHTML=out;
-
-// Live events from the published calendar sheet
 const CSV="https://docs.google.com/spreadsheets/d/e/2PACX-1vTLqj3zEUAcQnqZ_zY0eUTSl1aOH71JWYHNOHmdHkQo7J4_kpDlG8rEDTRJ8BdDgjVigbc5HWELlbr0/pub?gid=1&single=true&output=csv";
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function parseCSV(t){const r=[];let row=[],f='',q=false;for(let i=0;i<t.length;i++){const c=t[i];if(q){if(c=='"'){if(t[i+1]=='"'){f+='"';i++}else q=false}else f+=c}else if(c=='"')q=true;else if(c==','){row.push(f);f=''}else if(c=='\n'||c=='\r'){if(c=='\r'&&t[i+1]=='\n')i++;row.push(f);r.push(row);row=[];f=''}else f+=c}if(f!==''||row.length){row.push(f);r.push(row)}return r}
@@ -183,17 +236,16 @@ const now=new Date(new Date().toLocaleString('en-US',{timeZone:'Asia/Taipei'}));
 const today=`${now.getFullYear()}-${pad(now.getMonth()+1)}-${pad(now.getDate())}`;
 const nice=iso=>{const[a,b,c]=iso.split('-').map(Number);return new Date(a,b-1,c).toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short'})};
 const box=document.getElementById('events');
+const more='<a class="ev more" href="/events/"><b>See every event and subscribe in Google Calendar</b><span>Open the calendar →</span></a>';
 fetch(CSV+'&t='+Date.now()).then(r=>r.text()).then(text=>{
   const rows=parseCSV(text);const h=rows.shift().map(s=>s.trim());const ix=k=>h.indexOf(k);
   const ev=rows.filter(r=>r[ix('Title')]).map(r=>({date:r[ix('Date')],end:r[ix('End date')]||r[ix('Date')],start:r[ix('Start')],title:r[ix('Title')],venue:r[ix('Venue')],price:r[ix('Price')],link:r[ix('Link')],cat:r[ix('Category')],feat:String(r[ix('Featured')]).toUpperCase()=='TRUE'}))
     .filter(e=>/^\d{4}-\d{2}-\d{2}$/.test(e.date)&&e.end>=today&&e.cat!=='Trade Shows')
     .sort((a,b)=>(b.feat-a.feat)||a.date.localeCompare(b.date)||(a.start||'').localeCompare(b.start||''))
     .slice(0,3).sort((a,b)=>a.date.localeCompare(b.date));
-  const cards=ev.map(e=>`<a class="ev" href="${esc(/^https?:/.test(e.link)?e.link:'/events/')}"><span class="when">${esc(nice(e.date))}${e.start?', '+esc(e.start):''}</span><b>${esc(e.title)}</b><span>${esc(e.venue)}${e.price?'. '+esc(e.price):''}</span></a>`).join('');
-  box.innerHTML=(cards||'<a class="ev" href="/events/"><b>No events listed yet this week</b><span>Suggest one on the calendar page.</span></a>')+'<a class="ev more" href="/events/"><b>See every event and subscribe in Google Calendar</b><span style="font-weight:800;color:var(--ink)">Open the calendar</span></a>';
-}).catch(()=>{box.innerHTML='<a class="ev more" href="/events/"><b>See this week\'s events in Taipei</b><span style="font-weight:800;color:var(--ink)">Open the calendar</span></a>'});
-
-document.getElementById('nl').addEventListener('submit',e=>{e.preventDefault();document.getElementById('ok').textContent='Thanks. The signup will connect to Substack before launch.';});
+  box.innerHTML=ev.map(e=>`<a class="ev" href="${esc(/^https?:/.test(e.link)?e.link:'/events/')}"><span class="when">${esc(nice(e.date))}${e.start?', '+esc(e.start):''}</span><b>${esc(e.title)}</b><span>${esc(e.venue)}${e.price?'. '+esc(e.price):''}</span></a>`).join('')+more;
+}).catch(()=>{box.innerHTML=more});
+document.getElementById('newsletter').addEventListener('submit',e=>{e.preventDefault();document.getElementById('ok').textContent='Thanks. The signup will connect to Substack before launch.';});
 }
 </script>
 </body>
