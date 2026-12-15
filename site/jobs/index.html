@@ -38,103 +38,20 @@
 </section>
 
 <style>
-.sample{background:#fff4e5;border:1px solid var(--sand);border-radius:10px;padding:12px 16px;font-weight:400;font-size:15px;margin-bottom:22px}
-.board{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:32px;align-items:start}
-.filters{display:grid;grid-template-columns:minmax(0,2fr) repeat(2,minmax(0,1fr));gap:10px;margin-bottom:12px}
-.filters input,.filters select{min-height:48px;border:1px solid #d9d9d9;border-radius:999px;padding:0 18px;font:400 16px Roboto,sans-serif;background:#fff;color:var(--ink)}
-.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}
-.chip{min-height:40px;padding:0 16px;border-radius:999px;border:1px solid #d9d9d9;background:#fff;font:500 14px Poppins,sans-serif;cursor:pointer;color:#444}
-.chip[aria-pressed=true]{background:var(--green);border-color:var(--green);color:#fff}
-.count{font:500 14px Poppins,sans-serif;color:#666;margin-bottom:12px}
-.jl{display:flex;flex-direction:column;gap:12px}
-.jc{display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:16px;align-items:start;background:#fff;border:1px solid #e6e6e6;border-radius:12px;padding:18px 20px}
-.jc:hover{border-color:var(--green)}
-.jc .lg{width:52px;height:52px;border-radius:12px;display:grid;place-items:center;font:700 18px Poppins,sans-serif;color:#fff}
-.jc h3{font:600 18px/1.3 Poppins,sans-serif;margin:0 0 2px}
-.jc .co{font-weight:400;color:#555;font-size:15px}
-.jc .tg{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
-.jc .tg span{font:500 12px Poppins,sans-serif;padding:3px 10px;border-radius:999px;background:#eef4ef;color:var(--green)}
-.jc .tg span.p{background:var(--tint);color:#6a4c2f}
-.jc .r{text-align:right;white-space:nowrap}
-.jc .sal{font:600 16px Poppins,sans-serif;color:var(--green)}
-.jc .age{font-size:13px;color:#888;font-weight:400}
-.side{display:flex;flex-direction:column;gap:16px;position:sticky;top:110px}
-.box{border-radius:12px;padding:24px;background:var(--tint)}
-.box.g{background:var(--green);color:#fff}
-.box h3{font:600 19px Poppins,sans-serif;margin-bottom:8px;color:inherit}
-.box p{margin:0 0 16px;font-weight:400;font-size:15px}
-.box.g p{color:#e3eee6}
-.empty{padding:40px;text-align:center;border:1px dashed #ccc;border-radius:12px;font-weight:400}
-@media(max-width:1000px){.board{grid-template-columns:1fr}.side{position:static}.filters{grid-template-columns:1fr}}
-@media(max-width:560px){.jc{grid-template-columns:44px minmax(0,1fr)}.jc .r{grid-column:2;text-align:left}.jc .lg{width:44px;height:44px}}
+.soon{max-width:640px;margin:0 auto;text-align:center;padding:24px 0 8px}
+.soon h2{font:600 30px/1.25 Poppins,sans-serif;margin-bottom:12px}
+.soon p{font-weight:400;font-size:17px;margin:0 auto 24px;max-width:52ch}
+.soon .acts{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
 </style>
 <section class="sec">
   <div class="wrap">
-    <div class="sample"><b>Preview:</b> these are sample listings to show how the board will work. Real roles are being added. <a href="/#newsletter">Get the first ones by email.</a></div>
-    <div class="board">
-      <div>
-        <div class="filters">
-          <label class="sr" for="q" style="position:absolute;left:-9999px">Search jobs</label>
-          <input id="q" type="search" placeholder="Search by job title, company or skill">
-          <label for="cat" style="position:absolute;left:-9999px">Category</label>
-          <select id="cat"><option value="">All categories</option></select>
-          <label for="loc" style="position:absolute;left:-9999px">Location</label>
-          <select id="loc"><option value="">All locations</option></select>
-        </div>
-        <div class="chips" role="group" aria-label="Filter by visa and work setup">
-          <button class="chip" type="button" data-f="gold" aria-pressed="false">Gold Card welcome</button>
-          <button class="chip" type="button" data-f="permit" aria-pressed="false">Sponsors work permit</button>
-          <button class="chip" type="button" data-f="remote" aria-pressed="false">Remote or hybrid</button>
-          <button class="chip" type="button" data-f="nozh" aria-pressed="false">No Mandarin needed</button>
-        </div>
-        <div class="count" id="count" aria-live="polite"></div>
-        <div class="jl" id="jobs"></div>
-      </div>
-      <aside class="side">
-        <div class="box g"><h3>Get new jobs by email</h3><p>New roles open to foreigners, twice a month in the Taiwan Career Brief.</p><a class="pill white" href="/#newsletter">Subscribe for free</a></div>
-        <div class="box"><h3>Hiring in Taiwan?</h3><p>Reach internationals who already live here or are planning the move. Listings stay up for 30 days.</p><a class="pill" href="/contact/?topic=job">Post a role</a></div>
-        <div class="box" style="background:#fff;border:1px solid #e6e6e6"><h3>Working here legally</h3><p>Not sure which permit you need? Read the overview of the main routes.</p><a href="/moving-to-taipei/#routes">Visa and permit routes →</a></div>
-      </aside>
+    <div class="soon">
+      <h2>The job board is coming soon.</h2>
+      <p>Roles open to foreigners, each with the salary, the location and a clear answer on work permits and the Gold Card. Subscribe to get the first listings by email.</p>
+      <div class="acts"><a class="pill" href="/#newsletter">Get the first jobs by email</a><a class="pill line" href="/contact/?topic=job">Hiring? Post a role</a></div>
     </div>
   </div>
 </section>
-
-<script>
-{
-const J=[
- ["Partnerships Manager, Europe","Semiconductor equipment supplier","Hsinchu","Business development","NT$90k–120k / month",["permit","gold"],2],
- ["Content Marketing Lead","Travel tech startup","Taipei","Marketing","NT$70k–90k / month",["gold","remote","nozh"],1],
- ["Backend Engineer (Go)","Fintech scale-up","Taipei","Engineering","NT$110k–150k / month",["permit","remote","nozh"],3],
- ["English Teacher, Adult Learners","Language school group","Taipei","Education","NT$650–800 / hour",["permit","nozh"],4],
- ["Product Designer","E-commerce platform","Taipei","Design","NT$80k–110k / month",["gold","remote"],5],
- ["Account Executive, EMEA","B2B SaaS company","Taipei","Sales","NT$75k–95k + commission",["permit","gold","nozh"],6],
- ["Hardware Test Engineer","Electronics manufacturer","Taoyuan","Engineering","NT$85k–115k / month",["permit"],7],
- ["Supply Chain Analyst","Bike and outdoor gear brand","Taichung","Operations","NT$60k–80k / month",["permit","gold"],8],
- ["Data Scientist","AI start-up","Taipei","Engineering","NT$120k–160k / month",["gold","remote","nozh"],9],
- ["Social Media Manager (French)","Consumer brand","Taipei","Marketing","NT$55k–70k / month",["gold","remote"],10],
- ["Trade and Investment Officer","European business organisation","Taipei","Business development","NT$80k–100k / month",["permit"],12],
- ["Embedded Software Engineer","Semiconductor design house","Hsinchu","Engineering","NT$130k–170k / month",["permit","gold","nozh"],13],
- ["Customer Success Manager","Travel booking platform","Remote (Taiwan)","Customer success","NT$65k–85k / month",["remote","gold","nozh"],15],
- ["Research Assistant, Policy","Think tank","Taipei","Research","NT$50k–65k / month",["gold"],16]
-];
-const pal=['#41754e','#856e57','#b68a5c','#5b7f8e','#7a6a9b','#c0784f'];
-const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const L={gold:'Gold Card welcome',permit:'Sponsors work permit',remote:'Remote or hybrid',nozh:'No Mandarin needed'};
-const cat=document.getElementById('cat'),loc=document.getElementById('loc'),q=document.getElementById('q');
-[...new Set(J.map(j=>j[3]))].sort().forEach(c=>cat.add(new Option(c,c)));
-[...new Set(J.map(j=>j[2]))].sort().forEach(c=>loc.add(new Option(c,c)));
-const on=new Set();
-function draw(){
-  const t=q.value.trim().toLowerCase();
-  const r=J.filter(j=>(!t||(j[0]+' '+j[1]+' '+j[3]).toLowerCase().includes(t))&&(!cat.value||j[3]===cat.value)&&(!loc.value||j[2]===loc.value)&&[...on].every(f=>j[5].includes(f)));
-  document.getElementById('count').textContent=r.length+(r.length===1?' role':' roles');
-  document.getElementById('jobs').innerHTML=r.length?r.map((j,i)=>`<article class="jc"><span class="lg" style="background:${pal[J.indexOf(j)%pal.length]}" aria-hidden="true">${esc(j[1][0])}</span><div><h3>${esc(j[0])}</h3><div class="co">${esc(j[1])} · ${esc(j[2])}</div><div class="tg"><span class="p">${esc(j[3])}</span>${j[5].map(f=>`<span>${L[f]}</span>`).join('')}</div></div><div class="r"><div class="sal">${esc(j[4])}</div><div class="age">${j[6]} day${j[6]>1?'s':''} ago</div></div></article>`).join(''):'<div class="empty">No roles match those filters yet. Try removing one, or <a href="/#newsletter">get new roles by email</a>.</div>';
-}
-document.querySelectorAll('.chip').forEach(b=>b.addEventListener('click',()=>{const f=b.dataset.f;on.has(f)?on.delete(f):on.add(f);b.setAttribute('aria-pressed',on.has(f));draw()}));
-[q,cat,loc].forEach(e=>e.addEventListener('input',draw));
-draw();
-}
-</script>
 
 </main>
 <footer>
