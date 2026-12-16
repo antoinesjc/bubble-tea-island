@@ -104,7 +104,7 @@ Start talking to your employer about the permit two to three months before your 
 
 **International business and trade.** As a major export economy, Taiwan has steady demand for bilingual people who connect Taiwanese companies with international partners. A natural entry point for business, marketing and communications graduates.
 
-Our [job board](/jobs/) is coming soon. In the meantime, the [Taiwan Career Brief](https://workingtaiwan.substack.com) sends roles and events twice a month.
+Our [jobs page](/jobs/) lists the job boards that actually work for foreigners, and the [Taiwan Career Brief](https://workingtaiwan.substack.com) sends roles and events twice a month.
 
 ## What your salary buys
 

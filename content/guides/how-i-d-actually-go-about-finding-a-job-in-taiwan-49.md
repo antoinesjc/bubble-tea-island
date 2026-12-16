@@ -34,7 +34,7 @@ Once you know your route, here's where to look, roughly in order:
 4. **Facebook groups.** Groups for foreign professionals in Taipei and for Gold Card holders share leads that never get formally posted.
 5. **Referrals and warm introductions.** These beat everything above combined. A large share of the jobs foreigners want are filled through someone who knows someone.
 
-Our [job board](/jobs/) collects roles open to foreigners, with salaries and permit details on every listing.
+Our [jobs page](/jobs/) lists the job boards worth your time, what each is good for and how to filter them for roles open to foreigners.
 
 ## Step 3: take networking seriously, not as a fallback
 
