@@ -1,7 +1,7 @@
 title: From Cap & Gown to Career: Starting Work in Taiwan After Graduation
 desc: The 2026 two-year open work period for graduates of Taiwanese universities, the points-based work permit, where the jobs are, and what salaries buy.
 cat: work
-date: 2026-04-28
+date: 2026-12-16
 short: Graduates of Taiwanese institutions can now work for up to two years after graduating without a separate work permit.
 short: Apply for an Extension of Stay with the NIA before your student residence permit expires, ideally within 30 days of your diploma.
 short: After that, the points-based system (70 of 200 points) or the standard route gets you a work permit.
@@ -86,7 +86,7 @@ The scoring, from the Ministry of Labor's EZ Work Taiwan portal:
 
 This is the general route for foreign professionals in specialised or technical work. It requires relevant qualifications and a monthly salary of **at least NT$47,971**. Many multinationals and larger Taiwanese firms hire through it.
 
-!note If you hold a bachelor's degree or higher from a university in the world's top 200 (as designated by Taiwan's Ministry of Education), you can apply to the Ministry of Labor for a two-year work permit without an employer sponsor. Since the 2025 amendments, graduates of the top 1,500 universities also no longer need two years of prior work experience for certain visa categories.
+!note If you hold a bachelor's degree or higher from a university in the world's top 200 (as designated by Taiwan's Ministry of Education), you can apply to the Ministry of Labor for a two-year work permit without an employer sponsor. Since the amendments that took effect on 1 January 2026, graduates of the top 1,500 universities also no longer need two years of prior work experience for a work permit.
 
 Start talking to your employer about the permit two to three months before your open work period ends. Once it expires, you can't legally work until the formal permit is approved.
 
@@ -104,7 +104,7 @@ Start talking to your employer about the permit two to three months before your 
 
 **International business and trade.** As a major export economy, Taiwan has steady demand for bilingual people who connect Taiwanese companies with international partners. A natural entry point for business, marketing and communications graduates.
 
-Browse current openings on our [job board](/jobs/).
+Our [job board](/jobs/) is coming soon. In the meantime, the [Taiwan Career Brief](https://workingtaiwan.substack.com) sends roles and events twice a month.
 
 ## What your salary buys
 
@@ -120,7 +120,15 @@ Outside Taipei, in Taichung, Tainan or Kaohsiung, your money goes further. In Hs
 
 ## A note on the Employment Gold Card
 
-For graduates with strong credentials (an advanced degree, specialised technical skills or professional recognition in a designated field), the [Employment Gold Card](https://goldcard.nat.gov.tw/en/) is worth a look. It combines a work permit, residence visa, ARC and re-entry permit in one card, valid for one to three years. You can work for any employer, or several, without sponsorship. Eligible fields include technology, finance, law, education, arts and culture, sports, architecture, environment and biotechnology.
+For graduates with strong credentials (an advanced degree, specialised technical skills or professional recognition in a designated field), the [Employment Gold Card](/guides/taiwan-employment-gold-card-guide/) is worth a look. It combines a work permit, residence visa, ARC and re-entry permit in one card, valid for one to three years. You can work for any employer, or several, without sponsorship. Eligible fields include technology, finance, law, education, arts and culture, sports, architecture, environment and biotechnology.
+
+## Your degree also shortens the road to permanent residency
+
+A Taiwanese degree counts towards permanent residency (APRC). Since 2026, foreign professionals with a Taiwanese bachelor's or associate degree need four years of residence instead of five, three with a master's, and two with a PhD. Gold Card holders and other foreign special professionals can apply even sooner. Our [residence paperwork guide](/guides/arc-aprc-work-permit-re-entry-taiwan-explained/) has the full table.
+
+## Didn't study in Taiwan?
+
+If you graduated abroad in the past year from a top-1,500 university, the [employment-seeking visa](/guides/taiwan-employment-seeking-visa/) gives you six months in Taiwan to find a job. Under 31? The [working holiday visa](/guides/taiwan-working-holiday-visa/) lets you live and work here for up to a year.
 
 ## Timing is everything
 
