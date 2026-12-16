@@ -2,7 +2,7 @@ title: Taiwan's National Health Insurance for Foreigners: When You Join and How 
 desc: Who has to join Taiwan's National Health Insurance, when coverage starts, the six-month rule, how to get your NHI card in Taipei, and covering your family.
 cat: life
 date: 2026-12-16
-cover: /img/photos/taipei-alley.webp
+cover: /img/guides/national-health-insurance-taiwan-nhi-card.webp
 short: Employed? Your employer enrols you from your first day. Otherwise you join after six months of actual residence.
 short: Days abroad don't count toward the six months, and only one trip of up to 30 days is allowed during that period.
 short: Plan private insurance for the gap before you're covered. A doctor's visit is cheap; a hospital stay without insurance is not.

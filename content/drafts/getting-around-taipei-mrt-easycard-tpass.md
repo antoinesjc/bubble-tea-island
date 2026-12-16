@@ -2,7 +2,7 @@ title: Getting Around Taipei: MRT, Buses, EasyCard, TPASS and Trains
 desc: How public transport works in Taipei and beyond: the MRT and its rules, buses, the EasyCard, the NT$1,200 TPASS monthly pass, high-speed rail and Taiwan Railway.
 cat: life
 date: 2026-12-16
-cover: /img/photos/mrt.webp
+cover: /img/guides/getting-around-taipei-mrt-easycard-tpass.webp
 short: Get an EasyCard on day one. It pays for the MRT, buses, trains, YouBike and even convenience store purchases.
 short: Commuting daily? The NT$1,200 TPASS gives 30 days of unlimited MRT, buses and local trains across Keelung, Taipei, New Taipei and Taoyuan.
 short: No eating or drinking past the MRT gates. It's enforced, and it's why the trains are so clean.

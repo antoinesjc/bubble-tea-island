@@ -2,7 +2,7 @@ title: The Taiwan Employment Gold Card: Who It's For and How to Apply
 desc: What the Taiwan Employment Gold Card covers, who qualifies, what it costs, how the application works, and what changed for holders in 2026.
 cat: moving
 date: 2026-12-16
-cover: /img/photos/taipei-skyline.webp
+cover: /img/guides/taiwan-employment-gold-card-guide.webp
 short: One card that combines a resident visa, an open work permit, an ARC and a re-entry permit, valid for 1 to 3 years.
 short: You qualify through your field and track record, not through an employer, so you can move first and job-hunt later.
 short: Since 2026, holders can reach permanent residency faster and spouses can get their own work permit.

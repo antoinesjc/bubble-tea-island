@@ -2,7 +2,7 @@ title: ARC, APRC, Work Permit, Re-entry Permit: Taiwan's Residence Paperwork Exp
 desc: What a visa, work permit, ARC, re-entry permit and APRC each do in Taiwan, the order you get them in, and how the 2026 rule changes shortened the road to permanent residency.
 cat: moving
 date: 2026-12-16
-cover: /img/photos/taipei-alley.webp
+cover: /img/guides/arc-aprc-work-permit-re-entry-taiwan-explained.webp
 short: A visa gets you in, a work permit lets you work, an ARC lets you live here. They are separate documents with separate rules.
 short: Apply for your ARC within 30 days of arriving on a resident visa, and keep your address up to date.
 short: Permanent residency (APRC) usually takes 5 years, but since January 2026 it can be much faster for degree holders and high earners.

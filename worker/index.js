@@ -4,6 +4,7 @@ import { accessEmail } from "./access.js";
 import { allSettings, getSetting, setSetting } from "./store.js";
 import { authUrl, connected, exchangeCode, listCalendars } from "./google.js";
 import { accept, cancel, config, decline, openSlots, requestBooking } from "./booking.js";
+import { eventCover } from "./covers.js";
 import { importMedia, legacyRedirect, odooPage, renderLegacy, saveLegacy, serveMedia } from "./legacy.js";
 
 const json = (body, status = 200) =>
@@ -106,6 +107,7 @@ export default {
       try { const r = await requestBooking(env, d, url.origin); return json(r, r.ok ? 200 : 400); }
       catch (e) { return json({ ok: false, error: "Booking failed. Please try again or use the message form." }, 500); }
     }
+    if (p === "/api/event-cover") return eventCover(env, url);
     if (p === "/admin" || p.startsWith("/admin/")) return admin(request, env, url);
 
     if (p.startsWith("/web/image/") || p.startsWith("/unsplash/")) return (await serveMedia(env, p)) || env.ASSETS.fetch(request);

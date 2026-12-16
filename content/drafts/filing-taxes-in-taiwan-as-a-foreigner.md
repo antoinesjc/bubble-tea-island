@@ -2,7 +2,7 @@ title: Filing Taxes in Taiwan as a Foreigner: The 183-Day Rule and the May Deadl
 desc: How Taiwan taxes foreigners, the 183-day residency rule, non-resident withholding rates, when and where to file, and what to do if you leave before May.
 cat: work
 date: 2026-12-16
-cover: /img/photos/business-event.webp
+cover: /img/guides/filing-taxes-in-taiwan-as-a-foreigner.webp
 short: Your tax status depends on days in Taiwan per calendar year. 183 days or more makes you a tax resident.
 short: Residents file a return every May for the previous year. Non-residents are usually taxed by withholding at 6% or 18%.
 short: Leaving Taiwan for good before May? You must file before you go.

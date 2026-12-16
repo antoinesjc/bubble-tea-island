@@ -2,7 +2,7 @@ title: Opening a Bank Account in Taiwan as a Foreigner (Without Wasting Half a D
 desc: Which bank to choose, what documents to bring, the new one-stop banking branches for foreigners, and the settings to switch on so you don't have to go back.
 cat: life
 date: 2026-12-16
-cover: /img/photos/taipei-skyline.webp
+cover: /img/guides/opening-a-bank-account-in-taiwan-as-a-foreigner.webp
 short: Get your ARC first. Most banks want it, with your address on it, plus a second ID and a Taiwanese phone number.
 short: Since June 2026, six banks run one-stop branches for foreigners with English-speaking staff. Book an appointment at one of them.
 short: Ask for a Visa or Mastercard debit card, a foreign currency account and internet banking on day one.

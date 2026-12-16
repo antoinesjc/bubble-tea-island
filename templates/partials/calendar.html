@@ -157,6 +157,8 @@ const CSV="https://docs.google.com/spreadsheets/d/e/2PACX-1vTLqj3zEUAcQnqZ_zY0eU
 const TZ="Asia/Taipei";
 const CATS={"Networking":["#41754e","networking"],"Business & Trade":["#9a6233","business-event"],"Startup & Tech":["#4f67a6","meetup"],"Talks & Conferences":["#c07a22","talk"],"Social":["#cc5f78","mixer"],"Culture":["#7d5ba6","night-market"],"Trade Shows":["#2f7f86","expo"]};
 const col=c=>(CATS[c]||["#41754e"])[0], img=c=>'/img/photos/'+((CATS[c]||[0,"taipei-skyline"])[1])+'-sm.webp';
+// The event page's own cover when it has one; the category photo shows underneath if it doesn't load
+const bg=(e,big)=>{const f=big?img(e.category).replace("-sm",""):img(e.category);return(/^https?:\/\//.test(e.link||"")?`url('/api/event-cover?u=${encodeURIComponent(e.link)}'),`:"")+`url('${f}')`};
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const pad=n=>String(n).padStart(2,"0");
@@ -190,7 +192,7 @@ function evCard(e){
   const c=col(e.category);
   const time=e.start?`${e.start}${e.end?"–"+e.end:""}`:"All day";
   const title=e.link?`<a href="${esc(e.link)}" target="_blank" rel="noopener">${esc(e.title)}</a>`:esc(e.title);
-  return`<article class="ev" style="--c:${c}"><div class="th" style="background-image:url('${img(e.category)}')" aria-hidden="true"></div>
+  return`<article class="ev" style="--c:${c}"><div class="th" style="background-image:${bg(e)}" aria-hidden="true"></div>
   <div class="mid"><div class="top"><span class="time">${esc(time)}</span><span class="cat">${esc(e.category)}</span></div><h3>${title}</h3>
   <div class="info">${e.venue?`<span>${ICON.pin}${esc(e.venue)}</span>`:""}${e.organizer?`<span>${ICON.org}${esc(e.organizer)}</span>`:""}</div>${tags(e)}</div>
   <div class="side">${e.link?`<a class="pill" href="${esc(e.link)}" target="_blank" rel="noopener">Details</a>`:""}<a class="add" href="${esc(gcal(e))}" target="_blank" rel="noopener">+ Add to calendar</a></div></article>`;
@@ -198,7 +200,7 @@ function evCard(e){
 function featCard(e){
   const c=col(e.category);
   const when=multi(e)?`${fmt(e.date,{weekday:"short",day:"numeric",month:"short"})} to ${fmt(e.endDate,{day:"numeric",month:"short"})}`:fmt(e.date,{weekday:"long",day:"numeric",month:"long"})+(e.start?" · "+e.start:"");
-  return`<article class="feat" style="--c:${c}"><div class="ph" style="background-image:url('${img(e.category).replace("-sm","")}')" aria-hidden="true"></div><div class="tx">
+  return`<article class="feat" style="--c:${c}"><div class="ph" style="background-image:${bg(e,1)}" aria-hidden="true"></div><div class="tx">
   <span class="when">${esc(when)}</span><h3>${e.link?`<a href="${esc(e.link)}" target="_blank" rel="noopener">${esc(e.title)}</a>`:esc(e.title)}</h3>
   ${e.description?`<p>${esc(e.description.length>220?e.description.slice(0,217)+"…":e.description)}</p>`:""}
   <div class="info" style="display:flex;gap:14px;flex-wrap:wrap;font-size:14px;color:#666">${e.venue?`<span>${ICON.pin} ${esc(e.venue)}</span>`:""}${e.organizer?`<span>${ICON.org} ${esc(e.organizer)}</span>`:""}</div>${tags(e)}

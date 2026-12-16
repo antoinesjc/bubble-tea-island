@@ -2,7 +2,7 @@ title: Phone Plans, SIM Cards and LINE in Taiwan: Getting Connected
 desc: How to get a SIM card at the airport, switch to a monthly plan once you have your ARC, what each carrier asks foreigners for, and why you need LINE.
 cat: life
 date: 2026-12-16
-cover: /img/photos/mrt.webp
+cover: /img/guides/phone-plans-sim-cards-and-line-in-taiwan.webp
 short: Buy a prepaid SIM at the airport on arrival. You need your passport and a second ID.
 short: Switch to a monthly plan once you have an ARC valid for at least six months. You must apply in person.
 short: Install LINE. In Taiwan it's how friends, landlords, clinics and businesses message you.

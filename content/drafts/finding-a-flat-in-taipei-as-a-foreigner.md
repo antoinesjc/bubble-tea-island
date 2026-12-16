@@ -2,7 +2,7 @@ title: Finding a Flat in Taipei as a Foreigner: Where to Look and What to Check
 desc: Where to search for an apartment in Taipei, how to read listings in ping, deposits and contracts, foreigner-friendly agencies, and what to check before you sign.
 cat: life
 date: 2026-12-16
-cover: /img/photos/taipei-alley.webp
+cover: /img/guides/finding-a-flat-in-taipei-as-a-foreigner.webp
 short: Search where locals search (591 is the main site), not just on English listings marked "perfect for expats".
 short: Deposits are capped by law at two months' rent. Use the government's standard contract template.
 short: Start with a short-term stay, view flats in person, and update your address within 30 days of moving.
