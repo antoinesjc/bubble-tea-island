@@ -18,7 +18,7 @@ A guide's URL is /guides/<file name without the trailing -NN>/.
 
 Run:  python3 build.py
 """
-import html, json, math, re
+import os, html, json, math, re
 from urllib.parse import quote
 from datetime import date
 from pathlib import Path
@@ -104,7 +104,8 @@ def md(text):
 # ---------- guides ----------
 posts = {p[0]: p for p in json.loads((ROOT / "content/posts.json").read_text())}
 guides = []
-for f in sorted((ROOT / "content/guides").glob("*.md")):
+DRAFTS = os.environ.get("BTI_DRAFTS") == "1"
+for f in sorted((ROOT / "content/guides").glob("*.md")) + (sorted((ROOT / "content/drafts").glob("*.md")) if DRAFTS else []):
     raw = f.read_text()
     meta_part, body = raw.split("\n---\n", 1)
     meta, short = {}, []
@@ -114,7 +115,7 @@ for f in sorted((ROOT / "content/guides").glob("*.md")):
         else: meta[k] = v
     odoo_slug = f.stem
     slug = re.sub(r"-\d+$", "", odoo_slug)
-    cover = "/web/image/" + posts[odoo_slug][3] if odoo_slug in posts else ""
+    cover = meta.get("cover") or ("/web/image/" + posts[odoo_slug][3] if odoo_slug in posts else "")
     html_body, toc = md(body)
     words = len(re.sub(r"<[^>]+>", " ", html_body).split())
     guides.append(dict(meta, slug=slug, odoo=odoo_slug, short=short, body=html_body, toc=toc,
