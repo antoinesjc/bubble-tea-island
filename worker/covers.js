@@ -32,7 +32,15 @@ async function findImage(link) {
     .transform(r).arrayBuffer();
   const src = found.secure || found.og || found.tw || "";
   if (!src) return "";
-  try { const u = new URL(src, r.url); return /^https?:$/.test(u.protocol) ? u.href : ""; } catch { return ""; }
+  try {
+    const u = new URL(src, r.url);
+    if (!/^https?:$/.test(u.protocol)) return "";
+    // Share-card generators (Luma and others) wrap the real event image in a query parameter: use that image directly
+    for (const v of u.searchParams.values()) {
+      if (/^https?:\/\/\S+\.(jpe?g|png|webp|gif)(\?|$)/i.test(v) || /^https?:\/\/images\.lumacdn\.com\//i.test(v)) return v;
+    }
+    return u.href;
+  } catch { return ""; }
 }
 
 export async function eventCover(env, url) {
@@ -41,7 +49,7 @@ export async function eventCover(env, url) {
   try { parsed = new URL(link); } catch { return none(); }
   if (!/^https?:$/.test(parsed.protocol)) return none();
 
-  const key = "cover:" + await hash(link);
+  const key = "cover2:" + await hash(link);
   let img = await env.MEDIA.get(key);
   if (img === null) {
     if (!(await inSheet(link))) return none();
