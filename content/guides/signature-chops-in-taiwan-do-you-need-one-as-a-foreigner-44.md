@@ -12,7 +12,7 @@ From government paperwork to university diplomas and company contracts, this sma
 
 ## What is a signature chop?
 
-![A personal signature chop and red ink](/web/image/1335-9b305114/seal-chop-taiwan-taiwan.jpg)
+![A personal signature chop and red ink](/web/image/1335-9b305114/seal-chop-taiwan-taiwan.jpg?v=2)
 
 Chops originated more than 3,000 years ago in ancient China, first reserved for emperors and senior officials. Over time they became a widely used way to confirm identity and authority. Taiwan inherited the tradition and kept it through imperial rule, Japanese colonial rule and into today's democracy.
 
@@ -35,7 +35,7 @@ Not all chops are equal:
 
 ## Do foreigners need a chop?
 
-![A collection of carved chops](/web/image/1339-596449fc/seal-chop-taiwan-many.jpeg)
+![A collection of carved chops](/web/image/1339-596449fc/seal-chop-taiwan-many.jpeg?v=2)
 
 **In most cases, no.** Institutions generally assume foreigners, even long-term residents, don't have a chop, and almost never insist on one. Instead you'll be asked to:
 
@@ -54,7 +54,7 @@ That's why company chops are kept under strict supervision and locked away. Some
 
 ## Where to get a chop made
 
-![A chop-carving shop window in Taiwan](/web/image/1344-e945a37a/seal-taiwan-shop-1.jpeg)
+![A chop-carving shop window in Taiwan](/web/image/1344-e945a37a/seal-taiwan-shop-1.jpeg?v=2)
 
 Chop shops are easy to spot in any Taiwanese city: small stores with rows of stone, wood, plastic or even crystal seals in the window. You can usually have a simple chop carved in a few minutes. For locals it's a practical necessity; for foreigners it often becomes a souvenir or a conversation starter.
 
@@ -64,7 +64,7 @@ Taiwan blends tradition and modernity with ease. It leads the world in semicondu
 
 ## A fun historical detail
 
-![The Seal of the Republic of China](/web/image/1333-49df4e82/seal-of-the-republic-of-china.webp)
+![The Seal of the Republic of China](/web/image/1333-49df4e82/seal-of-the-republic-of-china.webp?v=2)
 
 At a presidential inauguration in Taiwan, the incoming president receives the National Seal of the Republic of China and the Seal of Honour, symbols of authority dating back to 1928 and still in use. The National Seal of the People's Republic of China, by contrast, has been out of use since 1959.
 

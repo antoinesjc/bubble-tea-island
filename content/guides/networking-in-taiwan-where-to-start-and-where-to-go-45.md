@@ -12,7 +12,7 @@ Taipei's networking scene is smaller than in Brussels, London, Paris or New York
 
 ## Trade fairs and exhibitions
 
-![Semicon Taiwan, the world's largest semiconductor fair, in Taipei](/web/image/1393-8f8635b4 "Semicon 2025 in Taipei, the world's largest semiconductor fair")
+![Semicon Taiwan, the world's largest semiconductor fair, in Taipei](/web/image/1393-8f8635b4?v=2 "Semicon 2025 in Taipei, the world's largest semiconductor fair")
 
 Taipei is huge for trade fairs. In peak seasons (**March to June and September to December**), there can be up to three large fairs a week across a wide range of industries. Most are **free to attend**, and when there is a fee, business owners, freelancers and students can often get in free or at a discount.
 
@@ -57,7 +57,7 @@ For every chamber, government body and network in one place, see our [Taiwan org
 
 ## Other communities
 
-![A Círculo Empresarial meetup in Taipei](/web/image/1388-53ac0db6 "A Círculo Empresarial meetup")
+![A Círculo Empresarial meetup in Taipei](/web/image/1388-53ac0db6?v=2 "A Círculo Empresarial meetup")
 
 - **Círculo Empresarial.** Monthly meetups in different formats and industries, for Spanish speakers, native or not. Find them on LinkedIn.
 - **Gold Card Family.** A community of Gold Card holders with regular meetups, some open to non-holders. Find them on Facebook.
@@ -72,7 +72,7 @@ Universities aren't just for students. NTU, NCCU and NTUST in particular host pu
 
 Not every opportunity needs a "business networking" label. In Taiwan, many valuable professional connections start in social settings: hiking groups, yoga classes, language exchanges, book clubs, sports teams and volunteering. They're more relaxed, which makes it easier to build relationships that later turn into opportunities.
 
-![A language exchange meetup in Taipei](/web/image/1398-b42cbe21 "A language exchange meetup in Taipei")
+![A language exchange meetup in Taipei](/web/image/1398-b42cbe21?v=2 "A language exchange meetup in Taipei")
 
 ## Social media
 
@@ -84,7 +84,7 @@ Not every opportunity needs a "business networking" label. In Taiwan, many valua
 
 If the event you wish existed doesn't exist in Taipei, create it. Taipei has plenty of affordable venues for workshops, panels, round tables and receptions; cafés, coworking spaces and bars are often happy to host. **Happ** lists affordable venues across Taipei (in Chinese only).
 
-![A networking event organised by Polylocal in Taipei](/web/image/1384-d2e49ce3 "An event organised by Polylocal, our sister consultancy, in February 2026")
+![A networking event organised by Polylocal in Taipei](/web/image/1384-d2e49ce3?v=2 "An event organised by Polylocal, our sister consultancy, in February 2026")
 
 Organising adds some stress, but it's rewarding and one of the fastest ways to put yourself at the centre of a community. Sometimes the best way to network is to become the connector.
 

@@ -101,7 +101,8 @@ export async function renderLegacy(env, slug) {
   if (!p) return null;
   // headings get ids for the side menu
   const toc = [];
-  const html = p.html.replace(/<h2>(.*?)<\/h2>/g, (m, inner) => {
+  // ?v=2 makes browsers drop the placeholder images they cached before the originals were recovered
+  const html = p.html.replace(/(src="\/web\/image\/[^"?]+)"/g, '$1?v=2"').replace(/<h2>(.*?)<\/h2>/g, (m, inner) => {
     const id = inner.replace(/<[^>]+>/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 60) || "s" + toc.length;
     toc.push([id, inner.replace(/<[^>]+>/g, "")]);
     return `<h2 id="${id}">${inner}</h2>`;
