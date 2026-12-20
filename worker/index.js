@@ -6,6 +6,7 @@ import { authUrl, connected, exchangeCode, listCalendars } from "./google.js";
 import { accept, cancel, config, decline, openSlots, requestBooking } from "./booking.js";
 import { eventCover } from "./covers.js";
 import { websiteStats } from "./stats.js";
+import { emptyBox, listMessages, messageAction, replyToMessage, spamSenders } from "./messages.js";
 import { importMedia, recoverMedia, legacyRedirect, odooPage, renderLegacy, saveLegacy, serveMedia } from "./legacy.js";
 
 const json = (body, status = 200) =>
@@ -20,8 +21,10 @@ async function contact(request, env) {
   const kind = s(d.kind, 40) || "message", topic = s(d.topic, 120), page = s(d.page, 200);
   if (!name || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || message.length < 5)
     return json({ ok: false, error: "Please add your name, a valid email and a message." }, 400);
-  await env.DB.prepare("INSERT INTO messages (kind,name,email,topic,message,page,country) VALUES (?,?,?,?,?,?,?)")
-    .bind(kind, name, email, topic, message, page, request.cf?.country || "").run();
+  // senders marked as spam in the dashboard go straight to the spam folder
+  const box = (await spamSenders(env)).includes(email.toLowerCase()) ? "spam" : "inbox";
+  await env.DB.prepare("INSERT INTO messages (kind,name,email,topic,message,page,country,box,moved_at) VALUES (?,?,?,?,?,?,?,?,datetime('now'))")
+    .bind(kind, name, email, topic, message, page, request.cf?.country || "", box).run();
   return json({ ok: true });
 }
 
@@ -49,8 +52,7 @@ async function admin(request, env, url) {
       const s = await allSettings(env), c = config(s), isOn = await connected(env);
       const { results: bookings } = await env.DB.prepare(
         "SELECT id,created_at,status,start_utc,end_utc,name,email,guest_tz,stage,topic,meet_link,note FROM bookings WHERE status IN ('pending','accepted') OR created_at > datetime('now','-30 days') ORDER BY start_utc").all();
-      const { results: messages } = await env.DB.prepare(
-        "SELECT id,created_at,kind,name,email,topic,message FROM messages ORDER BY id DESC LIMIT 30").all();
+      const messages = await listMessages(env);
       let calendars = [], calError = "";
       if (isOn) { try { calendars = await listCalendars(env); } catch (e) { calError = e.message; } }
       return json({ me: who, connected: isOn, googleEmail: s.google_email || "", settings: c, calendars, calError, bookings, messages, now: new Date().toISOString() });
@@ -69,6 +71,9 @@ async function admin(request, env, url) {
       if (p === "/admin/api/media") return json(await importMedia(env, d.paths || []));
       if (p === "/admin/api/media-recover") return json(await recoverMedia(env, d.pages || []));
       if (p === "/admin/api/legacy") { await saveLegacy(env, d); return json({ ok: true }); }
+      if (p === "/admin/api/message") { await messageAction(env, +d.id, String(d.action || "")); return json({ ok: true }); }
+      if (p === "/admin/api/reply") { await replyToMessage(env, +d.id, d.body); return json({ ok: true }); }
+      if (p === "/admin/api/empty") { await emptyBox(env, String(d.box || "")); return json({ ok: true }); }
       if (p === "/admin/api/cancel") { await cancel(env, +d.id); return json({ ok: true }); }
       if (p === "/admin/api/settings") {
         const map = { tz: "tz", windowDays: "window_days", minDays: "min_days", duration: "duration", buffer: "buffer", bookingCalendar: "booking_calendar", adminEmail: "admin_email" };
