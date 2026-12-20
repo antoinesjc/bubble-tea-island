@@ -58,13 +58,58 @@ main{padding:22px 0 80px}
 .msg:first-child{border:0;padding-top:0}
 .msg b{font:600 15px Poppins,sans-serif}
 .msg p{margin:6px 0 0;font-weight:400;white-space:pre-wrap}
+.sections{display:flex;gap:4px;border-bottom:1px solid #e6dfd7;margin-top:18px}
+.sections button{border:0;background:transparent;padding:12px 18px 13px;font:600 16px Poppins,sans-serif;color:#8a8178;cursor:pointer;border-bottom:3px solid transparent;margin-bottom:-1px}
+.sections button[aria-current=true]{color:var(--ink);border-bottom-color:var(--green)}
+.stbar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:4px 0 16px}
+.stbar .seg{display:inline-flex;background:#fff;border-radius:999px;box-shadow:0 0 0 1px #e6dfd7;padding:3px}
+.stbar .seg button{white-space:nowrap;border:0;background:transparent;border-radius:999px;padding:7px 14px;font:500 14px Poppins,sans-serif;cursor:pointer;color:#666}
+.stbar .seg button[aria-pressed=true]{background:var(--green);color:#fff}
+.live{display:inline-flex;align-items:center;gap:8px;background:#fff;border-radius:999px;box-shadow:0 0 0 1px #e6dfd7;padding:7px 14px;font:500 14px Poppins,sans-serif}
+.live i{width:8px;height:8px;border-radius:50%;background:#2fa35a;box-shadow:0 0 0 4px #2fa35a22}
+.stbar .ga{margin-left:auto;font-size:14px}
+.kpis{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;margin-bottom:14px}
+.kpi{background:#fff;border-radius:14px;box-shadow:0 0 0 1px #ece6df;padding:16px 16px 14px}
+.kpi span{display:block;font:500 13px Poppins,sans-serif;color:#856e57}
+.kpi b{display:block;font:700 26px/1.2 Poppins,sans-serif;margin:6px 0 4px}
+.kpi small{font:500 12px Roboto,sans-serif;color:#888}
+.kpi small.up{color:#2f7d4a}.kpi small.down{color:#b3261e}
+.chart{position:relative}
+.chart svg{display:block;width:100%;height:220px}
+.chart .tip{position:absolute;pointer-events:none;background:var(--ink);color:#fff;border-radius:8px;padding:6px 10px;font:500 13px Roboto,sans-serif;white-space:nowrap;transform:translate(-50%,-110%);display:none}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.card h3.t{font:600 17px Poppins,sans-serif;margin:0 0 12px;display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.card h3.t small{font:400 13px Roboto,sans-serif;color:#888}
+.bars{display:grid;gap:9px}
+.bars .r{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;font-size:14px;font-weight:400}
+.bars .r .nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bars .r .v{font-weight:500;font-variant-numeric:tabular-nums}
+.bars .r .bar{grid-column:1/-1;height:6px;border-radius:3px;background:#f0ebe5;overflow:hidden}
+.bars .r .bar i{display:block;height:100%;background:var(--green);border-radius:3px}
+.pages{width:100%;border-collapse:collapse;font-size:14px;font-weight:400}
+.pages th{font:600 12px Poppins,sans-serif;color:#856e57;text-align:right;padding:0 0 8px 12px}
+.pages th:first-child,.pages td:first-child{text-align:left;padding-left:0}
+.pages td{border-top:1px solid #f0ebe5;padding:9px 0 9px 12px;text-align:right;font-variant-numeric:tabular-nums;vertical-align:top}
+.pages td:first-child b{font:500 14px Roboto,sans-serif;display:block;max-width:520px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pages td:first-child a{font-size:12px;color:#888;text-decoration:none}
+.conv{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.conv div{background:#f7f3ee;border-radius:12px;padding:12px 14px}
+.conv b{display:block;font:700 22px Poppins,sans-serif}
+.conv span{font-size:13px;color:#666;font-weight:400}
+.note{font-size:13px;color:#888;font-weight:400;margin:6px 0 0}
+@media(max-width:600px){.stbar .seg button{padding:7px 11px;font-size:13px}.kpis{grid-template-columns:1fr 1fr!important}.kpi small .vs{display:none}.kpi b{font-size:22px}.chart svg{height:170px}.pages td:first-child b{max-width:170px}.pages th:nth-child(4),.pages td:nth-child(4){display:none}.stbar .ga{margin-left:0}.conv{grid-template-columns:1fr 1fr!important}}
+@media(max-width:1000px){.kpis{grid-template-columns:repeat(3,minmax(0,1fr))}.cols{grid-template-columns:1fr}.conv{grid-template-columns:1fr 1fr}}
 @media(max-width:800px){.req{grid-template-columns:1fr}.acts{flex-direction:row;flex-wrap:wrap}.week{grid-template-columns:1fr 1fr}.grid2{grid-template-columns:1fr}.hours{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
 <div class="top"><div class="wrap"><a href="/"><img src="/img/logo.webp" alt="Bubble Tea Island"></a><b style="font-family:Poppins">Dashboard</b><span class="me" id="me"></span></div></div>
 <div class="wrap">
-  <div class="tabs" role="tablist">
+  <nav class="sections" aria-label="Dashboard sections">
+    <button type="button" data-section="bookings" aria-current="true">Bookings</button>
+    <button type="button" data-section="stats" aria-current="false">Website stats</button>
+  </nav>
+  <div class="tabs" id="subtabs" role="tablist">
     <button type="button" data-tab="requests" aria-pressed="true">Requests<span class="n" id="npend">0</span></button>
     <button type="button" data-tab="upcoming" aria-pressed="false">Upcoming calls</button>
     <button type="button" data-tab="week" aria-pressed="false">Open slots</button>
@@ -78,7 +123,7 @@ main{padding:22px 0 80px}
 <script>
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-let S=null, tab="requests";
+let S=null, tab="requests", section=(location.hash==="#stats"?"stats":"bookings"), statDays=28, ST=null;
 const DAYS=["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
 const EVENTS_CAL="2651694a5e293f57447e57f35500e8fbdd09bcbf3fa93510d223e63c0d799bd9@group.calendar.google.com";
 function toast(t){const e=$("#toast");e.textContent=t;e.style.display="block";clearTimeout(e._t);e._t=setTimeout(()=>e.style.display="none",3500)}
@@ -98,6 +143,9 @@ function reqCard(b,actions){
   <div class="acts">${actions}</div></div>`;
 }
 function render(){
+  document.querySelectorAll("[data-section]").forEach(b=>b.setAttribute("aria-current",b.dataset.section===section));
+  $("#subtabs").style.display=section==="bookings"?"":"none";
+  if(section==="stats"){renderStats();return}
   document.querySelectorAll("[data-tab]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.tab===tab));
   const pend=S.bookings.filter(b=>b.status==="pending"), up=S.bookings.filter(b=>b.status==="accepted"&&b.end_utc>S.now);
   $("#npend").textContent=pend.length; $("#npend").style.display=pend.length?"":"none";
@@ -139,11 +187,83 @@ async function loadWeek(){
     el.className="week";el.innerHTML=j.days.map(d=>`<div class="d"><b>${new Date(d.date+"T12:00:00Z").toLocaleDateString("en-GB",{weekday:"short",day:"numeric",month:"short"})}</b>${d.slots.length?d.slots.map(s=>`<span class="sl">${fmt(s,j.tz,{hour:"2-digit",minute:"2-digit"})}</span>`).join(""):'<span class="none">No open slots</span>'}</div>`).join("")}
   catch(e){const el=$("#weekgrid");if(el)el.textContent=e.message}
 }
+/* ---------- Website stats (Google Analytics) ---------- */
+const nf=n=>Math.round(n).toLocaleString("en-GB");
+const dur=s=>{s=Math.round(s||0);return s>=60?Math.floor(s/60)+"m "+String(s%60).padStart(2,"0")+"s":s+"s"};
+const pct=n=>(n*100).toFixed(n<0.1?1:0)+"%";
+function delta(cur,prev){
+  if(prev==null)return"";
+  if(!prev)return cur?'<small class="up">new</small>':'<small>no change</small>';
+  const d=(cur-prev)/prev;if(Math.abs(d)<0.005)return'<small>same as before</small>';
+  return`<small class="${d>0?"up":"down"}">${d>0?"▲":"▼"} ${Math.abs(d*100).toFixed(0)}%<span class="vs"> vs previous ${statDays} days</span></small>`;
+}
+async function loadStats(){
+  ST={loading:true};render();
+  try{ST=await api("/admin/api/stats?days="+statDays)}catch(e){ST={state:"error",error:e.message}}
+  render();
+}
+function statsBar(){
+  return `<div class="stbar"><div class="seg">${[7,28,90].map(d=>`<button type="button" data-days="${d}" aria-pressed="${d===statDays}">Last ${d} days</button>`).join("")}</div>
+  ${ST&&ST.active!=null?`<span class="live"><i></i>${ST.active} on the site now</span>`:""}
+  ${ST&&ST.property?`<a class="ga" href="https://analytics.google.com/analytics/web/#/p${esc(ST.property)}/reports/intelligenthome" target="_blank" rel="noopener">Open Google Analytics ↗</a>`:""}</div>`;
+}
+function bars(list,key,valKey,label){
+  if(!list||!list.length)return'<p class="note">No data yet for this period.</p>';
+  const max=Math.max(...list.map(x=>x[valKey]))||1;
+  return `<div class="bars">${list.map(x=>`<div class="r"><span class="nm">${esc(label?label(x[key]):x[key])}</span><span class="v">${nf(x[valKey])}</span><span class="bar"><i style="width:${(x[valKey]/max*100).toFixed(1)}%"></i></span></div>`).join("")}</div>`;
+}
+function chart(daily){
+  const W=1000,H=220,P={l:36,r:10,t:14,b:26},n=daily.length,max=Math.max(4,...daily.map(d=>d.users));
+  const top=Math.ceil(max/4)*4,x=i=>P.l+(n<2?0:i*(W-P.l-P.r)/(n-1)),y=v=>H-P.b-(v/top)*(H-P.t-P.b);
+  const pts=daily.map((d,i)=>[x(i),y(d.users)]);
+  const line=pts.map((p,i)=>(i?"L":"M")+p[0].toFixed(1)+" "+p[1].toFixed(1)).join(" ");
+  const area=line+` L${x(n-1)} ${H-P.b} L${x(0)} ${H-P.b} Z`;
+  const grid=[0,1,2,3,4].map(k=>{const v=top*k/4;return`<line x1="${P.l}" x2="${W-P.r}" y1="${y(v)}" y2="${y(v)}" stroke="#efe9e2"/><text x="${P.l-8}" y="${y(v)+4}" text-anchor="end" font-size="11" fill="#999">${nf(v)}</text>`}).join("");
+  const step=Math.ceil(n/8),lab=daily.map((d,i)=>i%step===0||i===n-1?`<text x="${x(i)}" y="${H-6}" text-anchor="${i===n-1?"end":i===0?"start":"middle"}" font-size="11" fill="#999">${d.date.slice(6)}/${d.date.slice(4,6)}</text>`:"").join("");
+  const hits=daily.map((d,i)=>`<rect x="${x(i)-(W-P.l-P.r)/n/2}" y="${P.t}" width="${(W-P.l-P.r)/n}" height="${H-P.t-P.b}" fill="transparent" data-i="${i}"/>`).join("");
+  return `<div class="chart" id="chart"><svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" role="img" aria-label="Visitors per day">${grid}<path d="${area}" fill="#41754e" fill-opacity=".12"/><path d="${line}" fill="none" stroke="#41754e" stroke-width="2.5" vector-effect="non-scaling-stroke"/>${lab}${hits}</svg><div class="tip" id="tip"></div></div>`;
+}
+function renderStats(){
+  let h="";
+  if(!ST||ST.loading){$("#app").innerHTML=statsBar()+'<div class="card empty">Loading stats from Google Analytics…</div>';return}
+  if(ST.state==="not-connected"||ST.state==="needs-reconnect"){
+    $("#app").innerHTML=statsBar()+`<div class="banner warn"><div><b>${ST.state==="needs-reconnect"?"One more step: reconnect Google.":"Google isn't connected yet."}</b> The dashboard needs read-only access to Google Analytics to show your website stats. Reconnecting keeps bookings working as before.</div><a class="pill" href="/admin/oauth/start">${ST.state==="needs-reconnect"?"Reconnect Google":"Connect Google"}</a></div>`;return}
+  if(ST.state!=="ok"){$("#app").innerHTML=statsBar()+`<div class="banner warn"><div><b>Couldn't load stats.</b> ${esc(ST.error||ST.state)}</div><button class="btn s" type="button" data-days="${statDays}">Try again</button></div>`;return}
+  const t=ST.totals,p=ST.previous||{};
+  const k=(label,key,f)=>`<div class="kpi"><span>${label}</span><b>${f(t[key])}</b>${delta(t[key],ST.previous?p[key]:null)}</div>`;
+  const ev=ST.events||{};
+  h+=statsBar();
+  h+=`<div class="kpis">${k("Visitors","activeUsers",nf)}${k("New visitors","newUsers",nf)}${k("Visits","sessions",nf)}${k("Page views","screenPageViews",nf)}${k("Avg. visit length","averageSessionDuration",dur)}${k("Engaged visits","engagementRate",pct)}</div>`;
+  h+=`<div class="card"><h3 class="t">Visitors per day <small>hover a day for details</small></h3>${chart(ST.daily)}</div>`;
+  h+=`<div class="card"><h3 class="t">Leads <small>last ${statDays} days</small></h3><div class="conv">
+    <div><b>${nf(ST.own.bookings)}</b><span>Consultation requests</span></div>
+    <div><b>${nf(ST.own.messages)}</b><span>Contact messages</span></div>
+    <div><b>${nf(ev.click||0)}</b><span>Clicks to other sites</span></div>
+    <div><b>${nf(ev.file_download||0)}</b><span>File downloads</span></div></div>
+    <p class="note">Requests and messages are counted from your own booking system, so they're exact.</p></div>`;
+  h+=`<div class="card"><h3 class="t">Most viewed pages</h3>${ST.pages.length?`<table class="pages"><thead><tr><th>Page</th><th>Views</th><th>Visitors</th><th>Avg. time</th></tr></thead><tbody>${ST.pages.map(r=>`<tr><td><b>${esc(r.title||r.path)}</b><a href="${esc(r.path)}" target="_blank" rel="noopener">${esc(r.path)}</a></td><td>${nf(r.views)}</td><td>${nf(r.users)}</td><td>${dur(r.time)}</td></tr>`).join("")}</tbody></table>`:'<p class="note">No data yet for this period.</p>'}</div>`;
+  const chName={"Organic Search":"Google and other search","Direct":"Direct (typed or bookmarked)","Organic Social":"Social media","Referral":"Links from other sites","Unassigned":"Unknown","Organic Video":"Video sites","Email":"Email and newsletter"};
+  h+=`<div class="cols">
+    <div class="card"><h3 class="t">How people find the site <small>visits</small></h3>${bars(ST.channels,"name","sessions",n=>chName[n]||n)}</div>
+    <div class="card"><h3 class="t">Top sources <small>visits</small></h3>${bars(ST.sources,"name","sessions",n=>n==="(direct)"?"Direct":n)}</div>
+    <div class="card"><h3 class="t">Countries <small>visitors</small></h3>${bars(ST.countries,"name","users")}</div>
+    <div class="card"><h3 class="t">Entry pages <small>visits that started here</small></h3>${bars(ST.landing,"path","sessions",n=>n==="(not set)"?"Unknown":n)}</div>
+    <div class="card"><h3 class="t">Devices <small>visits</small></h3>${bars(ST.devices,"name","sessions",n=>n[0].toUpperCase()+n.slice(1))}</div>
+    <div class="card"><h3 class="t">About these numbers</h3><p class="note" style="font-size:14px;line-height:1.6">Stats come from Google Analytics (measurement ID ${esc(ST.measurementId)}). Tracking on the new site started on 20 December 2026, and Google can take up to a day to process new visits. Visitors from the EU, UK and Switzerland are measured without cookies, so they're partly estimated by Google and may be undercounted. Your own visits count too, unless you exclude them in Google Analytics.</p></div>
+  </div>`;
+  $("#app").innerHTML=h;
+  const c=$("#chart");if(c){const tip=$("#tip");c.addEventListener("mousemove",e=>{const r=e.target.closest("[data-i]");if(!r){tip.style.display="none";return}const d=ST.daily[+r.dataset.i],b=c.getBoundingClientRect(),rb=r.getBoundingClientRect();
+    tip.innerHTML=`${new Date(d.date.slice(0,4)+"-"+d.date.slice(4,6)+"-"+d.date.slice(6)+"T12:00:00Z").toLocaleDateString("en-GB",{weekday:"short",day:"numeric",month:"short"})}: <b>${nf(d.users)}</b> visitors · ${nf(d.views)} views`;
+    tip.style.left=(rb.left+rb.width/2-b.left)+"px";tip.style.top=(e.clientY-b.top)+"px";tip.style.display="block"});c.addEventListener("mouseleave",()=>tip.style.display="none")}
+}
+
 async function load(){S=await api("/admin/api/state");$("#me").textContent="Signed in as "+S.me;render()}
 
 document.addEventListener("click",async e=>{
   const t=e.target.closest("button");if(!t)return;
   if(t.dataset.tab){tab=t.dataset.tab;render();return}
+  if(t.dataset.section){section=t.dataset.section;history.replaceState(null,"",section==="stats"?"#stats":location.pathname+location.search);if(section==="stats"&&!ST)loadStats();else render();return}
+  if(t.dataset.days){statDays=+t.dataset.days;loadStats();return}
   const run=async(fn,msg)=>{t.disabled=true;try{await fn();toast(msg);await load()}catch(err){toast(err.message);t.disabled=false}};
   if(t.dataset.accept) return run(()=>api("/admin/api/accept",{id:t.dataset.accept}),"Accepted. The invite with the Meet link is on its way.");
   if(t.dataset.decline){const reason=prompt("Optional message to include in the decline email:","");if(reason===null)return;return run(()=>api("/admin/api/decline",{id:t.dataset.decline,reason}),"Declined. They've been emailed.")}
@@ -160,8 +280,8 @@ document.addEventListener("submit",async e=>{
   try{await api("/admin/api/settings",body);toast("Settings saved.");await load()}catch(err){toast(err.message)}
 });
 const q=new URLSearchParams(location.search).get("google");
-if(q==="connected")setTimeout(()=>toast("Google connected."),300);
-load().catch(e=>$("#app").innerHTML=`<div class="card empty">${esc(e.message)}</div>`);
+if(q==="connected"){setTimeout(()=>toast("Google connected."),300);history.replaceState(null,"",location.pathname+location.hash)}
+load().then(()=>{if(section==="stats")loadStats()}).catch(e=>$("#app").innerHTML=`<div class="card empty">${esc(e.message)}</div>`);
 </script>
 </body>
 </html>

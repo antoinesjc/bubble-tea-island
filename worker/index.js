@@ -5,6 +5,7 @@ import { allSettings, getSetting, setSetting } from "./store.js";
 import { authUrl, connected, exchangeCode, listCalendars } from "./google.js";
 import { accept, cancel, config, decline, openSlots, requestBooking } from "./booking.js";
 import { eventCover } from "./covers.js";
+import { websiteStats } from "./stats.js";
 import { importMedia, recoverMedia, legacyRedirect, odooPage, renderLegacy, saveLegacy, serveMedia } from "./legacy.js";
 
 const json = (body, status = 200) =>
@@ -55,6 +56,7 @@ async function admin(request, env, url) {
       return json({ me: who, connected: isOn, googleEmail: s.google_email || "", settings: c, calendars, calError, bookings, messages, now: new Date().toISOString() });
     }
     if (p === "/admin/api/slots") return json(await openSlots(env, { fresh: true }));
+    if (p === "/admin/api/stats") return json(await websiteStats(env, url.searchParams.get("days")));
     if (p === "/admin/api/odoo") return odooPage(url.searchParams.get("path") || "");
     if (p === "/admin/api/legacy-list") {
       const { results } = await env.DB.prepare("SELECT slug, old_path, title, length(html) AS size FROM legacy_posts ORDER BY slug").all();
@@ -89,8 +91,34 @@ async function admin(request, env, url) {
   }
 }
 
+// Google Analytics tag, added to the <head> of every public HTML page (never the admin dashboard).
+// Visitors in the EEA, UK and Switzerland are measured without analytics cookies (no consent banner);
+// ads features are off for everyone.
+const CONSENT_REGIONS = ["AT","BE","BG","HR","CY","CZ","DK","EE","FI","FR","DE","GR","HU","IE","IT","LV","LT","LU","MT","NL","PL","PT","RO","SK","SI","ES","SE","IS","LI","NO","GB","CH"];
+function gaTag(id) {
+  return `<script async src="https://www.googletagmanager.com/gtag/js?id=${id}"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}
+gtag("consent","default",{ad_storage:"denied",ad_user_data:"denied",ad_personalization:"denied",analytics_storage:"granted"});
+gtag("consent","default",{analytics_storage:"denied",region:${JSON.stringify(CONSENT_REGIONS)}});
+gtag("js",new Date());gtag("config","${id}");</script>`;
+}
+function withAnalytics(response, env, path) {
+  const id = env.GA_MEASUREMENT_ID;
+  if (!id || path === "/admin" || path.startsWith("/admin/") || path.startsWith("/api/")) return response;
+  if (!(response.headers.get("content-type") || "").includes("text/html")) return response;
+  const tag = gaTag(id);
+  return new HTMLRewriter().on("head", { element(el) { el.append(tag, { html: true }); } }).transform(response);
+}
+
 export default {
   async fetch(request, env) {
+    const response = await route(request, env);
+    return withAnalytics(response, env, new URL(request.url).pathname);
+  },
+};
+
+async function route(request, env) {
+  {
     const url = new URL(request.url);
     const p = url.pathname;
     // One main address: other bubbleteaisland.com hostnames redirect to it (set CANONICAL_HOST in wrangler.jsonc)
@@ -125,5 +153,5 @@ export default {
       if (page) return page;
     }
     return asset;
-  },
-};
+  }
+}

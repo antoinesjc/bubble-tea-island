@@ -1,0 +1,92 @@
+// Website stats for the admin dashboard, read from Google Analytics (GA4) with the owner's Google connection.
+import { connected, gaBatch, gaRealtime, hasAnalyticsAccess } from "./google.js";
+import { getSetting } from "./store.js";
+
+const rows = (rep, nDims) => (rep.rows || []).map(r => ({
+  dims: (r.dimensionValues || []).slice(0, nDims).map(d => d.value),
+  vals: (r.metricValues || []).map(m => +m.value),
+}));
+
+function table(name, dim, metric, limit, extra = {}) {
+  return {
+    dateRanges: [{ startDate: `${extra.days}daysAgo`, endDate: "today" }],
+    dimensions: [{ name: dim }],
+    metrics: [].concat(metric).map(m => ({ name: m })),
+    orderBys: [{ metric: { metricName: [].concat(metric)[0] }, desc: true }],
+    limit, ...(extra.filter ? { dimensionFilter: extra.filter } : {}),
+  };
+}
+
+export async function websiteStats(env, days) {
+  days = [7, 28, 90].includes(+days) ? +days : 28;
+  const property = (await getSetting(env, "ga_property_id")) || env.GA_PROPERTY_ID || "";
+  const base = { property, measurementId: env.GA_MEASUREMENT_ID || "", days };
+  if (!property) return { ...base, state: "no-property" };
+  if (!(await connected(env))) return { ...base, state: "not-connected" };
+  if (!(await hasAnalyticsAccess(env))) return { ...base, state: "needs-reconnect" };
+
+  const KPI = ["activeUsers", "newUsers", "sessions", "screenPageViews", "averageSessionDuration", "engagementRate"];
+  const cur = { startDate: `${days - 1}daysAgo`, endDate: "today", name: "cur" };
+  const prev = { startDate: `${2 * days - 1}daysAgo`, endDate: `${days}daysAgo`, name: "prev" };
+  const d = { days: days - 1 };
+
+  const [a, b] = await Promise.all([
+    gaBatch(env, property, [
+      { dateRanges: [cur, prev], metrics: KPI.map(name => ({ name })) },
+      { dateRanges: [cur], dimensions: [{ name: "date" }], metrics: [{ name: "activeUsers" }, { name: "screenPageViews" }],
+        orderBys: [{ dimension: { dimensionName: "date" } }], limit: 100 },
+      { dateRanges: [cur], dimensions: [{ name: "pagePath" }, { name: "pageTitle" }],
+        metrics: [{ name: "screenPageViews" }, { name: "activeUsers" }, { name: "userEngagementDuration" }],
+        orderBys: [{ metric: { metricName: "screenPageViews" }, desc: true }], limit: 15 },
+      table("channels", "sessionDefaultChannelGroup", ["sessions", "engagedSessions"], 10, d),
+      table("countries", "country", "activeUsers", 10, d),
+    ]),
+    gaBatch(env, property, [
+      table("sources", "sessionSource", "sessions", 10, d),
+      table("devices", "deviceCategory", "sessions", 5, d),
+      table("events", "eventName", "eventCount", 10, { ...d,
+        filter: { filter: { fieldName: "eventName", inListFilter: { values: ["generate_lead", "contact_form", "click", "file_download", "form_submit"] } } } }),
+      table("landing", "landingPagePlusQueryString", "sessions", 10, d),
+    ]),
+  ]);
+
+  // KPI totals: one row per date range (the API adds a dateRange dimension)
+  const tot = {};
+  for (const r of a[0].rows || []) {
+    const which = r.dimensionValues?.[0]?.value || "cur";
+    tot[which] = Object.fromEntries(KPI.map((k, i) => [k, +r.metricValues[i].value]));
+  }
+  let active = null;
+  try { active = await gaRealtime(env, property); } catch {}
+
+  // Fill missing days with zeros so the chart has one point per day
+  const byDate = Object.fromEntries(rows(a[1], 1).map(r => [r.dims[0], r.vals]));
+  const daily = [];
+  for (let i = days - 1; i >= 0; i--) {
+    const t = new Date(Date.now() - i * 864e5);
+    const key = t.toISOString().slice(0, 10).replace(/-/g, "");
+    const v = byDate[key] || [0, 0];
+    daily.push({ date: key, users: v[0], views: v[1] });
+  }
+
+  // Real form submissions from the site's own database over the same period
+  const since = new Date(Date.now() - (days - 1) * 864e5).toISOString().slice(0, 10);
+  const own = await env.DB.prepare(
+    `SELECT (SELECT COUNT(*) FROM bookings WHERE date(created_at) >= ?1) AS bookings,
+            (SELECT COUNT(*) FROM messages WHERE date(created_at) >= ?1) AS messages`).bind(since).first();
+
+  return {
+    ...base, state: "ok", active,
+    totals: tot.cur || Object.fromEntries(KPI.map(k => [k, 0])),
+    previous: tot.prev || null,
+    daily,
+    pages: rows(a[2], 2).map(r => ({ path: r.dims[0], title: r.dims[1], views: r.vals[0], users: r.vals[1], time: r.vals[1] ? r.vals[2] / r.vals[1] : 0 })),
+    channels: rows(a[3], 1).map(r => ({ name: r.dims[0], sessions: r.vals[0], engaged: r.vals[1] })),
+    countries: rows(a[4], 1).map(r => ({ name: r.dims[0], users: r.vals[0] })),
+    sources: rows(b[0], 1).map(r => ({ name: r.dims[0], sessions: r.vals[0] })),
+    devices: rows(b[1], 1).map(r => ({ name: r.dims[0], sessions: r.vals[0] })),
+    events: Object.fromEntries(rows(b[2], 1).map(r => [r.dims[0], r.vals[0]])),
+    landing: rows(b[3], 1).map(r => ({ path: r.dims[0], sessions: r.vals[0] })),
+    own: { bookings: own?.bookings || 0, messages: own?.messages || 0 },
+  };
+}

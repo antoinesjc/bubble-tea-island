@@ -211,6 +211,7 @@ slot.addEventListener("submit",async e=>{
   b.disabled=true;b.textContent="Sending…";m.textContent="";
   try{const r=await fetch("/api/book",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({start:pickTime,name:v("b-name"),email:v("b-email"),stage:v("b-stage"),topic:v("b-topic"),tz:myTz,website:v("b-web")})});
     const j=await r.json();if(!j.ok){if(j.taken){pickTime=null;await loadBooking()}throw new Error(j.error)}
+    if(window.gtag)gtag("event","generate_lead",{lead_type:"consultation_booking"});
     slot.innerHTML=`<div class="bdone"><b>Request received</b><p>We've emailed you a confirmation of your request for ${fmtT(pickTime,{weekday:"long",day:"numeric",month:"long",hour:"2-digit",minute:"2-digit"})}. Once it's confirmed, you'll get a calendar invitation with the Google Meet link.</p></div>`;
   }catch(err){const mm=document.getElementById("bmsg");if(mm){mm.className="bmsg err";mm.textContent=err.message||"Something went wrong. Please try again."}const bb=document.getElementById("bsend");if(bb){bb.disabled=false;bb.textContent="Request this time"}}
 });
@@ -227,6 +228,7 @@ f.addEventListener('submit',async e=>{
     const r=await fetch('/api/contact',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(body)});
     const j=await r.json().catch(()=>({}));
     if(!r.ok||!j.ok) throw new Error(j.error||'');
+    if(window.gtag)gtag('event','contact_form',{topic:d.topic});
     f.reset(); topic.value='other'; syncWhen();
     st.className='ok'; st.textContent='Message sent. We\'ll reply by email within two business days.';
   }catch(err){

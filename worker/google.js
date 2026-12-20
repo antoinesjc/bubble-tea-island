@@ -5,6 +5,7 @@ import { getSetting, setSetting } from "./store.js";
 export const SCOPES = [
   "https://www.googleapis.com/auth/calendar",
   "https://www.googleapis.com/auth/gmail.send",
+  "https://www.googleapis.com/auth/analytics.readonly",
   "openid", "email",
 ].join(" ");
 
@@ -27,6 +28,8 @@ export async function exchangeCode(env, origin, code) {
   const j = await r.json();
   if (!r.ok || !j.refresh_token) throw new Error(j.error_description || j.error || "Google did not return a refresh token");
   await setSetting(env, "google_refresh_token", j.refresh_token);
+  await setSetting(env, "google_scopes", j.scope || "");
+  cached = { token: "", exp: 0 };
   let email = "";
   try { email = JSON.parse(atob(j.id_token.split(".")[1].replace(/-/g, "+").replace(/_/g, "/"))).email || ""; } catch {}
   await setSetting(env, "google_email", email);
@@ -113,4 +116,21 @@ export async function sendMail(env, { to, subject, text, replyTo }) {
   head.push("MIME-Version: 1.0", "Content-Type: text/plain; charset=UTF-8");
   const raw = head.join("\r\n") + "\r\n\r\n" + text.replace(/\r?\n/g, "\r\n");
   await api(env, "https://gmail.googleapis.com/gmail/v1/users/me/messages/send", { method: "POST", body: JSON.stringify({ raw: b64url(raw) }) });
+}
+
+// ---- Google Analytics (GA4 Data API, read only) ----
+export async function hasAnalyticsAccess(env) {
+  return (await getSetting(env, "google_scopes")).includes("analytics.readonly");
+}
+export async function gaBatch(env, property, requests) {
+  const j = await api(env, `https://analyticsdata.googleapis.com/v1beta/properties/${property}:batchRunReports`, {
+    method: "POST", body: JSON.stringify({ requests }),
+  });
+  return j.reports || [];
+}
+export async function gaRealtime(env, property) {
+  const j = await api(env, `https://analyticsdata.googleapis.com/v1beta/properties/${property}:runRealtimeReport`, {
+    method: "POST", body: JSON.stringify({ metrics: [{ name: "activeUsers" }] }),
+  });
+  return +((j.rows || [])[0]?.metricValues?.[0]?.value || 0);
 }
