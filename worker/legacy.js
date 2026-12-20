@@ -44,6 +44,41 @@ export async function importMedia(env, paths) {
   return out;
 }
 
+// Admin: re-copy images that were saved as Odoo's "image not available" placeholder.
+// Odoo still shows the originals on its blog pages through links with an access token,
+// so read each old page on the Odoo site and copy the real files over the placeholders.
+const ODOO_SITE = "https://bubbleteaisland.odoo.com";
+const PLACEHOLDER_SIZE = 6078;
+export async function recoverMedia(env, pages) {
+  const out = [];
+  for (const page of pages.slice(0, 3)) {
+    if (!/^\/blog\//.test(page)) { out.push({ page, error: "bad path" }); continue; }
+    const html = await (await fetch(ODOO_SITE + page, { headers: { "user-agent": "BTI migration" } })).text();
+    const found = new Map();
+    for (const m of html.matchAll(/\/web\/image\/(\d+)-[0-9a-f]+\/[^"'\s?]*\?access_token=[0-9a-f-]+/g)) {
+      const u = m[0].replace(/&amp;/g, "&");
+      if (!found.has(m[1])) found.set(m[1], u);
+    }
+    for (const [id, u] of found) {
+      const key = "web/" + id;
+      const cur = await env.MEDIA.getWithMetadata(key, { type: "stream" });
+      const size = cur.metadata && cur.metadata.size;
+      if (cur.value) await cur.value.cancel();
+      if (!cur.value || size !== PLACEHOLDER_SIZE) continue; // only replace stored placeholders
+      try {
+        const r = await fetch(ODOO_SITE + u, { headers: { "user-agent": "BTI migration" } });
+        const type = r.headers.get("content-type") || "";
+        if (!r.ok || !type.startsWith("image/")) throw new Error("HTTP " + r.status + " " + type);
+        const buf = await r.arrayBuffer();
+        if (buf.byteLength === PLACEHOLDER_SIZE) throw new Error("still a placeholder");
+        await env.MEDIA.put(key, buf, { metadata: { type, from: u.split("?")[0], size: buf.byteLength } });
+        out.push({ id, ok: true, size: buf.byteLength });
+      } catch (e) { out.push({ id, error: e.message }); }
+    }
+  }
+  return out;
+}
+
 // Admin: raw HTML of an old Odoo page, so the migration page can clean it up
 export async function odooPage(path) {
   if (!path.startsWith("/")) throw new Error("bad path");

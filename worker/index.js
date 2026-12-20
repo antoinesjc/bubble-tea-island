@@ -5,7 +5,7 @@ import { allSettings, getSetting, setSetting } from "./store.js";
 import { authUrl, connected, exchangeCode, listCalendars } from "./google.js";
 import { accept, cancel, config, decline, openSlots, requestBooking } from "./booking.js";
 import { eventCover } from "./covers.js";
-import { importMedia, legacyRedirect, odooPage, renderLegacy, saveLegacy, serveMedia } from "./legacy.js";
+import { importMedia, recoverMedia, legacyRedirect, odooPage, renderLegacy, saveLegacy, serveMedia } from "./legacy.js";
 
 const json = (body, status = 200) =>
   new Response(JSON.stringify(body), { status, headers: { "content-type": "application/json", "cache-control": "no-store" } });
@@ -65,6 +65,7 @@ async function admin(request, env, url) {
       if (p === "/admin/api/accept") return json({ ok: true, ...(await accept(env, +d.id)) });
       if (p === "/admin/api/decline") { await decline(env, +d.id, String(d.reason || "").slice(0, 1000), origin); return json({ ok: true }); }
       if (p === "/admin/api/media") return json(await importMedia(env, d.paths || []));
+      if (p === "/admin/api/media-recover") return json(await recoverMedia(env, d.pages || []));
       if (p === "/admin/api/legacy") { await saveLegacy(env, d); return json({ ok: true }); }
       if (p === "/admin/api/cancel") { await cancel(env, +d.id); return json({ ok: true }); }
       if (p === "/admin/api/settings") {
