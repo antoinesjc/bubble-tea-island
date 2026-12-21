@@ -46,7 +46,10 @@
 .otile .top{display:flex;align-items:center;gap:14px}
 .otile .mark{flex:none;width:52px;height:52px;border-radius:14px;display:grid;place-items:center;font:700 20px Poppins,sans-serif;color:#fff;background:var(--green)}
 .otile .mark img{width:44px;height:auto}
-.otile.us .mark{background:#fff;border:1px solid #e9e4de}
+.otile.us .mark,.otile .mark.logo{background:#fff;border:1px solid #e9e4de;overflow:hidden}
+.otile .mark.logo img{width:40px;height:40px;object-fit:contain}
+.otile .mark.nm{background:#fff;border:1px solid #e9e4de;color:#2b2b2b;font:700 10px/1.25 Poppins,sans-serif;text-align:center;align-content:center;display:block;padding-top:10px}
+.otile .mark.nm b{display:inline-block;background:#f9d65c;padding:0 3px;margin-top:1px}
 .otile h2{font:600 20px/1.25 Poppins,sans-serif}
 .otile .what{display:block;font:500 13px/1.4 Poppins,sans-serif;color:var(--green);margin-top:2px}
 .otile p{font-size:15px;line-height:1.6;color:#444;margin:0}
@@ -85,7 +88,7 @@
 
       <article class="otile">
         <div class="top">
-          <span class="mark" style="background:#2f4b6e">F</span>
+          <span class="mark logo"><img src="/media/org/founduz" alt="Founduz logo" width="40" height="40"></span>
           <div><h2>Founduz</h2><span class="what">Founders and co-founder matching</span></div>
         </div>
         <p>A platform that helps founders find co-founders and fractional experts, with roundtables and meetups in Taipei for people building, or wanting to join, an early-stage startup.</p>
@@ -101,7 +104,7 @@
 
       <article class="otile">
         <div class="top">
-          <span class="mark" style="background:#5d8a4a">LW</span>
+          <span class="mark logo"><img src="/media/org/languagewalk" alt="Language Walk logo" width="40" height="40"></span>
           <div><h2>Language Walk</h2><span class="what">Language exchange on foot</span></div>
         </div>
         <p>Group walks through Taipei's parks, trails and neighbourhoods where you practise languages as you go. A relaxed way to meet locals, with walks in other Taiwanese cities too.</p>
@@ -116,7 +119,7 @@
 
       <article class="otile">
         <div class="top">
-          <span class="mark" style="background:#b4533c">A</span>
+          <span class="mark logo"><img src="/media/org/asiaglot" alt="Asiaglot logo" width="40" height="40"></span>
           <div><h2>Asiaglot</h2><span class="what">Multilingual language festival</span></div>
         </div>
         <p>A festival for language lovers in Taipei, with talks, workshops, language tables, games and an expo. A great place to meet people learning Mandarin, Taiwanese and many other languages.</p>
@@ -135,7 +138,7 @@
 
       <article class="otile">
         <div class="top">
-          <span class="mark" style="background:#3d3d3d">T</span>
+          <span class="mark logo"><img src="/media/org/thetrenches" alt="The Trenches logo" width="40" height="40"></span>
           <div><h2>The Trenches</h2><span class="what">Co-working for founders and builders</span></div>
         </div>
         <p>Weekly co-working sessions for founders, builders and remote workers. Bring your laptop, get real work done and swap ideas with people facing the same problems.</p>
@@ -150,7 +153,7 @@
 
       <article class="otile">
         <div class="top">
-          <span class="mark" style="background:#856e57">NM</span>
+          <span class="mark nm" aria-hidden="true">Nomad<b>Mixer</b></span>
           <div><h2>Nomad Mixer</h2><span class="what">Entrepreneurs meet digital nomads</span></div>
         </div>
         <p>An occasional evening of short talks and mingling that brings local entrepreneurs and digital nomads together, and connects people across Taipei's different communities.</p>

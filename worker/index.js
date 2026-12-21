@@ -7,7 +7,7 @@ import { accept, cancel, config, decline, openSlots, requestBooking } from "./bo
 import { eventCover } from "./covers.js";
 import { websiteStats } from "./stats.js";
 import { emptyBox, listMessages, messageAction, replyToMessage, spamSenders } from "./messages.js";
-import { importMedia, recoverMedia, legacyRedirect, odooPage, renderLegacy, saveLegacy, serveMedia } from "./legacy.js";
+import { importMedia, recoverMedia, saveOrgLogo, legacyRedirect, odooPage, renderLegacy, saveLegacy, serveMedia } from "./legacy.js";
 
 const json = (body, status = 200) =>
   new Response(JSON.stringify(body), { status, headers: { "content-type": "application/json", "cache-control": "no-store" } });
@@ -63,6 +63,10 @@ async function admin(request, env, url) {
     if (p === "/admin/api/legacy-list") {
       const { results } = await env.DB.prepare("SELECT slug, old_path, title, length(html) AS size FROM legacy_posts ORDER BY slug").all();
       return json(results);
+    }
+    if (p === "/admin/api/org-logo" && request.method === "POST") {
+      try { return json({ ok: true, ...(await saveOrgLogo(env, request, url)) }); }
+      catch (e) { return json({ ok: false, error: e.message }); }
     }
     if (request.method === "POST") {
       const d = await request.json().catch(() => ({}));
@@ -144,7 +148,7 @@ async function route(request, env) {
     if (p === "/api/event-cover") return eventCover(env, url);
     if (p === "/admin" || p.startsWith("/admin/")) return admin(request, env, url);
 
-    if (p.startsWith("/web/image/") || p.startsWith("/unsplash/")) return (await serveMedia(env, p)) || env.ASSETS.fetch(request);
+    if (p.startsWith("/web/image/") || p.startsWith("/unsplash/") || p.startsWith("/media/org/")) return (await serveMedia(env, p)) || env.ASSETS.fetch(request);
     // Files of the new site first; old Odoo addresses only when nothing matches
     const asset = await env.ASSETS.fetch(request);
     if (asset.status !== 404) return asset;

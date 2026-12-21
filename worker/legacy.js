@@ -13,6 +13,8 @@ export function mediaKey(path) {
   if (m) return "web/" + m[1];
   m = p.match(/^\/unsplash\/([^/]+)\//);
   if (m) return "unsplash/" + m[1];
+  m = p.match(/^\/media\/org\/([a-z0-9-]+)$/);
+  if (m) return "org/" + m[1];
   return null;
 }
 
@@ -151,4 +153,24 @@ export function legacyRedirect(url) {
   if (m && m[1] !== "feed") return "/guides/" + m[1] + "/";
   if (/^\/blog(\/|$)/.test(clean)) return "/guides/";
   return stripped ? p : null;
+}
+
+// Admin: store an event organiser's logo, served at /media/org/<name>.
+// Either fetch it from the organiser's own site ({name, url}) or take image bytes in the body (?name=).
+export async function saveOrgLogo(env, request, url) {
+  let name = url.searchParams.get("name"), buf, type = request.headers.get("content-type") || "";
+  if (type.startsWith("image/")) buf = await request.arrayBuffer();
+  else {
+    const d = await request.json();
+    name = d.name;
+    if (!/^https:\/\//.test(d.url || "")) throw new Error("https url needed");
+    const r = await fetch(d.url, { headers: { "user-agent": "Mozilla/5.0 (Bubble Tea Island)" } });
+    type = r.headers.get("content-type") || "";
+    if (!r.ok || !type.startsWith("image/")) throw new Error("HTTP " + r.status + " " + type);
+    buf = await r.arrayBuffer();
+  }
+  if (!/^[a-z0-9-]{2,40}$/.test(name || "")) throw new Error("bad name");
+  if (buf.byteLength > 5e6) throw new Error("too big");
+  await env.MEDIA.put("org/" + name, buf, { metadata: { type, size: buf.byteLength } });
+  return { name, type, size: buf.byteLength };
 }
