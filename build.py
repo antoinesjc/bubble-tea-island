@@ -38,6 +38,7 @@ PAGES = {
     "contact.html": "contact/index.html",
     "privacy.html": "privacy/index.html",
     "directory.html": "taiwan-organisations-directory/index.html",
+    "organisers.html": "taipei-event-organisers/index.html",
     "404.html": "404.html",
 }
 CATS = {"moving": "Moving and visas", "work": "Work and career", "study": "Study and Mandarin", "life": "Daily life"}
@@ -168,6 +169,8 @@ for src, dst in PAGES.items():
     page = (layout.replace("{{header}}", header).replace("{{footer}}", footer)
                   .replace("{{title}}", meta["title"]).replace("{{desc}}", meta["desc"])
                   .replace("{{key}}", meta.get("key", "")).replace("{{body}}", body))
+    if meta.get("robots"):  # unlisted pages: keep them out of search engines
+        page = page.replace('<meta name="description"', '<meta name="robots" content="%s">\n<meta name="description"' % meta["robots"], 1)
     out = OUT / dst
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(page)
