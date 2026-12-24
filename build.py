@@ -37,6 +37,7 @@ PAGES = {
     "about.html": "about/index.html",
     "contact.html": "contact/index.html",
     "privacy.html": "privacy/index.html",
+    "terms.html": "event-terms/index.html",
     "directory.html": "taiwan-organisations-directory/index.html",
     "organisers.html": "taipei-event-organisers/index.html",
     "404.html": "404.html",
@@ -206,7 +207,7 @@ hp = re.sub(r'<a\b[^>]*\bhref="https?://(?!(?:new|www)\.bubbleteaisland\.com)[^"
 print("built worker/hosted_template.js")
 
 # ---------- sitemap (guides hidden from menus stay findable by search engines on the old blog for now) ----------
-urls = ["/", "/events/", "/jobs/", "/guides/", "/moving-to-taipei/", "/about/", "/contact/", "/privacy/", "/taiwan-organisations-directory/"] + [g["url"] for g in guides] + ["/guides/" + quote(s) + "/" for s in json.loads((ROOT / "content/legacy_slugs.json").read_text())]
+urls = ["/", "/events/", "/jobs/", "/guides/", "/moving-to-taipei/", "/about/", "/contact/", "/privacy/", "/event-terms/", "/taiwan-organisations-directory/"] + [g["url"] for g in guides] + ["/guides/" + quote(s) + "/" for s in json.loads((ROOT / "content/legacy_slugs.json").read_text())]
 (OUT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
     + "".join(f"  <url><loc>{SITE}{u}</loc></url>\n" for u in urls) + "</urlset>\n")
 print("done")

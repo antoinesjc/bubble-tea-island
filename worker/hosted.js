@@ -188,11 +188,11 @@ export async function hostedPage(env, slug, url) {
       ${e.summary ? `<p class="olede">${esc(e.summary)}</p>` : ""}
       <ul class="ofacts">${rows.map(r => `<li>${r[0]}<span>${r[2] ? r[1] : esc(r[1])}</span></li>`).join("")}</ul>
       <div class="oe-acts">${cta(e, past, true)}${past ? "" : `<a class="pill line big" href="${esc(gcal(e))}" target="_blank" rel="noopener">Add to calendar</a>`}</div>
-      ${e.reg_type === "stripe" && !past && !e.sold_out ? `<p class="osecure">Secure payment by card through Stripe. You'll get a receipt by email.</p>` : ""}
+      ${e.reg_type === "stripe" && !past && !e.sold_out ? `<p class="osecure">Secure payment by card through Stripe. You'll get a receipt by email. By buying a ticket you agree to our <a href="/event-terms/">event terms</a> and <a href="/privacy/">privacy policy</a>.</p>` : ""}
     </div>
   </div></section>
   ${e.body ? `<section class="obody"><div class="wrap"><div class="otext">${richText(e.body)}</div></div></section>` : ""}
-  <section class="olist" style="padding-top:0"><div class="wrap"><div class="oalso"><div><h2>Questions about this event?</h2><p>Write to us and we'll get back to you.</p></div><a class="pill" href="/contact/?topic=event">Contact us</a></div></div></section>`;
+  <section class="olist" style="padding-top:0"><div class="wrap"><div class="oalso"><div><h2>Questions about this event?</h2><p>Write to us and we'll get back to you.</p></div><a class="pill" href="/contact/?topic=ticket">Contact us</a></div></div></section>`;
   const desc = e.summary || `${e.title}, ${w.d}${e.venue ? ", " + e.venue : ""}.`;
   const og = `<meta property="og:type" content="event"><meta property="og:title" content="${esc(e.title)}"><meta property="og:description" content="${esc(desc)}">` +
     (p ? `<meta property="og:image" content="${SITE}${p}"><meta name="twitter:card" content="summary_large_image">` : "") +
