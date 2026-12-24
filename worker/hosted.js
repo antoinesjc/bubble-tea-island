@@ -217,8 +217,8 @@ export async function hostedPage(env, slug, url) {
       ${e.reg_type === "stripe" && !past && !e.sold_out && !both ? `<p class="osecure">Secure payment by card through Stripe. You'll get a receipt by email. By buying a ticket you agree to our <a href="/event-terms/">event terms</a> and <a href="/privacy/">privacy policy</a>.</p>` : ""}
     </div>
   </div></section>
-  ${both ? register(e) : ""}
   ${e.body ? `<section class="obody"><div class="wrap"><div class="otext">${richText(e.body)}</div></div></section>` : ""}
+  ${both ? register(e) : ""}
   <section class="olist" style="padding-top:0"><div class="wrap"><div class="oalso"><div><h2>Questions about this event?</h2><p>Write to us and we'll get back to you.</p></div><a class="pill" href="/contact/?topic=ticket">Contact us</a></div></div></section>`;
   const shown = e.popup ? body + POPUP : body;
   const desc = e.summary || `${e.title}, ${w.d}${e.venue ? ", " + e.venue : ""}.`;
