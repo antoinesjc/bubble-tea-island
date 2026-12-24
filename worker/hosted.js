@@ -167,7 +167,7 @@ function card(e, past) {
     <h3><a href="/our-events/${esc(e.slug)}/">${esc(e.title)}</a></h3>
     ${e.venue ? `<span class="oe-venue">${esc(e.venue)}</span>` : ""}
     ${e.summary && !past ? `<p>${esc(e.summary)}</p>` : ""}
-    ${past ? "" : `<div class="oe-acts">${cta(e, false)}<a class="oe-more" href="/our-events/${esc(e.slug)}/">Details</a></div>`}
+    ${past ? "" : `<div class="oe-acts">${e.door_price && !e.sold_out ? `<a class="pill" href="/our-events/${esc(e.slug)}/#register">Save your seat</a>` : cta(e, false)}<a class="oe-more" href="/our-events/${esc(e.slug)}/">Details</a></div>`}
   </div></article>`;
 }
 
