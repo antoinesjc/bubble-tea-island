@@ -11,7 +11,7 @@ import { listHosted, saveHosted, deleteHosted, savePoster, hostedApi, hostedList
 import { listVibes, saveVibe, deleteVibe } from "./vibes.js";
 import { startCheckout } from "./checkout.js";
 import { reserveSeat, listReservations, deleteReservation } from "./reserve.js";
-import { importMedia, recoverMedia, saveOrgLogo, legacyRedirect, odooPage, renderLegacy, saveLegacy, serveMedia } from "./legacy.js";
+import { importMedia, recoverMedia, saveOrgLogo, checkUrls, legacyRedirect, odooPage, renderLegacy, saveLegacy, serveMedia } from "./legacy.js";
 
 const json = (body, status = 200) =>
   new Response(JSON.stringify(body), { status, headers: { "content-type": "application/json", "cache-control": "no-store" } });
@@ -83,6 +83,7 @@ async function admin(request, env, url) {
       const d = await request.json().catch(() => ({}));
       if (p === "/admin/api/accept") return json({ ok: true, ...(await accept(env, +d.id)) });
       if (p === "/admin/api/decline") { await decline(env, +d.id, String(d.reason || "").slice(0, 1000), origin); return json({ ok: true }); }
+      if (p === "/admin/api/check-urls") return json(await checkUrls(d.urls || []));
       if (p === "/admin/api/hosted-save") return json({ ok: true, ...(await saveHosted(env, d)) });
       if (p === "/admin/api/hosted-delete") { await deleteHosted(env, d.id); return json({ ok: true }); }
       if (p === "/admin/api/vibe-save") return json({ ok: true, ...(await saveVibe(env, d)) });

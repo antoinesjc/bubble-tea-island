@@ -163,6 +163,7 @@ export async function saveOrgLogo(env, request, url) {
   else {
     const d = await request.json();
     name = d.name;
+    if (d.discover) d.url = await findLogo(d.url);
     if (!/^https:\/\//.test(d.url || "")) throw new Error("https url needed");
     const r = await fetch(d.url, { headers: { "user-agent": "Mozilla/5.0 (Bubble Tea Island)" } });
     type = r.headers.get("content-type") || "";
@@ -173,4 +174,35 @@ export async function saveOrgLogo(env, request, url) {
   if (buf.byteLength > 5e6) throw new Error("too big");
   await env.MEDIA.put("org/" + name, buf, { metadata: { type, size: buf.byteLength } });
   return { name, type, size: buf.byteLength };
+}
+
+// Find the best square icon a website offers: apple-touch-icon, then the largest <link rel=icon>, then Google's favicon service
+async function findLogo(site) {
+  if (!/^https:\/\//.test(site || "")) throw new Error("https url needed");
+  let html = "";
+  try { html = await (await fetch(site, { headers: { "user-agent": "Mozilla/5.0 (Bubble Tea Island directory)" }, redirect: "follow" })).text(); } catch (e) {}
+  const links = [...html.matchAll(/<link\b[^>]*>/gi)].map(m => m[0]);
+  const attr = (t, a) => { const m = t.match(new RegExp(a + "\\s*=\\s*[\"']([^\"']+)[\"']", "i")); return m ? m[1] : ""; };
+  const cands = [];
+  for (const l of links) {
+    const rel = attr(l, "rel").toLowerCase(), href = attr(l, "href");
+    if (!href || href.startsWith("data:") || href.endsWith(".svg")) continue;
+    const size = +(attr(l, "sizes").split("x")[0]) || 0;
+    if (rel.includes("apple-touch-icon")) cands.push([1000 + size, href]);
+    else if (/(^|\s)icon/.test(rel)) cands.push([size || 16, href]);
+  }
+  cands.sort((a, b) => b[0] - a[0]);
+  if (cands.length && cands[0][0] >= 96) return new URL(cands[0][1].replace(/&amp;/g, "&"), site).href;
+  return "https://www.google.com/s2/favicons?sz=128&domain_url=" + encodeURIComponent(new URL(site).origin);
+}
+
+// Admin: check that directory links still work (status, final address, page title)
+export async function checkUrls(urls) {
+  return Promise.all(urls.slice(0, 40).map(async u => {
+    try {
+      const r = await fetch(u, { headers: { "user-agent": "Mozilla/5.0 (Bubble Tea Island directory)" }, redirect: "follow" });
+      const t = (await r.text()).match(/<title[^>]*>([^<]*)/i);
+      return { url: u, status: r.status, final: r.url, title: t ? t[1].trim().slice(0, 90) : "" };
+    } catch (e) { return { url: u, error: e.message }; }
+  }));
 }
