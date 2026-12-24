@@ -8,6 +8,7 @@ import { eventCover } from "./covers.js";
 import { websiteStats } from "./stats.js";
 import { emptyBox, listMessages, messageAction, replyToMessage, spamSenders } from "./messages.js";
 import { listHosted, saveHosted, deleteHosted, savePoster, hostedApi, hostedList, hostedPage, servePoster } from "./hosted.js";
+import { startCheckout } from "./checkout.js";
 import { reserveSeat, listReservations, deleteReservation } from "./reserve.js";
 import { importMedia, recoverMedia, saveOrgLogo, legacyRedirect, odooPage, renderLegacy, saveLegacy, serveMedia } from "./legacy.js";
 
@@ -159,6 +160,11 @@ async function route(request, env) {
       const d = await request.json().catch(() => ({}));
       try { const r = await requestBooking(env, d, url.origin); return json(r, r.ok ? 200 : 400); }
       catch (e) { return json({ ok: false, error: "Booking failed. Please try again or use the message form." }, 500); }
+    }
+    if (p === "/api/checkout" && request.method === "POST") {
+      const d = await request.json().catch(() => ({}));
+      try { return json(await startCheckout(env, d.slug, url.origin)); }
+      catch (e) { console.log("checkout failed", e.message); return json({ ok: false, error: "Checkout is unavailable." }, 502); }
     }
     if (p === "/api/reserve" && request.method === "POST") {
       const d = await request.json().catch(() => ({}));

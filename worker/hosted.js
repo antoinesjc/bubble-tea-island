@@ -1,6 +1,7 @@
 // Events hosted by Bubble Tea Island ("Our events"): stored in D1 (hosted_events),
 // posters in KV (poster/<name>, served at /media/poster/<name>), pages rendered here.
 import { HOSTED_PAGE } from "./hosted_template.js";
+import { POPUP, popupReady, sessionPaid } from "./checkout.js";
 
 const COLS = ["slug", "title", "short_title", "date", "end_date", "start_time", "end_time", "venue", "address", "map_url",
   "summary", "body", "poster", "price", "hosts", "reg_type", "reg_url", "reg_label", "sold_out", "status", "door_price", "door_seats"];
@@ -109,7 +110,7 @@ function cta(e, past, big) {
   const cls = "pill" + (big ? " big" : "");
   if (past) return `<span class="${cls} off">This event has ended</span>`;
   if (e.sold_out) return `<span class="${cls} off">Sold out</span>`;
-  if (e.reg_type === "stripe") return `<a class="${cls}" href="${esc(e.reg_url)}">${esc(e.reg_label || "Get tickets")}</a>`;
+  if (e.reg_type === "stripe") return `<a class="${cls}" href="${esc(e.reg_url)}"${e.popup ? ` data-buy="${esc(e.slug)}"` : ""}>${esc(e.reg_label || "Get tickets")}</a>`;
   if (e.reg_type === "external") return `<a class="${cls}" href="${esc(e.reg_url)}" target="_blank" rel="noopener">${esc(e.reg_label || "Register")}</a>`;
   if (e.reg_type === "free") return `<span class="freenote">${esc(e.reg_label || "Free entry, no registration needed")}</span>`;
   return `<span class="${cls} off">${esc(e.reg_label || "Tickets coming soon")}</span>`;
@@ -194,7 +195,8 @@ export async function hostedPage(env, slug, url) {
   const preview = url.searchParams.has("preview");
   if (!e || (e.status !== "published" && !preview)) return null;
   const past = (e.end_date || e.date) < today(), w = when(e), p = posterUrl(e);
-  const paid = url.searchParams.get("paid") === "1";
+  const paid = url.searchParams.get("paid") === "1" || (url.searchParams.has("session_id") && await sessionPaid(env, url.searchParams.get("session_id")));
+  e.popup = popupReady(env) && e.reg_type === "stripe" && e.status === "published" && !past && !e.sold_out;
   const both = e.door_price && !past && !e.sold_out;
   const rows = [
     [ICON.cal, w.d], w.t ? [ICON.clock, w.t + " (Taipei time)"] : null,
@@ -218,12 +220,13 @@ export async function hostedPage(env, slug, url) {
   ${both ? register(e) : ""}
   ${e.body ? `<section class="obody"><div class="wrap"><div class="otext">${richText(e.body)}</div></div></section>` : ""}
   <section class="olist" style="padding-top:0"><div class="wrap"><div class="oalso"><div><h2>Questions about this event?</h2><p>Write to us and we'll get back to you.</p></div><a class="pill" href="/contact/?topic=ticket">Contact us</a></div></div></section>`;
+  const shown = e.popup ? body + POPUP : body;
   const desc = e.summary || `${e.title}, ${w.d}${e.venue ? ", " + e.venue : ""}.`;
   const og = `<meta property="og:type" content="event"><meta property="og:title" content="${esc(e.title)}"><meta property="og:description" content="${esc(desc)}">` +
     (p ? `<meta property="og:image" content="${SITE}${p}"><meta name="twitter:card" content="summary_large_image">` : "") +
     (e.status !== "published" ? '<meta name="robots" content="noindex">' : "");
-  const res = page(e.title + " · Bubble Tea Island", desc, body, og);
-  if (preview || paid) res.headers.set("cache-control", "no-store");
+  const res = page(e.title + " · Bubble Tea Island", desc, shown, og);
+  if (preview || paid || url.searchParams.has("session_id")) res.headers.set("cache-control", "no-store");
   return res;
 }
 
