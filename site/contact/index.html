@@ -149,9 +149,13 @@ mb.addEventListener('click',()=>{const o=navw.classList.toggle('open');mb.setAtt
 navw.querySelectorAll('nav a').forEach(a=>{if(a.dataset.k===document.body.dataset.page)a.setAttribute('aria-current','page');a.addEventListener('click',()=>{navw.classList.remove('open');mb.setAttribute('aria-expanded','false')})});
 }
 {
-// While one of our own events is selling tickets, the header button points to it
-const b=document.querySelector('.nav .bar>.pill');
-if(b&&!/^(contact|ours)$/.test(document.body.dataset.page))fetch('/api/our-events').then(r=>r.json()).then(l=>{const e=l.find(x=>x.on_sale);if(!e)return;b.href=e.url;b.textContent=e.short+' · Tickets';b.title=e.title;b.classList.add('tix')}).catch(()=>{});
+// While one of our own events is coming up, the bubble tea in the menu dances;
+// while one is selling tickets, the header button points to it
+const b=document.querySelector('.nav .bar>.pill'),tea=document.querySelector('.nav .ntag');
+fetch('/api/our-events').then(r=>r.json()).then(l=>{
+  if(l.length&&tea)tea.classList.add('dance');
+  const e=l.find(x=>x.on_sale);if(!b||!e||/^(contact|ours)$/.test(document.body.dataset.page))return;
+  b.href=e.url;b.textContent=e.short+' · Tickets';b.title=e.title;b.classList.add('tix')}).catch(()=>{});
 }
 </script>
 </body>

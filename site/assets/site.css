@@ -68,3 +68,18 @@ footer .base{border-top:1px solid #444a50;padding:18px 24px;font-size:13px;color
 .nav nav .ntag{display:inline-block;margin-left:5px;font-size:17px;line-height:1;vertical-align:-1px}
 .nav .pill.tix::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--green);margin-right:8px;box-shadow:0 0 0 3px rgba(65,117,78,.18)}
 @media(min-width:1081px) and (max-width:1280px){.nav .bar{gap:16px;padding-left:22px}.nav nav{gap:14px;font-size:15px}}
+/* The bubble tea next to "Our events" dances while one of our events is coming up */
+.ntag.dance{display:inline-block;transform-origin:50% 90%;animation:teadance 3.2s ease-in-out infinite}
+@keyframes teadance{
+0%,62%,100%{transform:none}
+6%{transform:translateY(-3px) rotate(-16deg)}
+12%{transform:translateY(0) rotate(0) scale(1.08,.92)}
+18%{transform:translateY(-3px) rotate(16deg)}
+24%{transform:translateY(0) rotate(0) scale(1.08,.92)}
+30%{transform:translateY(-4px) rotate(-16deg)}
+36%{transform:translateY(0) rotate(0) scale(1.08,.92)}
+42%{transform:translateY(-4px) rotate(16deg)}
+48%{transform:translateY(0) scale(1.12,.88)}
+55%{transform:translateY(-5px) scale(.96,1.06)}
+}
+@media(prefers-reduced-motion:reduce){.ntag.dance{animation:none}}
