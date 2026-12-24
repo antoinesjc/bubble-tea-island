@@ -4,7 +4,7 @@ const SITE = "https://www.bubbleteaisland.com";
 const q = s => document.querySelector(s);
 const h = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const today = new Date(Date.now() + 8 * 3600e3).toISOString().slice(0, 10);
-let EVS = null, editing = null, busy = false, VIBES = [], vedit = null;
+let EVS = null, editing = null, busy = false, VIBES = [], vedit = null, SUBS = null;
 
 const REG = [
   ["stripe", "Sell tickets with Stripe", "Paste the Stripe Payment Link for this event."],
@@ -22,6 +22,32 @@ async function call(path, body) {
 const toast = t => window.toast ? window.toast(t) : alert(t);
 const fdate = s => new Date(s + "T12:00:00Z").toLocaleDateString("en-GB", { timeZone: "UTC", weekday: "short", day: "numeric", month: "short", year: "numeric" });
 
+// ---- Mailing list: people who asked to hear about future events ----
+function subsView() {
+  if (!SUBS) return "Loading…";
+  const l = SUBS.list;
+  return `<p style="margin:0 0 12px"><b>${l.length} ${l.length === 1 ? "person wants" : "people want"} to hear about future events.</b><br><small>They said yes when they registered.</small></p>
+    ${SUBS.warning ? `<p style="color:#b3261e;margin:0 0 12px">${h(SUBS.warning)}</p>` : ""}
+    ${l.length ? `<p style="display:flex;gap:10px;flex-wrap:wrap;margin:0 0 14px"><button class="btn g" type="button" data-s-csv>Download list (CSV)</button><button class="btn s" type="button" data-s-copy>Copy emails</button></p>
+    <div style="max-height:340px;overflow:auto">${l.map(x => `<p style="margin:0;padding:9px 0;border-top:1px solid #eee;display:flex;gap:10px;justify-content:space-between;align-items:center"><span><b>${h(x.name || x.email)}</b>${x.name ? " · " + h(x.email) : ""}<br><small>${h(fdate(x.consent_at.slice(0, 10)))}${x.source ? " · " + h(((EVS || []).find(e => e.slug === x.source) || {}).title || x.source) : ""}</small></span><button class="btn s" type="button" data-s-rm="${x.id}">Remove</button></p>`).join("")}</div>` : ""}`;
+}
+async function loadSubs() {
+  try { SUBS = await call("/admin/api/subscribers"); } catch (err) { SUBS = { list: [], warning: err.message }; }
+  const b = q("#evsubs"); if (b) b.innerHTML = subsView();
+}
+document.addEventListener("click", async ev => {
+  const t = ev.target.closest("[data-s-csv],[data-s-copy],[data-s-rm]"); if (!t) return;
+  if (t.dataset.sCopy !== undefined) { navigator.clipboard.writeText(SUBS.list.map(x => x.email).join(", ")).then(() => toast("Emails copied. Use BCC so people don't see each other.")); return; }
+  if (t.dataset.sCsv !== undefined) {
+    // a leading ' stops spreadsheets from running a name that starts like a formula
+    const cell = v => { v = String(v || ""); if (/^[=+\-@\t\r]/.test(v)) v = "'" + v; return '"' + v.replace(/"/g, '""') + '"'; };
+    const csv = "\ufeffemail,name,event,date\r\n" + SUBS.list.map(x => [x.email, x.name, x.source, x.consent_at].map(cell).join(",")).join("\r\n");
+    const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([csv], { type: "text/csv" })); a.download = "bubble-tea-island-mailing-list.csv"; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 5000); return;
+  }
+  if (!confirm("Remove this person from the mailing list?")) return;
+  try { await call("/admin/api/subscriber-remove", { id: +t.dataset.sRm }); await loadSubs(); toast("Removed."); } catch (err) { toast(err.message); }
+});
+
 function listView() {
   if (!EVS) return `<div class="card empty">Loading…</div>`;
   const up = EVS.filter(e => (e.end_date || e.date) >= today).reverse(), past = EVS.filter(e => (e.end_date || e.date) < today);
@@ -38,7 +64,8 @@ function listView() {
   return `<div class="evtop"><div><h2>Our events</h2><p>Events you host. Published ones appear on <a href="/our-events/" target="_blank" rel="noopener">/our-events/</a>, at the top of Events in Taipei, and in the header button while tickets are on sale.</p></div>
     <button class="btn g" type="button" data-ev-new>+ New event</button></div>
     ${up.length ? up.map(row).join("") : `<div class="card empty">No upcoming events yet. Click “New event” to add one.</div>`}
-    ${past.length ? `<h3 class="evh">Past events</h3>` + past.map(row).join("") : ""}`;
+    ${past.length ? `<h3 class="evh">Past events</h3>` + past.map(row).join("") : ""}
+    <h3 class="evh">Mailing list</h3><div class="card" id="evsubs">${subsView()}</div>`;
 }
 
 function field(id, label, val, o = {}) {
@@ -147,6 +174,7 @@ function readForm() {
 
 function draw() {
   q("#app").innerHTML = editing ? formView() : listView();
+  if (!editing && EVS && !SUBS) loadSubs();
   if (editing) { updateRegUrl(); loadRes(); vibePreview(); }
 }
 function updateRegUrl() {

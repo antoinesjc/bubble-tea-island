@@ -2,7 +2,8 @@
 // posters in KV (poster/<name>, served at /media/poster/<name>), pages rendered here.
 import { HOSTED_PAGE } from "./hosted_template.js";
 import { LNY, vibeFor } from "./vibes.js";
-import { POPUP, popupReady, sessionPaid } from "./checkout.js";
+import { POPUP, popupReady, paidSession } from "./checkout.js";
+import { addFromCheckout } from "./subscribers.js";
 
 const COLS = ["slug", "title", "short_title", "date", "end_date", "start_time", "end_time", "venue", "address", "map_url",
   "summary", "body", "poster", "price", "hosts", "reg_type", "reg_url", "reg_label", "sold_out", "status", "door_price", "door_seats", "vibe"];
@@ -128,6 +129,7 @@ function register(e) {
         <label>Your name<input name="name" required maxlength="120" autocomplete="name"></label>
         <label>Email<input name="email" type="email" required maxlength="200" autocomplete="email"></label>
         <label>Dietary needs or allergies (optional)<input name="diet" maxlength="300"></label>
+        <label class="orck"><input type="checkbox" name="mailing" value="yes"><span>Email me about future events</span></label>
         <div class="orhp" aria-hidden="true"><input name="website" tabindex="-1" autocomplete="off" aria-label="Website"></div>
         <button class="pill line big" type="submit"${e.status !== "published" ? " disabled" : ""}>Keep my seat</button>
         <p class="ormsg" role="status"></p>
@@ -198,7 +200,9 @@ export async function hostedPage(env, slug, url) {
   const preview = url.searchParams.has("preview");
   if (!e || (e.status !== "published" && !preview)) return null;
   const past = (e.end_date || e.date) < today(), w = when(e), p = posterUrl(e);
-  const paid = url.searchParams.get("paid") === "1" || (url.searchParams.has("session_id") && await sessionPaid(env, url.searchParams.get("session_id")));
+  const bought = url.searchParams.has("session_id") ? await paidSession(env, url.searchParams.get("session_id")) : null;
+  if (bought) { try { await addFromCheckout(env, bought); } catch (err) { console.log("mailing list failed", err.message); } }
+  const paid = url.searchParams.get("paid") === "1" || !!bought;
   e.popup = popupReady(env) && e.reg_type === "stripe" && e.status === "published" && !past && !e.sold_out;
   const both = e.door_price && !past && !e.sold_out;
   const tile = !past && !e.sold_out && (e.door_price || (e.reg_type === "stripe" && e.price));

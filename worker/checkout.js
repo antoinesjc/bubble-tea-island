@@ -69,10 +69,13 @@ export async function startCheckout(env, slug, origin) {
   return { ok: true, clientSecret: s.client_secret, key: env.STRIPE_PUBLISHABLE_KEY };
 }
 
-export async function sessionPaid(env, id) {
-  if (!popupReady(env) || !/^cs_[A-Za-z0-9_]{10,200}$/.test(id || "")) return false;
-  try { return (await stripe(env, "GET", "/checkout/sessions/" + id)).status === "complete"; }
-  catch (e) { console.log("session check failed", e.message); return false; }
+export const completedCheckouts = env => pages(env, "/checkout/sessions", { status: "complete" });
+
+// The finished checkout for a buyer coming back to the event page, or null
+export async function paidSession(env, id) {
+  if (!popupReady(env) || !/^cs_[A-Za-z0-9_]{10,200}$/.test(id || "")) return null;
+  try { const s = await stripe(env, "GET", "/checkout/sessions/" + id); return s.status === "complete" ? s : null; }
+  catch (e) { console.log("session check failed", e.message); return null; }
 }
 
 export const POPUP = `<dialog id="buy" aria-label="Buy your ticket"><div class="buyhead"><img src="/img/logo.webp" alt="Bubble Tea Island" height="40"><button type="button" class="buyx" aria-label="Close">×</button></div>

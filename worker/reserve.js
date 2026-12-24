@@ -1,6 +1,7 @@
 // "Keep my seat, pay at the door" reservations for events hosted by Bubble Tea Island (D1 table: reservations).
 import { getSetting } from "./store.js";
 import { sendMail } from "./google.js";
+import { addSubscriber } from "./subscribers.js";
 
 // Guest emails go out from contact@bubbleteaisland.com through Resend once the RESEND_API_KEY secret is set;
 // without it, or if Resend refuses, they go out from the connected Gmail instead.
@@ -39,6 +40,7 @@ export async function reserveSeat(env, d, origin) {
     const had = await env.DB.prepare("SELECT id FROM reservations WHERE event_id=? AND email=?").bind(e.id, email).first();
     return { ok: false, error: had ? "This email address already has a seat. Each person needs their own." : "Sorry, all the pay-at-the-door seats are taken." };
   }
+  if (d.mailing === "yes") { try { await addSubscriber(env, { email, name, source: e.slug }); } catch (err) { console.log("mailing list failed", err.message); } }
   const date = new Date(e.date + "T12:00:00Z").toLocaleDateString("en-GB", { timeZone: "UTC", weekday: "long", day: "numeric", month: "long", year: "numeric" });
   const page = `${origin}/our-events/${e.slug}/`;
   const place = [e.venue, e.address, e.map_url].filter(Boolean).join("\n");
