@@ -135,15 +135,20 @@ addEventListener('scroll',onScroll,{passive:true}); onScroll();
 </main>
 <footer>
   <div class="wrap cols">
-    <div>
+    <div class="fbrand">
       <img class="flogo" src="/img/logo-white.png" alt="Bubble Tea Island" width="113" height="48">
       <p style="margin:14px 0 0;max-width:24em">Events, jobs and honest guides for internationals building a life in Taipei.</p>
+      <div class="fsoc">
+        <a href="https://www.instagram.com/thebubbleteaisland/" aria-label="Instagram" target="_blank" rel="noopener"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1.1" fill="currentColor" stroke="none"/></svg></a>
+        <a href="https://www.linkedin.com/company/bubble-tea-island/" aria-label="LinkedIn" target="_blank" rel="noopener"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.75h4V21H3zM9.5 9.75h3.8v1.6h.05c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.78 2.6 4.78 6V21h-4v-5c0-1.2-.02-2.73-1.7-2.73-1.7 0-1.95 1.3-1.95 2.65V21h-4z"/></svg></a>
+        <a href="https://workingtaiwan.substack.com" aria-label="Newsletter" target="_blank" rel="noopener"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7 8 6 8-6"/></svg></a>
+      </div>
     </div>
-    <div><h3>Explore</h3><ul><li><a href="/our-events/">Our events</a></li><li><a href="/events/">More events in Taipei</a></li><li><a href="/jobs/">Jobs</a></li><li><a href="/guides/">Guides</a></li><li><a href="/moving-to-taipei/">Moving to Taipei</a></li><li><a href="/taiwan-organisations-directory/">Organisations directory</a></li></ul></div>
-    <div><h3>About</h3><ul><li><a href="/about/">About</a></li><li><a href="/contact/">Contact</a></li><li><a href="/#faq">FAQ</a></li><li><a href="/privacy/">Privacy</a></li><li><a href="/event-terms/">Event terms</a></li><li><a href="https://polylocal.eu" target="_blank" rel="noopener">Polylocal</a></li></ul></div>
-    <div><h3>Follow</h3><ul><li><a href="https://workingtaiwan.substack.com" target="_blank" rel="noopener">Newsletter</a></li><li><a href="https://www.instagram.com/thebubbleteaisland/" target="_blank" rel="noopener">Instagram</a></li><li><a href="https://www.linkedin.com/company/bubble-tea-island/" target="_blank" rel="noopener">LinkedIn</a></li><li><a href="https://www.mandarinzest.com" target="_blank" rel="noopener">Learn Mandarin</a></li></ul></div>
+    <details class="fcol" open><summary><h3>Explore</h3></summary><ul><li><a href="/our-events/">Our events</a></li><li><a href="/events/">More events in Taipei</a></li><li><a href="/jobs/">Jobs</a></li><li><a href="/guides/">Guides</a></li><li><a href="/moving-to-taipei/">Moving to Taipei</a></li><li><a href="/taiwan-organisations-directory/">Organisations directory</a></li><li><a href="https://www.mandarinzest.com" target="_blank" rel="noopener">Learn Mandarin</a></li></ul></details>
+    <details class="fcol" open><summary><h3>About</h3></summary><ul><li><a href="/about/">About</a></li><li><a href="/contact/">Contact</a></li><li><a href="/#faq">FAQ</a></li><li><a href="/privacy/">Privacy</a></li><li><a href="/event-terms/">Event terms</a></li><li><a href="https://polylocal.eu" target="_blank" rel="noopener">Polylocal</a></li></ul></details>
   </div>
   <div class="wrap base">© 2026 Bubble Tea Island</div>
+  <script>if(matchMedia('(max-width:640px)').matches)document.querySelectorAll('footer details.fcol').forEach(d=>d.open=false)</script>
 </footer>
 
 <script>
