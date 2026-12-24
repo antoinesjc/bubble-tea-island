@@ -8,6 +8,7 @@ import { eventCover } from "./covers.js";
 import { websiteStats } from "./stats.js";
 import { emptyBox, listMessages, messageAction, replyToMessage, spamSenders } from "./messages.js";
 import { listHosted, saveHosted, deleteHosted, savePoster, hostedApi, hostedList, hostedPage, servePoster } from "./hosted.js";
+import { reserveSeat, listReservations, deleteReservation } from "./reserve.js";
 import { importMedia, recoverMedia, saveOrgLogo, legacyRedirect, odooPage, renderLegacy, saveLegacy, serveMedia } from "./legacy.js";
 
 const json = (body, status = 200) =>
@@ -66,6 +67,7 @@ async function admin(request, env, url) {
       return json(results);
     }
     if (p === "/admin/api/hosted") return json(await listHosted(env));
+    if (p === "/admin/api/reservations") return json(await listReservations(env, url.searchParams.get("event")));
     if (p === "/admin/api/hosted-poster" && request.method === "POST") {
       try { return json({ ok: true, ...(await savePoster(env, request)) }); }
       catch (e) { return json({ ok: false, error: e.message }, 400); }
@@ -80,6 +82,7 @@ async function admin(request, env, url) {
       if (p === "/admin/api/decline") { await decline(env, +d.id, String(d.reason || "").slice(0, 1000), origin); return json({ ok: true }); }
       if (p === "/admin/api/hosted-save") return json({ ok: true, ...(await saveHosted(env, d)) });
       if (p === "/admin/api/hosted-delete") { await deleteHosted(env, d.id); return json({ ok: true }); }
+      if (p === "/admin/api/reservation-delete") { await deleteReservation(env, d.id); return json({ ok: true }); }
       if (p === "/admin/api/media") return json(await importMedia(env, d.paths || []));
       if (p === "/admin/api/media-recover") return json(await recoverMedia(env, d.pages || []));
       if (p === "/admin/api/legacy") { await saveLegacy(env, d); return json({ ok: true }); }
@@ -156,6 +159,11 @@ async function route(request, env) {
       const d = await request.json().catch(() => ({}));
       try { const r = await requestBooking(env, d, url.origin); return json(r, r.ok ? 200 : 400); }
       catch (e) { return json({ ok: false, error: "Booking failed. Please try again or use the message form." }, 500); }
+    }
+    if (p === "/api/reserve" && request.method === "POST") {
+      const d = await request.json().catch(() => ({}));
+      try { const r = await reserveSeat(env, d, url.origin); return json(r, r.ok ? 200 : 400); }
+      catch (e) { return json({ ok: false, error: "That didn't work. Please try again or write to us." }, 500); }
     }
     if (p === "/api/event-cover") return eventCover(env, url);
     if (p === "/api/our-events") return hostedApi(env);

@@ -3,7 +3,7 @@
 import { HOSTED_PAGE } from "./hosted_template.js";
 
 const COLS = ["slug", "title", "short_title", "date", "end_date", "start_time", "end_time", "venue", "address", "map_url",
-  "summary", "body", "poster", "price", "hosts", "reg_type", "reg_url", "reg_label", "sold_out", "status"];
+  "summary", "body", "poster", "price", "hosts", "reg_type", "reg_url", "reg_label", "sold_out", "status", "door_price", "door_seats"];
 const REG = ["stripe", "external", "free", "soon"];
 const SITE = "https://www.bubbleteaisland.com";
 
@@ -32,6 +32,7 @@ export async function saveHosted(env, d) {
   e.slug = slugify(e.slug || e.title + "-" + e.date.slice(0, 4));
   if (!e.slug) throw new Error("Add a title.");
   e.sold_out = e.sold_out ? 1 : 0;
+  e.door_seats = Math.max(0, Math.floor(+e.door_seats || 0));
   e.status = e.status === "published" ? "published" : "draft";
   for (const k of COLS) if (e[k] == null) e[k] = k === "sold_out" ? 0 : "";
   const id = +d.id || 0;
@@ -49,6 +50,7 @@ export async function saveHosted(env, d) {
 
 export async function deleteHosted(env, id) {
   const ev = await env.DB.prepare("SELECT poster FROM hosted_events WHERE id=?").bind(+id).first();
+  await env.DB.prepare("DELETE FROM reservations WHERE event_id=?").bind(+id).run();
   await env.DB.prepare("DELETE FROM hosted_events WHERE id=?").bind(+id).run();
   if (ev && ev.poster) await env.MEDIA.delete("poster/" + ev.poster);
 }
@@ -113,6 +115,27 @@ function cta(e, past, big) {
   return `<span class="${cls} off">${esc(e.reg_label || "Tickets coming soon")}</span>`;
 }
 
+// Two ways to register: pay online now, or keep a seat and pay at the door
+function register(e) {
+  const pay = e.reg_type === "stripe" || e.reg_type === "external" ? cta(e, false, true) : "";
+  return `<section class="oreg" id="register"><div class="wrap"><h2>Save your seat</h2><div class="oregs">
+    <div class="oropt"><h3>Pay now</h3><b class="orp">${esc(e.price)}</b><p>Your seat is confirmed as soon as you've paid.</p>${pay || cta({ ...e, reg_label: "" }, false, true)}</div>
+    <div class="oropt"><h3>Pay at the door</h3><b class="orp">${esc(e.door_price)}</b><p>We keep a seat for you and you pay when you arrive.</p>
+      <form id="reserve" data-slug="${esc(e.slug)}">
+        <label>Your name<input name="name" required maxlength="120" autocomplete="name"></label>
+        <label>Email<input name="email" type="email" required maxlength="200" autocomplete="email"></label>
+        <label>Dietary needs or allergies (optional)<input name="diet" maxlength="300"></label>
+        <div class="orhp" aria-hidden="true"><input name="website" tabindex="-1" autocomplete="off" aria-label="Website"></div>
+        <button class="pill line big" type="submit"${e.status !== "published" ? " disabled" : ""}>Keep my seat</button>
+        <p class="ormsg" role="status"></p>
+      </form></div>
+  </div><p class="osecure">One seat per person. By registering you agree to our <a href="/event-terms/">event terms</a> and <a href="/privacy/">privacy policy</a>.</p></div></section>
+  <script>document.getElementById("reserve").addEventListener("submit",async ev=>{ev.preventDefault();const f=ev.target,m=f.querySelector(".ormsg"),b=f.querySelector("button");b.disabled=true;m.textContent="Saving your seat\u2026";
+  try{const r=await fetch("/api/reserve",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({slug:f.dataset.slug,...Object.fromEntries(new FormData(f))})});const j=await r.json();
+  if(j.ok){f.innerHTML='<p class="ordone"><b>Your seat is saved.</b> '+(j.mailed===false?"We couldn't send the confirmation email, but you're on the list.":"We've sent you an email with the details.")+" See you there!</p>"}else{m.textContent=j.error;b.disabled=false}}
+  catch(e){m.textContent="That didn't work. Please try again.";b.disabled=false}});</script>`;
+}
+
 // Plain text with blank lines between paragraphs; lines starting with "- " become a list; links become clickable
 function richText(s) {
   const link = t => esc(t).replace(/https?:\/\/[^\s<]+[^\s<.,;:!?)]/g, u => `<a href="${u}" target="_blank" rel="noopener">${u}</a>`);
@@ -172,10 +195,11 @@ export async function hostedPage(env, slug, url) {
   if (!e || (e.status !== "published" && !preview)) return null;
   const past = (e.end_date || e.date) < today(), w = when(e), p = posterUrl(e);
   const paid = url.searchParams.get("paid") === "1";
+  const both = e.door_price && !past && !e.sold_out;
   const rows = [
     [ICON.cal, w.d], w.t ? [ICON.clock, w.t + " (Taipei time)"] : null,
     e.venue || e.address ? [ICON.pin, esc(e.venue) + (e.address ? `<small>${esc(e.address)}</small>` : "") + (e.map_url ? `<a class="map" href="${esc(e.map_url)}" target="_blank" rel="noopener">Open in Maps</a>` : ""), true] : null,
-    e.price ? [ICON.tag, e.price] : null,
+    e.price ? [ICON.tag, e.price + (e.door_price ? " online, " + e.door_price + " at the door" : "")] : null,
   ].filter(Boolean);
   const body = `${e.status !== "published" ? `<div class="odraft">Draft preview: only you can see this page until you publish it.</div>` : ""}
   ${paid ? `<div class="wrap"><div class="opaid" role="status"><b>You're in. Thank you!</b> Your receipt is on its way to your inbox. See you there.</div></div>` : ""}
@@ -187,10 +211,11 @@ export async function hostedPage(env, slug, url) {
       <h1>${esc(e.title)}</h1>
       ${e.summary ? `<p class="olede">${esc(e.summary)}</p>` : ""}
       <ul class="ofacts">${rows.map(r => `<li>${r[0]}<span>${r[2] ? r[1] : esc(r[1])}</span></li>`).join("")}</ul>
-      <div class="oe-acts">${cta(e, past, true)}${past ? "" : `<a class="pill line big" href="${esc(gcal(e))}" target="_blank" rel="noopener">Add to calendar</a>`}</div>
-      ${e.reg_type === "stripe" && !past && !e.sold_out ? `<p class="osecure">Secure payment by card through Stripe. You'll get a receipt by email. By buying a ticket you agree to our <a href="/event-terms/">event terms</a> and <a href="/privacy/">privacy policy</a>.</p>` : ""}
+      <div class="oe-acts">${both ? `<a class="pill big" href="#register">Save your seat</a>` : cta(e, past, true)}${past ? "" : `<a class="pill line big" href="${esc(gcal(e))}" target="_blank" rel="noopener">Add to calendar</a>`}</div>
+      ${e.reg_type === "stripe" && !past && !e.sold_out && !both ? `<p class="osecure">Secure payment by card through Stripe. You'll get a receipt by email. By buying a ticket you agree to our <a href="/event-terms/">event terms</a> and <a href="/privacy/">privacy policy</a>.</p>` : ""}
     </div>
   </div></section>
+  ${both ? register(e) : ""}
   ${e.body ? `<section class="obody"><div class="wrap"><div class="otext">${richText(e.body)}</div></div></section>` : ""}
   <section class="olist" style="padding-top:0"><div class="wrap"><div class="oalso"><div><h2>Questions about this event?</h2><p>Write to us and we'll get back to you.</p></div><a class="pill" href="/contact/?topic=ticket">Contact us</a></div></div></section>`;
   const desc = e.summary || `${e.title}, ${w.d}${e.venue ? ", " + e.venue : ""}.`;

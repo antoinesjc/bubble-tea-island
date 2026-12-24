@@ -72,6 +72,7 @@ function formView() {
         <div class="evgrid two">${field("ev_addr", "Address", e.address, { ph: "No. 1, Section 1, … Taipei" })}${field("ev_map", "Google Maps link", e.map_url, { ph: "https://maps.app.goo.gl/…" })}</div>
         ${field("ev_summary", "One-line summary", e.summary, { ph: "A relaxed dinner for internationals spending New Year's Eve in Taipei.", hint: "Shown on event cards and when the link is shared." })}
         ${field("ev_body", "Full description", e.body, { area: 8, hint: "Leave an empty line between paragraphs. Start lines with “- ” for a list." })}
+        <div class="evgrid two">${field("ev_door", "Price at the door", e.door_price, { ph: "NT$888", hint: "Optional. Adds a “keep my seat, pay at the door” form." })}${field("ev_dseats", "Pay-at-the-door seats", e.door_seats || "", { type: "number", hint: "Leave empty for no limit" })}</div>
         <div class="evgrid two">${field("ev_price", "Price", e.price, { ph: "NT$1,200, dinner and one drink included" })}${field("ev_hosts", "Hosted by", e.hosts, { ph: "Bubble Tea Island", hint: "Optional, e.g. “Bubble Tea Island, Polylocal and friends”" })}</div>
       </div>
     </div>
@@ -94,7 +95,7 @@ function formView() {
       <button class="btn s" type="submit" data-status="draft">${e.status === "published" ? "Unpublish (back to draft)" : "Save as draft"}</button>
       ${e.id ? `<button class="btn r" type="button" data-ev-del="${e.id}">Delete event</button>` : ""}
     </div>
-  </form>`;
+  </form>${e.id && e.door_price ? `<div class="card" id="evres"><h2>Paying at the door</h2><div>Loading…</div></div>` : ""}`;
 }
 
 function readForm() {
@@ -103,13 +104,13 @@ function readForm() {
     title: v("ev_title"), short_title: v("ev_short"), date: v("ev_date"), start_time: v("ev_start"), end_time: v("ev_endt"), end_date: v("ev_enddate"),
     venue: v("ev_venue"), address: v("ev_addr"), map_url: v("ev_map"), summary: v("ev_summary"), body: v("ev_body"), price: v("ev_price"), hosts: v("ev_hosts"),
     reg_type: (document.querySelector("[name=ev_reg]:checked") || {}).value || "soon", reg_url: v("ev_url"), reg_label: v("ev_label"),
-    sold_out: q("#ev_sold") && q("#ev_sold").checked ? 1 : 0, slug: v("ev_slug"),
+    door_price: v("ev_door"), door_seats: +v("ev_dseats") || 0, sold_out: q("#ev_sold") && q("#ev_sold").checked ? 1 : 0, slug: v("ev_slug"),
   });
 }
 
 function draw() {
   q("#app").innerHTML = editing ? formView() : listView();
-  if (editing) updateRegUrl();
+  if (editing) { updateRegUrl(); loadRes(); }
 }
 function updateRegUrl() {
   const t = (document.querySelector("[name=ev_reg]:checked") || {}).value;
@@ -117,6 +118,13 @@ function updateRegUrl() {
   box.querySelector("label").style.display = t === "stripe" || t === "external" ? "" : "none";
 }
 
+async function loadRes() {
+  const box = q("#evres"); if (!box) return;
+  try {
+    const r = await call("/admin/api/reservations?event=" + editing.id);
+    box.innerHTML = `<h2>Paying at the door (${r.length})</h2>` + (r.length ? r.map(x => `<p><b>${h(x.name)}</b> · ${h(x.email)}${x.diet ? " · " + h(x.diet) : ""} <button class="btn s" type="button" data-res-del="${x.id}">Remove</button></p>`).join("") : "<p>No reservations yet.</p>");
+  } catch (err) { box.lastElementChild.textContent = err.message; }
+}
 async function load() { const r = await call("/admin/api/hosted"); EVS = Array.isArray(r) ? r : []; }
 
 // Resize the poster in the browser (max 1600px on the long side) before uploading
@@ -148,6 +156,10 @@ document.addEventListener("click", async ev => {
     if (!confirm("Delete this event and its poster for good? This can't be undone.")) return;
     try { await call("/admin/api/hosted-delete", { id: +t.dataset.evDel }); editing = null; await load(); draw(); toast("Event deleted."); } catch (err) { toast(err.message); }
   }
+});
+document.addEventListener("click", async ev => {
+  const b = ev.target.closest("[data-res-del]"); if (!b || !confirm("Remove this reservation? The guest isn't told automatically.")) return;
+  try { await call("/admin/api/reservation-delete", { id: +b.dataset.resDel }); loadRes(); } catch (err) { toast(err.message); }
 });
 document.addEventListener("change", async ev => {
   if (ev.target.name === "ev_reg") { editing = readForm(); draw(); return; }
