@@ -1,0 +1,311 @@
+{
+ "sections": [
+  {
+   "id": "chambers",
+   "title": "Chambers of commerce",
+   "intro": "The chambers are where serious business networking happens in Taiwan: events, advocacy, job boards and industry committees. They're worth knowing even if you don't become a member.",
+   "orgs": [
+    {
+     "desc": "The largest and most established foreign chamber in Taiwan, founded in 1951. Publishes Taiwan Business TOPICS monthly, runs industry committees and produces an influential annual White Paper on Taiwan's business environment. It has a job board, regular events and strong government access. If you're American or work with American companies, start here.",
+     "url": "https://amcham.com.tw",
+     "linkedin": "https://www.linkedin.com/company/amchamtaiwan",
+     "name": "American Chamber of Commerce in Taiwan (AmCham)",
+     "slug": "amcham"
+    },
+    {
+     "desc": "The European counterpart to AmCham, representing European companies across all sectors. An active events calendar, industry working groups, and a salary survey published with Robert Walters. Close ties with the European Economic and Trade Office in Taipei and the European Commission in Brussels.",
+     "url": "https://www.ecct.com.tw",
+     "linkedin": "https://www.linkedin.com/company/european-chamber-of-commerce-taiwan",
+     "name": "European Chamber of Commerce Taiwan (ECCT)",
+     "slug": "ecct"
+    },
+    {
+     "desc": "Represents French business interests in Taiwan, with very active events and networking. Close ties to the French Office in Taipei (BIFT) and the La French Tech Taiwan community.",
+     "url": "https://www.ccift.org.tw",
+     "linkedin": "https://www.linkedin.com/company/french-chamber-taiwan",
+     "name": "French Chamber of Commerce and Industry in Taiwan (CCIFT)",
+     "slug": "ccift"
+    },
+    {
+     "desc": "Smaller and more personal than AmCham or ECCT, but active and well connected. Regular networking events, business briefings, and a community of British and Commonwealth professionals and companies.",
+     "url": "https://www.bcctaipei.com",
+     "linkedin": "https://www.linkedin.com/company/british-chamber-of-commerce-in-taipei",
+     "name": "British Chamber of Commerce in Taipei (BritCham)",
+     "slug": "britcham"
+    },
+    {
+     "name": "German Trade Office Taipei (AHK Taiwan)",
+     "slug": "ahk",
+     "url": "https://taiwan.ahk.de/en",
+     "desc": "The official representation of German business in Taiwan since 1981, part of the worldwide network of German chambers abroad. It runs German pavilions at Taiwan trade fairs, business delegations, market entry and company set-up services, and a yearly economic outlook event.",
+     "linkedin": "",
+     "new": true
+    },
+    {
+     "desc": "Represents Australian and New Zealand business interests, with networking events, business seminars and trade initiatives. Close ties with the Australian Office Taipei and the New Zealand Commerce and Industry Office.",
+     "url": "https://www.anzcham.org.tw",
+     "linkedin": "https://www.linkedin.com/company/anzchamtaiwan",
+     "name": "Australia New Zealand Chamber of Commerce in Taiwan (ANZCham)",
+     "slug": "anzcham"
+    },
+    {
+     "desc": "One of the more active smaller bilateral chambers, known for sustainability-focused events and strong connections to the Nordic business community in Taiwan.",
+     "url": "https://www.swedchamtw.org",
+     "linkedin": "",
+     "name": "Swedish Chamber of Commerce Taipei (SwedCham)",
+     "slug": "swedcham"
+    },
+    {
+     "desc": "An active networking community for Canadian businesses and professionals in Taiwan: events, a member directory and advocacy.",
+     "url": "https://www.canchamtw.com",
+     "linkedin": "https://www.linkedin.com/company/canadian-chamber-of-commerce-in-taiwan",
+     "name": "Canadian Chamber of Commerce in Taiwan (CanCham)",
+     "slug": "cancham"
+    },
+    {
+     "desc": "Represents Italian business interests, with networking events, seminars and trade initiatives to strengthen Italy–Taiwan economic ties. Works closely with the Italian Economic, Trade and Cultural Promotion Office.",
+     "url": "https://icct.tw",
+     "linkedin": "https://www.linkedin.com/company/italian-chamber-of-commerce-in-taipei",
+     "name": "Italian Chamber of Commerce in Taipei (ICCT)",
+     "slug": "icct"
+    }
+   ]
+  },
+  {
+   "id": "government",
+   "title": "Government and official services",
+   "intro": "The official channels for visas, work permits, investment approval, market entry support and policy.",
+   "orgs": [
+    {
+     "name": "Taiwan Employment Gold Card Office",
+     "slug": "goldcard",
+     "url": "https://goldcard.nat.gov.tw/en/",
+     "desc": "The office behind the Gold Card, Taiwan's combined work permit, residence visa and ARC for foreign professionals. Its English site explains who qualifies, and the team answers questions by email, phone and during office hours. It also runs community events for card holders.",
+     "linkedin": "",
+     "new": true,
+     "logo": "/img/logos/goldcard.webp"
+    },
+    {
+     "name": "National Immigration Agency (NIA)",
+     "slug": "nia",
+     "url": "https://www.immigration.gov.tw/5475/",
+     "desc": "Handles residence permits (ARC and APRC), visa extensions and re-entry. Its service centres are where you'll pick up and renew your card. For questions, call the 1990 hotline for foreigners, which answers in English and several other languages.",
+     "linkedin": "",
+     "new": true
+    },
+    {
+     "name": "EZ Work Taiwan",
+     "slug": "ezwork",
+     "url": "https://ezworktaiwan.wda.gov.tw/en/",
+     "desc": "The Ministry of Labor's portal for foreign workers: which jobs foreigners can do, the rules for each work permit category, and the online application system employers use to apply for and renew permits.",
+     "linkedin": "",
+     "new": true
+    },
+    {
+     "desc": "A government platform connecting international professionals with jobs in Taiwan: English-language listings, information on living and working here, and resources for foreign talent in high-skilled industries.",
+     "url": "https://jobs.talent.nat.gov.tw/en",
+     "linkedin": "",
+     "name": "Talent Taiwan",
+     "slug": "talent",
+     "logo": "/img/logos/talent.webp"
+    },
+    {
+     "name": "InvesTaiwan",
+     "slug": "investaiwan",
+     "url": "https://investtaiwan.nat.gov.tw/?lang=eng",
+     "desc": "The Ministry of Economic Affairs' one-stop service for foreign investors. It helps with investment approval, finding land or offices, incentives and any problems a foreign-invested company runs into with the authorities.",
+     "linkedin": "",
+     "new": true
+    },
+    {
+     "name": "Invest Taipei Office",
+     "slug": "investtaipei",
+     "url": "https://invest.taipei/en/",
+     "desc": "Taipei City Government's investment office. It gives free, end-to-end help to companies setting up in the city, from market information and site visits to coordinating with city departments.",
+     "linkedin": "",
+     "new": true
+    },
+    {
+     "desc": "Taiwan's main trade promotion body, founded in 1970. Runs Taiwan's trade shows (including Computex), provides market research and connects foreign buyers with Taiwanese suppliers. If you're sourcing from Taiwan or looking for Taiwanese partners, start here.",
+     "url": "https://www.taitra.org.tw",
+     "linkedin": "",
+     "name": "Taiwan External Trade Development Council (TAITRA)",
+     "slug": "taitra"
+    },
+    {
+     "desc": "The government body supporting SMEs. Its Startup Portal lists accredited accelerators and incubators, useful for understanding the startup support landscape and government programmes.",
+     "url": "https://www.sme.gov.tw/masterpage-en",
+     "linkedin": "",
+     "name": "Small and Medium Enterprise and Startup Administration (SMESA)",
+     "slug": "smea"
+    },
+    {
+     "desc": "Oversees national economic planning and the Employment Gold Card programme for foreign professionals, with the Gold Card portal run in coordination with it.",
+     "url": "https://www.ndc.gov.tw/en",
+     "linkedin": "",
+     "name": "National Development Council (NDC)",
+     "slug": "ndc"
+    }
+   ]
+  },
+  {
+   "id": "startups",
+   "title": "Startups and founders",
+   "intro": "Accelerators, startup hubs and programmes that welcome international founders, including help with the Entrepreneur Visa.",
+   "orgs": [
+    {
+     "desc": "A government-backed startup hub under the National Science and Technology Council. Incubation, investor connections, pitch events and international accelerator partnerships, with real support for foreign startups.",
+     "url": "https://www.taiwanarena.tech",
+     "linkedin": "",
+     "name": "Taiwan Tech Arena (TTA)",
+     "slug": "tta"
+    },
+    {
+     "desc": "A government-supported programme helping Taiwanese startups go global and international startups enter Taiwan, through programmes, events and matchmaking.",
+     "url": "https://www.startupstadium.tw",
+     "linkedin": "",
+     "name": "Taiwan Startup Stadium (TSS)",
+     "slug": "tss"
+    },
+    {
+     "name": "Startup Island TAIWAN",
+     "slug": "startupisland",
+     "url": "https://startupisland.gov.tw/en",
+     "desc": "Taiwan's national startup brand, run with the National Development Council. Its site is a good overview of the ecosystem: programmes, investors, reports and events, with hubs in Tokyo and Silicon Valley for going abroad.",
+     "linkedin": "",
+     "new": true
+    },
+    {
+     "name": "Startup Terrace",
+     "slug": "startupterrace",
+     "url": "https://startupterrace.sme.gov.tw/",
+     "desc": "A government startup campus in Linkou, New Taipei, built in the former Universiade athletes' village. It offers offices, soft-landing programmes and help settling in for international startups, with a second base in Kaohsiung.",
+     "linkedin": "",
+     "new": true
+    },
+    {
+     "name": "AppWorks",
+     "slug": "appworks",
+     "url": "https://appworks.tw",
+     "desc": "One of Asia's best-known accelerators and early-stage investors, based in Taipei. Its six-month programme is equity-free, and its alumni network of over 2,000 founders is a valuable community in its own right.",
+     "linkedin": "",
+     "new": true
+    },
+    {
+     "name": "Garage+",
+     "slug": "garageplus",
+     "url": "https://www.garageplus.asia",
+     "desc": "A non-profit, zero-equity accelerator run by the Epoch Foundation. It connects international B2B tech startups with major Taiwanese companies such as TSMC and Quanta, and is a common entry point for foreign startups.",
+     "linkedin": "",
+     "new": true
+    }
+   ]
+  },
+  {
+   "id": "business",
+   "title": "Legal and business support",
+   "intro": "Setting up a company in Taiwan as a foreigner means investment approval, company registration, a bank account, tax registration, finding local partners and a market entry plan. These firms help foreign businesses get set up and grow.",
+   "orgs": [
+    {
+     "desc": "Our sister consultancy. Supports companies entering Taiwan and Europe with market research, partner matching, localisation and hands-on business development.",
+     "url": "https://www.polylocal.eu",
+     "linkedin": "https://www.linkedin.com/company/polylocal",
+     "name": "Polylocal",
+     "slug": "polylocal"
+    },
+    {
+     "desc": "Helps foreign companies enter Taiwan with company formation, accounting, HR, recruitment, compliance and back-office services.",
+     "url": "https://www.11fleet.com",
+     "linkedin": "https://www.linkedin.com/company/11thfleet",
+     "name": "11th Fleet",
+     "slug": "11thfleet",
+     "dark": true
+    }
+   ]
+  },
+  {
+   "id": "community",
+   "title": "Community and support",
+   "intro": "Communities where you can ask questions, meet people and get help settling in.",
+   "orgs": [
+    {
+     "name": "Community Services Center Taipei",
+     "slug": "csc",
+     "url": "https://www.communitycenter.org.tw/",
+     "desc": "A non-profit that has supported Taipei's international community since the 1980s. It offers bilingual counselling in English and Mandarin, orientation for newcomers, survival Chinese and other classes, hikes and social events.",
+     "linkedin": "",
+     "new": true
+    },
+    {
+     "name": "Taiwan Gold Card Community",
+     "slug": "goldcardcommunity",
+     "url": "https://taiwangoldcard.com",
+     "desc": "A volunteer-run site and community of Gold Card holders, with detailed answers to the questions people actually ask when applying. Members meet every month at an after-work drinks that's open to anyone curious about the card.",
+     "linkedin": "",
+     "new": true
+    },
+    {
+     "desc": "Our sister community for people who have lived, studied or worked in Taiwan, or feel connected to it: online groups, meetups, networking and social events, for former residents, Taiwanese abroad and Taiwan enthusiasts.",
+     "url": "https://www.formosanetwork.com",
+     "linkedin": "",
+     "name": "Formosa Network",
+     "slug": "formosanetwork"
+    },
+    {
+     "desc": "A long-running English-language forum for foreigners in Taiwan. Dated in appearance, but its archives are invaluable for practical questions on business, visas, banking and daily life. Search before you ask: most questions have been answered.",
+     "url": "https://tw.forumosa.com",
+     "linkedin": "",
+     "name": "Forumosa",
+     "slug": "forumosa"
+    }
+   ]
+  },
+  {
+   "id": "jobs",
+   "title": "Job boards and career resources",
+   "intro": "Where to look for work. Our <a href=\"/jobs/\">jobs page</a> explains which boards work best for foreigners and how to filter them.",
+   "orgs": [
+    {
+     "desc": "An English-friendly job board popular with tech startups, SaaS companies and international firms. Good for engineers, product managers, designers and marketing roles.",
+     "url": "https://cake.me",
+     "linkedin": "",
+     "name": "CakeResume",
+     "slug": "cake",
+     "logo": "/img/logos/cake.webp"
+    },
+    {
+     "desc": "Specialises in startup, tech and digital jobs, with an English interface, detailed company profiles and insights into workplace culture.",
+     "url": "https://www.yourator.co",
+     "linkedin": "",
+     "name": "Yourator",
+     "slug": "yourator",
+     "logo": "/img/logos/yourator.webp"
+    },
+    {
+     "desc": "Taiwan's largest job board. Mostly in Chinese, with an English interface; filter for English-language roles or browse with a translation tool. The most complete database of Taiwanese job listings.",
+     "url": "https://www.104.com.tw",
+     "linkedin": "",
+     "name": "104",
+     "slug": "104",
+     "logo": "/img/logos/104.webp"
+    },
+    {
+     "desc": "One of Taiwan's biggest job boards across all industries. Mostly in Chinese, with an English interface and English-speaking positions you can filter for.",
+     "url": "https://www.1111.com.tw",
+     "linkedin": "",
+     "name": "1111",
+     "slug": "1111"
+    },
+    {
+     "name": "Tealit",
+     "slug": "tealit",
+     "url": "https://www.tealit.com",
+     "desc": "A long-running English-language site for foreigners in Taiwan, best known for its teaching jobs, with classifieds for housing and services too.",
+     "linkedin": "",
+     "new": true,
+     "logo": "/img/logos/tealit.webp"
+    }
+   ]
+  }
+ ]
+}

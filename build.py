@@ -161,6 +161,22 @@ FILL = {
 }
 
 
+# ---------- organisations directory (content/directory.json) ----------
+DIR = json.loads((ROOT / "content/directory.json").read_text())
+def org_card(o):
+    q = esc((o["name"] + " " + o["desc"] + " " + o.get("tags", "")).lower())
+    logo = o.get("logo") or "/media/org/" + o["slug"]
+    li = f'<a class="li" href="{esc(o["linkedin"])}">LinkedIn</a>' if o.get("linkedin") else ""
+    return (f'<article class="org" data-q="{q}"><div class="ohd"><span class="olg{" dark" if o.get("dark") else ""}"><img src="{esc(logo)}" alt="" loading="lazy" '
+            f'onerror="this.parentNode.classList.add(\'none\');this.remove()"><i aria-hidden="true">{esc(o["name"][:1])}</i></span><h3>{esc(o["name"])}</h3></div>'
+            f'<p>{esc(o["desc"])}</p><div class="lk"><a class="pill line" href="{esc(o["url"])}">Visit website</a>{li}</div></article>')
+FILL["{{DIR_COUNT}}"] = str(sum(len(s["orgs"]) for s in DIR["sections"]))
+FILL["{{DIR_JUMP}}"] = "".join(f'<a href="#{s["id"]}">{esc(s["title"])} <span>{len(s["orgs"])}</span></a>' for s in DIR["sections"])
+FILL["{{DIR_SECTIONS}}"] = "".join(
+    f'<section class="dsec" id="{s["id"]}"><div class="dh"><h2>{esc(s["title"])}</h2><p>{s["intro"]}</p></div><div class="ogrid">'
+    + "".join(org_card(o) for o in s["orgs"]) + "</div></section>" for s in DIR["sections"])
+
+
 # ---------- pages ----------
 for src, dst in PAGES.items():
     raw = (T / "pages" / src).read_text()
