@@ -2,6 +2,22 @@
 import { getSetting } from "./store.js";
 import { sendMail } from "./google.js";
 
+// Guest emails go out from contact@bubbleteaisland.com through Resend once the RESEND_API_KEY secret is set;
+// without it, or if Resend refuses, they go out from the connected Gmail instead.
+async function guestMail(env, { to, subject, text }) {
+  if (env.RESEND_API_KEY) {
+    try {
+      const r = await fetch("https://api.resend.com/emails", {
+        method: "POST", headers: { authorization: "Bearer " + env.RESEND_API_KEY, "content-type": "application/json" },
+        body: JSON.stringify({ from: "Bubble Tea Island <contact@bubbleteaisland.com>", to: [to], subject, text }),
+      });
+      if (r.ok) return;
+      console.log("Resend refused", r.status);
+    } catch (e) { console.log("Resend failed", e.message); }
+  }
+  await sendMail(env, { to, subject, text });
+}
+
 const today = () => new Date(Date.now() + 8 * 3600e3).toISOString().slice(0, 10); // Taipei
 const str = (v, n) => String(v ?? "").replace(/[\r\n]+/g, " ").trim().slice(0, n);
 
@@ -28,7 +44,7 @@ export async function reserveSeat(env, d, origin) {
   const place = [e.venue, e.address, e.map_url].filter(Boolean).join("\n");
   let mailed = true;
   try {
-    await sendMail(env, {
+    await guestMail(env, {
       to: email, subject: `Your seat is saved: ${e.title}`,
       text: `Hi ${name},\n\nYour seat for ${e.title} is saved.\n\nWhen: ${date}${e.start_time ? ", " + e.start_time + (e.end_time ? " to " + e.end_time : "") : ""}\n${place ? "Where: " + place + "\n" : ""}To pay at the door: ${e.door_price}\n${diet ? "Dietary needs: " + diet + "\n" : ""}\nIf you can't come anymore, please tell us so someone else can have your seat: ${origin}/contact/?topic=ticket\n\nEvent details: ${page}\n\nSee you there,\nBubble Tea Island`,
     });
