@@ -19,6 +19,7 @@
     <a href="/" aria-label="Bubble Tea Island home"><img src="/img/logo.webp" alt="Bubble Tea Island" width="94" height="40"></a>
     <button class="menu" type="button" aria-expanded="false" aria-controls="mainnav" aria-label="Open menu"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
     <nav aria-label="Main" id="mainnav">
+      <a href="/our-events/" data-k="ours">Our events<span class="ntag">Tickets</span></a>
       <a href="/events/" data-k="events">Events in Taipei</a>
       <a href="/jobs/" data-k="jobs">Jobs</a>
       <a href="/guides/" data-k="guides">Guides</a>
@@ -160,7 +161,7 @@
       <img class="flogo" src="/img/logo-white.png" alt="Bubble Tea Island" width="113" height="48">
       <p style="margin:14px 0 0;max-width:24em">Events, jobs and honest guides for internationals building a life in Taipei.</p>
     </div>
-    <div><h3>Explore</h3><ul><li><a href="/events/">Events in Taipei</a></li><li><a href="/jobs/">Jobs</a></li><li><a href="/guides/">Guides</a></li><li><a href="/moving-to-taipei/">Moving to Taipei</a></li><li><a href="/taiwan-organisations-directory/">Organisations directory</a></li></ul></div>
+    <div><h3>Explore</h3><ul><li><a href="/our-events/">Our events</a></li><li><a href="/events/">Events in Taipei</a></li><li><a href="/jobs/">Jobs</a></li><li><a href="/guides/">Guides</a></li><li><a href="/moving-to-taipei/">Moving to Taipei</a></li><li><a href="/taiwan-organisations-directory/">Organisations directory</a></li></ul></div>
     <div><h3>About</h3><ul><li><a href="/about/">About</a></li><li><a href="/contact/">Contact</a></li><li><a href="/contact/#book">Free consultation</a></li><li><a href="/#faq">FAQ</a></li><li><a href="/privacy/">Privacy</a></li><li><a href="https://polylocal.eu" target="_blank" rel="noopener">Polylocal</a></li></ul></div>
     <div><h3>Follow</h3><ul><li><a href="https://workingtaiwan.substack.com" target="_blank" rel="noopener">Newsletter</a></li><li><a href="https://www.instagram.com/thebubbleteaisland/" target="_blank" rel="noopener">Instagram</a></li><li><a href="https://www.linkedin.com/company/bubble-tea-island/" target="_blank" rel="noopener">LinkedIn</a></li><li><a href="https://www.mandarinzest.com" target="_blank" rel="noopener">Learn Mandarin</a></li></ul></div>
   </div>
@@ -172,6 +173,11 @@
 const navw=document.querySelector('.nav'),mb=document.querySelector('.menu');
 mb.addEventListener('click',()=>{const o=navw.classList.toggle('open');mb.setAttribute('aria-expanded',o);mb.setAttribute('aria-label',o?'Close menu':'Open menu')});
 navw.querySelectorAll('nav a').forEach(a=>{if(a.dataset.k===document.body.dataset.page)a.setAttribute('aria-current','page');a.addEventListener('click',()=>{navw.classList.remove('open');mb.setAttribute('aria-expanded','false')})});
+}
+{
+// While one of our own events is selling tickets, the header button points to it
+const b=document.querySelector('.nav .bar>.pill');
+if(b&&!/^(contact|ours)$/.test(document.body.dataset.page))fetch('/api/our-events').then(r=>r.json()).then(l=>{const e=l.find(x=>x.on_sale);if(!e)return;b.href=e.url;b.textContent=e.short+' · Tickets';b.title=e.title;b.classList.add('tix')}).catch(()=>{});
 }
 </script>
 </body>

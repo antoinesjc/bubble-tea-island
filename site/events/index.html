@@ -19,6 +19,7 @@
     <a href="/" aria-label="Bubble Tea Island home"><img src="/img/logo.webp" alt="Bubble Tea Island" width="94" height="40"></a>
     <button class="menu" type="button" aria-expanded="false" aria-controls="mainnav" aria-label="Open menu"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
     <nav aria-label="Main" id="mainnav">
+      <a href="/our-events/" data-k="ours">Our events<span class="ntag">Tickets</span></a>
       <a href="/events/" data-k="events">Events in Taipei</a>
       <a href="/jobs/" data-k="jobs">Jobs</a>
       <a href="/guides/" data-k="guides">Guides</a>
@@ -185,6 +186,19 @@
 @media(min-width:701px){.cell .dotrow{display:none}}
 .cell .dotrow i{width:6px;height:6px;border-radius:50%;background:var(--c)}
 @media (prefers-reduced-motion:reduce){.sk{animation:none}}
+
+#ourpin:empty{display:none}
+#ourpin{margin-bottom:18px;display:grid;gap:12px}
+.pin{display:grid;grid-template-columns:96px minmax(0,1fr) auto;gap:18px;align-items:center;background:#fff;border-radius:18px;box-shadow:0 0 0 2px var(--green);padding:12px 18px 12px 12px;text-decoration:none;color:var(--ink)}
+.pin:hover{box-shadow:0 0 0 2px var(--green),0 10px 24px rgba(60,40,20,.1)}
+.pin .pp{width:96px;aspect-ratio:4/5;border-radius:12px;background:linear-gradient(135deg,#e2efe6,#ffe8d2) center/cover}
+.pin .pt{display:flex;flex-direction:column;gap:4px;min-width:0}
+.pin .ptag{align-self:flex-start;background:var(--sand);font:600 12px Poppins,sans-serif;border-radius:999px;padding:4px 10px}
+.pin b{font:600 19px/1.3 Poppins,sans-serif}
+.pin .pw{font:600 14px Poppins,sans-serif;color:var(--green)}
+.pin .pv{font-size:14px;color:#666}
+.pin .pill{min-height:42px;font-size:15px;pointer-events:none}
+@media(max-width:700px){.pin{grid-template-columns:76px minmax(0,1fr);padding:10px}.pin .pp{width:76px}.pin .pill{grid-column:2;justify-self:start}}
 </style>
 
 <section id="calendar">
@@ -194,6 +208,7 @@
       <div class="acts"><a class="pill ghost" id="subscribe" href="https://calendar.google.com/calendar/u/0?cid=MjY1MTY5NGE1ZTI5M2Y1NzQ0N2U1N2YzNTUwMGU4ZmJkZDA5YmNiZjNmYTkzNTEwZDIyM2U2M2MwZDc5OWJkOUBncm91cC5jYWxlbmRhci5nb29nbGUuY29t" target="_blank" rel="noopener">+ Add to Google Calendar</a><a class="pill" href="/contact/?topic=event">Suggest an event</a></div>
     </div>
 
+    <div id="ourpin"></div>
     <div class="cbar">
       <div class="crow">
         <div class="seg" role="group" aria-label="View"><button type="button" data-view="agenda" aria-pressed="true">Agenda</button><button type="button" data-view="month" aria-pressed="false">Month</button></div>
@@ -339,6 +354,8 @@ document.getElementById("calendar").addEventListener("click",ev=>{
 });
 let qt;$("cq").addEventListener("input",e=>{clearTimeout(qt);qt=setTimeout(()=>{S.q=e.target.value.trim();S.shown=14;render()},150)});
 
+// Our own events, pinned above the calendar
+fetch("/api/our-events").then(r=>r.json()).then(l=>{$("ourpin").innerHTML=l.slice(0,2).map(e=>`<a class="pin" href="${esc(e.url)}"><span class="pp" style="${e.poster?`background-image:url('${esc(e.poster)}')`:""}"></span><span class="pt"><span class="ptag">Hosted by Bubble Tea Island</span><b>${esc(e.title)}</b><span class="pw">${esc(fmt(e.date,{weekday:"long",day:"numeric",month:"long"}))}${e.start?" · "+esc(e.start):""}</span>${e.venue?`<span class="pv">${esc(e.venue)}</span>`:""}</span><span class="pill">${e.sold_out?"Sold out":e.on_sale?"Get tickets":"Details"}</span></a>`).join("")}).catch(()=>{});
 fetch(CSV+"&t="+Date.now()).then(r=>{if(!r.ok)throw 0;return r.text()}).then(text=>{
   const rows=parseCSV(text),head=rows.shift().map(h=>h.trim().toLowerCase()),c=n=>head.indexOf(n),g=(r,n)=>(r[c(n)]||"").trim();
   EV=rows.map(r=>({date:nDate(g(r,"date")),start:nTime(g(r,"start")),end:nTime(g(r,"end")),title:g(r,"title"),category:g(r,"category"),organizer:g(r,"organizer"),venue:g(r,"venue"),price:g(r,"price"),language:g(r,"language"),link:g(r,"link"),description:g(r,"description"),endDate:nDate(g(r,"end date")),featured:/^(true|yes|y|x|1|✓|✔)$/i.test(g(r,"featured"))}))
@@ -418,7 +435,7 @@ fetch(CSV+"&t="+Date.now()).then(r=>{if(!r.ok)throw 0;return r.text()}).then(tex
       <img class="flogo" src="/img/logo-white.png" alt="Bubble Tea Island" width="113" height="48">
       <p style="margin:14px 0 0;max-width:24em">Events, jobs and honest guides for internationals building a life in Taipei.</p>
     </div>
-    <div><h3>Explore</h3><ul><li><a href="/events/">Events in Taipei</a></li><li><a href="/jobs/">Jobs</a></li><li><a href="/guides/">Guides</a></li><li><a href="/moving-to-taipei/">Moving to Taipei</a></li><li><a href="/taiwan-organisations-directory/">Organisations directory</a></li></ul></div>
+    <div><h3>Explore</h3><ul><li><a href="/our-events/">Our events</a></li><li><a href="/events/">Events in Taipei</a></li><li><a href="/jobs/">Jobs</a></li><li><a href="/guides/">Guides</a></li><li><a href="/moving-to-taipei/">Moving to Taipei</a></li><li><a href="/taiwan-organisations-directory/">Organisations directory</a></li></ul></div>
     <div><h3>About</h3><ul><li><a href="/about/">About</a></li><li><a href="/contact/">Contact</a></li><li><a href="/contact/#book">Free consultation</a></li><li><a href="/#faq">FAQ</a></li><li><a href="/privacy/">Privacy</a></li><li><a href="https://polylocal.eu" target="_blank" rel="noopener">Polylocal</a></li></ul></div>
     <div><h3>Follow</h3><ul><li><a href="https://workingtaiwan.substack.com" target="_blank" rel="noopener">Newsletter</a></li><li><a href="https://www.instagram.com/thebubbleteaisland/" target="_blank" rel="noopener">Instagram</a></li><li><a href="https://www.linkedin.com/company/bubble-tea-island/" target="_blank" rel="noopener">LinkedIn</a></li><li><a href="https://www.mandarinzest.com" target="_blank" rel="noopener">Learn Mandarin</a></li></ul></div>
   </div>
@@ -430,6 +447,11 @@ fetch(CSV+"&t="+Date.now()).then(r=>{if(!r.ok)throw 0;return r.text()}).then(tex
 const navw=document.querySelector('.nav'),mb=document.querySelector('.menu');
 mb.addEventListener('click',()=>{const o=navw.classList.toggle('open');mb.setAttribute('aria-expanded',o);mb.setAttribute('aria-label',o?'Close menu':'Open menu')});
 navw.querySelectorAll('nav a').forEach(a=>{if(a.dataset.k===document.body.dataset.page)a.setAttribute('aria-current','page');a.addEventListener('click',()=>{navw.classList.remove('open');mb.setAttribute('aria-expanded','false')})});
+}
+{
+// While one of our own events is selling tickets, the header button points to it
+const b=document.querySelector('.nav .bar>.pill');
+if(b&&!/^(contact|ours)$/.test(document.body.dataset.page))fetch('/api/our-events').then(r=>r.json()).then(l=>{const e=l.find(x=>x.on_sale);if(!e)return;b.href=e.url;b.textContent=e.short+' · Tickets';b.title=e.title;b.classList.add('tix')}).catch(()=>{});
 }
 </script>
 </body>

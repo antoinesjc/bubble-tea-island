@@ -7,6 +7,7 @@ import { accept, cancel, config, decline, openSlots, requestBooking } from "./bo
 import { eventCover } from "./covers.js";
 import { websiteStats } from "./stats.js";
 import { emptyBox, listMessages, messageAction, replyToMessage, spamSenders } from "./messages.js";
+import { listHosted, saveHosted, deleteHosted, savePoster, hostedApi, hostedList, hostedPage, servePoster } from "./hosted.js";
 import { importMedia, recoverMedia, saveOrgLogo, legacyRedirect, odooPage, renderLegacy, saveLegacy, serveMedia } from "./legacy.js";
 
 const json = (body, status = 200) =>
@@ -64,6 +65,11 @@ async function admin(request, env, url) {
       const { results } = await env.DB.prepare("SELECT slug, old_path, title, length(html) AS size FROM legacy_posts ORDER BY slug").all();
       return json(results);
     }
+    if (p === "/admin/api/hosted") return json(await listHosted(env));
+    if (p === "/admin/api/hosted-poster" && request.method === "POST") {
+      try { return json({ ok: true, ...(await savePoster(env, request)) }); }
+      catch (e) { return json({ ok: false, error: e.message }, 400); }
+    }
     if (p === "/admin/api/org-logo" && request.method === "POST") {
       try { return json({ ok: true, ...(await saveOrgLogo(env, request, url)) }); }
       catch (e) { return json({ ok: false, error: e.message }); }
@@ -72,6 +78,8 @@ async function admin(request, env, url) {
       const d = await request.json().catch(() => ({}));
       if (p === "/admin/api/accept") return json({ ok: true, ...(await accept(env, +d.id)) });
       if (p === "/admin/api/decline") { await decline(env, +d.id, String(d.reason || "").slice(0, 1000), origin); return json({ ok: true }); }
+      if (p === "/admin/api/hosted-save") return json({ ok: true, ...(await saveHosted(env, d)) });
+      if (p === "/admin/api/hosted-delete") { await deleteHosted(env, d.id); return json({ ok: true }); }
       if (p === "/admin/api/media") return json(await importMedia(env, d.paths || []));
       if (p === "/admin/api/media-recover") return json(await recoverMedia(env, d.pages || []));
       if (p === "/admin/api/legacy") { await saveLegacy(env, d); return json({ ok: true }); }
@@ -93,6 +101,10 @@ async function admin(request, env, url) {
       // ask the static files for the folder URL itself, so no trailing-slash redirect happens
       const page = await env.ASSETS.fetch(new Request(origin + "/admin/", { headers: request.headers }));
       return new Response(page.body, { status: page.status, headers: { "content-type": "text/html; charset=utf-8", "cache-control": "no-store" } });
+    }
+    if (p === "/admin/events.js") {
+      const js = await env.ASSETS.fetch(new Request(origin + "/admin/events.js"));
+      return new Response(js.body, { status: js.status, headers: { "content-type": "text/javascript; charset=utf-8", "cache-control": "no-store" } });
     }
     return json({ ok: false, error: "Not found" }, 404);
   } catch (e) {
@@ -146,6 +158,12 @@ async function route(request, env) {
       catch (e) { return json({ ok: false, error: "Booking failed. Please try again or use the message form." }, 500); }
     }
     if (p === "/api/event-cover") return eventCover(env, url);
+    if (p === "/api/our-events") return hostedApi(env);
+    if (p === "/our-events") return Response.redirect(url.origin + "/our-events/", 301);
+    if (p === "/our-events/") return hostedList(env);
+    { const m = p.match(/^\/our-events\/([a-z0-9-]+)\/?$/);
+      if (m) { if (!p.endsWith("/")) return Response.redirect(url.origin + p + "/" + url.search, 301); const r = await hostedPage(env, m[1], url); if (r) return r; } }
+    { const m = p.match(/^\/media\/poster\/([a-z0-9-]+)$/); if (m) return servePoster(env, m[1]); }
     if (p === "/admin" || p.startsWith("/admin/")) return admin(request, env, url);
 
     if (p.startsWith("/web/image/") || p.startsWith("/unsplash/") || p.startsWith("/media/org/")) return (await serveMedia(env, p)) || env.ASSETS.fetch(request);

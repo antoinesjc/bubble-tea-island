@@ -140,6 +140,37 @@ main{padding:22px 0 80px}
 @media(max-width:600px){.stbar .seg button{padding:7px 11px;font-size:13px}.kpis{grid-template-columns:1fr 1fr!important}.kpi small .vs{display:none}.kpi b{font-size:22px}.chart svg{height:170px}.pages td:first-child b{max-width:170px}.pages th:nth-child(4),.pages td:nth-child(4){display:none}.stbar .ga{margin-left:0}.conv{grid-template-columns:1fr 1fr!important}}
 @media(max-width:1000px){.kpis{grid-template-columns:repeat(3,minmax(0,1fr))}.cols{grid-template-columns:1fr}.conv{grid-template-columns:1fr 1fr}}
 @media(max-width:800px){.req{grid-template-columns:1fr}.acts{flex-direction:row;flex-wrap:wrap}.week{grid-template-columns:1fr 1fr}.grid2{grid-template-columns:1fr}.hours{grid-template-columns:1fr}}
+
+.evtop{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:16px}
+.evtop h2{font:600 24px Poppins,sans-serif;margin:0 0 4px}.evtop p{margin:0;font-size:15px;color:#666;max-width:46em}
+.evrow{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:18px;align-items:center}
+.evth{width:64px;aspect-ratio:4/5;border-radius:10px;background:#f3eee8 center/cover}
+.evrow b{display:block;font:600 17px Poppins,sans-serif}.evrow span{display:block;font-size:14px;color:#666}
+.evbadges{display:flex!important;gap:6px;flex-wrap:wrap;margin-top:6px}.evbadges i{font:500 12px Poppins,sans-serif;font-style:normal;background:#f3eee8;border-radius:999px;padding:3px 10px;color:#555}
+.evbadges i.pub{background:#e2efe6;color:var(--green)}.evbadges i.dr{background:#fff1e2;color:#9a5b1d}.evbadges i.so{background:#f6dcdc;color:#9b2c2c}
+.evh{font:600 17px Poppins,sans-serif;margin:28px 0 10px;color:#666}
+.evform h2{font:600 24px Poppins,sans-serif;margin:0 0 18px}
+.evcols{display:grid;grid-template-columns:260px minmax(0,1fr);gap:28px}
+.evposter{display:flex;flex-direction:column;gap:10px}.lbl,.evf>span{font:500 14px Poppins,sans-serif;color:#333}
+.evdrop{aspect-ratio:4/5;border:2px dashed #d9d0c6;border-radius:14px;background:#faf7f3 center/cover no-repeat;display:grid;place-items:center;text-align:center;cursor:pointer;color:#777;font-size:15px}
+.evdrop:hover{border-color:var(--green)}.evdrop[style*=url]{border-style:solid;border-color:#ece6df}
+.evmain{display:flex;flex-direction:column;gap:14px}
+.evf{display:flex;flex-direction:column;gap:6px}.evf small{display:block;font:400 13px Roboto,sans-serif;color:#888;margin-top:2px}
+.evf input,.evf textarea{border:1px solid #ddd5cc;border-radius:10px;padding:10px 12px;font:400 15px Roboto,sans-serif;background:#fff;width:100%;box-sizing:border-box}
+.evf input:focus,.evf textarea:focus{outline:2px solid var(--green);outline-offset:-1px}
+.evgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.evgrid.two{grid-template-columns:1fr 1fr}
+.evreg{border:0;padding:0;margin:26px 0 0;display:flex;flex-direction:column;gap:14px}.evreg legend{font:600 18px Poppins,sans-serif;margin-bottom:10px}
+.evopts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.evopt{border:1px solid #ddd5cc;border-radius:12px;padding:12px 14px;cursor:pointer;display:grid;grid-template-columns:auto 1fr;gap:2px 8px;align-items:start}
+.evopt input{grid-row:span 2;margin-top:3px;accent-color:var(--green)}.evopt b{font:600 15px Poppins,sans-serif}.evopt small{color:#777;font-size:13px}
+.evopt:has(input:checked){border-color:var(--green);box-shadow:0 0 0 1px var(--green);background:#f3f8f4}
+.evhelp{background:#faf7f3;border-radius:12px;padding:14px 18px;font-size:14px}.evhelp ol{margin:8px 0 0;padding-left:20px}.evhelp li{margin-bottom:6px}
+.evhelp code{background:#fff;border:1px solid #e6dfd7;border-radius:6px;padding:2px 6px;font-size:13px;word-break:break-all}
+.evcheck{display:flex;gap:8px;align-items:center;font:500 15px Poppins,sans-serif}.evcheck input{accent-color:var(--green)}.evcheck small{font:400 13px Roboto,sans-serif;color:#888}
+.evform>.evf{margin-top:22px;max-width:520px}
+.evfoot{display:flex;gap:10px;flex-wrap:wrap;margin-top:26px;padding-top:18px;border-top:1px solid #ece6df}.evfoot .r{margin-left:auto}
+@media(max-width:900px){.evcols{grid-template-columns:1fr}.evposter{max-width:260px}.evopts{grid-template-columns:1fr 1fr}.evgrid{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.evgrid.two,.evopts{grid-template-columns:1fr}.evrow{grid-template-columns:52px minmax(0,1fr)}.evrow .acts{grid-column:1/-1}}
 </style>
 </head>
 <body>
@@ -148,6 +179,7 @@ main{padding:22px 0 80px}
   <nav class="sections" aria-label="Dashboard sections">
     <button type="button" data-section="bookings" aria-current="true">Bookings</button>
     <button type="button" data-section="stats" aria-current="false">Website stats</button>
+    <button type="button" data-section="events" aria-current="false">Our events</button>
   </nav>
   <div class="tabs" id="subtabs" role="tablist">
     <button type="button" data-tab="requests" aria-pressed="true">Requests<span class="n" id="npend">0</span></button>
@@ -163,7 +195,7 @@ main{padding:22px 0 80px}
 <script>
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-let S=null, tab=(location.hash==="#messages"?"messages":"requests"), mbox="inbox", openMsg=null, replying=false, section=(location.hash==="#stats"?"stats":"bookings"), statDays=28, ST=null;
+let S=null, tab=(location.hash==="#messages"?"messages":"requests"), mbox="inbox", openMsg=null, replying=false, section=(location.hash==="#stats"?"stats":location.hash==="#events"?"events":"bookings"), statDays=28, ST=null;
 const DAYS=["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
 const EVENTS_CAL="2651694a5e293f57447e57f35500e8fbdd09bcbf3fa93510d223e63c0d799bd9@group.calendar.google.com";
 function toast(t){const e=$("#toast");e.textContent=t;e.style.display="block";clearTimeout(e._t);e._t=setTimeout(()=>e.style.display="none",3500)}
@@ -186,6 +218,7 @@ function render(){
   document.querySelectorAll("[data-section]").forEach(b=>b.setAttribute("aria-current",b.dataset.section===section));
   $("#subtabs").style.display=section==="bookings"?"":"none";
   if(section==="stats"){renderStats();return}
+  if(section==="events"){renderEvents();return}
   document.querySelectorAll("[data-tab]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.tab===tab));
   {const a=document.querySelector(`[data-tab="${tab}"]`),bar=$("#subtabs");if(a&&bar.scrollWidth>bar.clientWidth)bar.scrollLeft=a.offsetLeft-bar.offsetLeft-16}
   const pend=S.bookings.filter(b=>b.status==="pending"), up=S.bookings.filter(b=>b.status==="accepted"&&b.end_utc>S.now);
@@ -365,7 +398,7 @@ document.addEventListener("click",async e=>{
   if(t.dataset.send){const id=+t.dataset.send,body=$("#rtext").value;if(body.trim().length<2)return toast("Write a reply first.");
     t.disabled=true;t.textContent="Sending…";try{await api("/admin/api/reply",{id,body});replying=false;toast("Reply sent.");await load()}catch(err){toast(err.message);t.disabled=false;t.textContent="Send reply"}return}
   if(t.dataset.empty){if(!confirm(`Delete everything in ${t.dataset.empty} for good? This can't be undone.`))return;t.disabled=true;try{await api("/admin/api/empty",{box:t.dataset.empty});toast("Emptied.");await load()}catch(err){toast(err.message);t.disabled=false}return}
-  if(t.dataset.section){section=t.dataset.section;history.replaceState(null,"",section==="stats"?"#stats":location.pathname+location.search);if(section==="stats"&&!ST)loadStats();else render();return}
+  if(t.dataset.section){section=t.dataset.section;history.replaceState(null,"",section==="stats"?"#stats":section==="events"?"#events":location.pathname+location.search);if(section==="stats"&&!ST)loadStats();else render();return}
   if(t.dataset.days){statDays=+t.dataset.days;loadStats();return}
   const run=async(fn,msg)=>{t.disabled=true;try{await fn();toast(msg);await load()}catch(err){toast(err.message);t.disabled=false}};
   if(t.dataset.accept) return run(()=>api("/admin/api/accept",{id:t.dataset.accept}),"Accepted. The invite with the Meet link is on its way.");
@@ -387,5 +420,6 @@ const q=new URLSearchParams(location.search).get("google");
 if(q==="connected"){setTimeout(()=>toast("Google connected."),300);history.replaceState(null,"",location.pathname+location.hash)}
 load().then(()=>{if(section==="stats")loadStats()}).catch(e=>$("#app").innerHTML=`<div class="card empty">${esc(e.message)}</div>`);
 </script>
+<script src="/admin/events.js"></script>
 </body>
 </html>
