@@ -3,6 +3,8 @@
   "name": "bubble-tea-island",
   "compatibility_date": "2026-12-15",
   "main": "worker/index.js",
+  // Never delete variables added in the Cloudflare dashboard (such as the Stripe and Resend keys) when deploying
+  "keep_vars": true,
   "assets": {
     "directory": "./site",
     "binding": "ASSETS",

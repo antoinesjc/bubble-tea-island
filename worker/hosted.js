@@ -118,12 +118,12 @@ function cta(e, past, big) {
   return `<span class="${cls} off">${esc(e.reg_label || "Tickets coming soon")}</span>`;
 }
 
-// Two ways to register: pay online now, or keep a seat and pay at the door
+// The price tile, plus a second one for events where you can keep a seat and pay at the door
 function register(e) {
   const pay = e.reg_type === "stripe" || e.reg_type === "external" ? cta(e, false, true) : "";
-  return `<section class="oreg" id="register"><div class="wrap"><h2>Save your seat</h2><div class="oregs">
-    <div class="oropt"><h3>Pay now</h3><b class="orp">${esc(e.price)}</b><p>Your seat is confirmed as soon as you've paid.</p>${pay || cta({ ...e, reg_label: "" }, false, true)}</div>
-    <div class="oropt"><h3>Pay at the door</h3><b class="orp">${esc(e.door_price)}</b><p>We keep a seat for you and you pay when you arrive.</p>
+  return `<section class="oreg" id="register"><div class="wrap"><h2>Save your seat</h2><div class="oregs${e.door_price ? "" : " one"}">
+    <div class="oropt"><h3>${e.door_price ? "Pay now" : "Your ticket"}</h3><b class="orp">${esc(e.price)}</b><p>Your seat is confirmed as soon as you've paid.</p>${pay || cta({ ...e, reg_label: "" }, false, true)}</div>
+    ${e.door_price ? `<div class="oropt"><h3>Pay at the door</h3><b class="orp">${esc(e.door_price)}</b><p>We keep a seat for you and you pay when you arrive.</p>
       <form id="reserve" data-slug="${esc(e.slug)}">
         <label>Your name<input name="name" required maxlength="120" autocomplete="name"></label>
         <label>Email<input name="email" type="email" required maxlength="200" autocomplete="email"></label>
@@ -131,12 +131,12 @@ function register(e) {
         <div class="orhp" aria-hidden="true"><input name="website" tabindex="-1" autocomplete="off" aria-label="Website"></div>
         <button class="pill line big" type="submit"${e.status !== "published" ? " disabled" : ""}>Keep my seat</button>
         <p class="ormsg" role="status"></p>
-      </form></div>
+      </form></div>` : ""}
   </div><p class="osecure">One seat per person. By registering you agree to our <a href="/event-terms/">event terms</a> and <a href="/privacy/">privacy policy</a>.</p></div></section>
-  <script>document.getElementById("reserve").addEventListener("submit",async ev=>{ev.preventDefault();const f=ev.target,m=f.querySelector(".ormsg"),b=f.querySelector("button");b.disabled=true;m.textContent="Saving your seat\u2026";
+  ${e.door_price ? `<script>document.getElementById("reserve").addEventListener("submit",async ev=>{ev.preventDefault();const f=ev.target,m=f.querySelector(".ormsg"),b=f.querySelector("button");b.disabled=true;m.textContent="Saving your seat\u2026";
   try{const r=await fetch("/api/reserve",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({slug:f.dataset.slug,...Object.fromEntries(new FormData(f))})});const j=await r.json();
   if(j.ok){f.innerHTML='<p class="ordone"><b>Your seat is saved.</b> '+(j.mailed===false?"We couldn't send the confirmation email, but you're on the list.":"We've sent you an email with the details.")+" See you there!</p>"}else{m.textContent=j.error;b.disabled=false}}
-  catch(e){m.textContent="That didn't work. Please try again.";b.disabled=false}});</script>`;
+  catch(e){m.textContent="That didn't work. Please try again.";b.disabled=false}});</script>` : ""}`;
 }
 
 // Plain text with blank lines between paragraphs; lines starting with "- " become a list; links become clickable
@@ -171,7 +171,7 @@ function card(e, past) {
     <h3><a href="/our-events/${esc(e.slug)}/">${esc(e.title)}</a></h3>
     ${e.venue ? `<span class="oe-venue">${esc(e.venue)}</span>` : ""}
     ${e.summary && !past ? `<p>${esc(e.summary)}</p>` : ""}
-    ${past ? "" : `<div class="oe-acts">${e.door_price && !e.sold_out ? `<a class="pill" href="/our-events/${esc(e.slug)}/#register">Save your seat</a>` : cta(e, false)}<a class="oe-more" href="/our-events/${esc(e.slug)}/">Details</a></div>`}
+    ${past ? "" : `<div class="oe-acts">${!e.sold_out && (e.door_price || (e.reg_type === "stripe" && e.price)) ? `<a class="pill" href="/our-events/${esc(e.slug)}/#register">${e.door_price ? "Save your seat" : esc(e.reg_label || "Get tickets")}</a>` : cta(e, false)}<a class="oe-more" href="/our-events/${esc(e.slug)}/">Details</a></div>`}
   </div></article>`;
 }
 
@@ -201,6 +201,7 @@ export async function hostedPage(env, slug, url) {
   const paid = url.searchParams.get("paid") === "1" || (url.searchParams.has("session_id") && await sessionPaid(env, url.searchParams.get("session_id")));
   e.popup = popupReady(env) && e.reg_type === "stripe" && e.status === "published" && !past && !e.sold_out;
   const both = e.door_price && !past && !e.sold_out;
+  const tile = !past && !e.sold_out && (e.door_price || (e.reg_type === "stripe" && e.price));
   const rows = [
     [ICON.cal, w.d], w.t ? [ICON.clock, w.t + " (Taipei time)"] : null,
     e.venue || e.address ? [ICON.pin, esc(e.venue) + (e.address ? `<small>${esc(e.address)}</small>` : "") + (e.map_url ? `<a class="map" href="${esc(e.map_url)}" target="_blank" rel="noopener">Open in Maps</a>` : ""), true] : null,
@@ -217,11 +218,11 @@ export async function hostedPage(env, slug, url) {
       ${e.summary ? `<p class="olede">${esc(e.summary)}</p>` : ""}
       <ul class="ofacts">${rows.map(r => `<li>${r[0]}<span>${r[2] ? r[1] : esc(r[1])}</span></li>`).join("")}</ul>
       <div class="oe-acts">${both ? `<a class="pill big" href="#register">Save your seat</a>` : cta(e, past, true)}${past ? "" : `<a class="pill line big" href="${esc(gcal(e))}" target="_blank" rel="noopener">Add to calendar</a>`}</div>
-      ${e.reg_type === "stripe" && !past && !e.sold_out && !both ? `<p class="osecure">Secure payment by card through Stripe. You'll get a receipt by email. By buying a ticket you agree to our <a href="/event-terms/">event terms</a> and <a href="/privacy/">privacy policy</a>.</p>` : ""}
+      ${e.reg_type === "stripe" && !past && !e.sold_out && !tile ? `<p class="osecure">Secure payment by card through Stripe. You'll get a receipt by email. By buying a ticket you agree to our <a href="/event-terms/">event terms</a> and <a href="/privacy/">privacy policy</a>.</p>` : ""}
     </div>
   </div></section>
   ${e.body ? `<section class="obody"><div class="wrap"><div class="otext">${richText(e.body)}</div></div></section>` : ""}
-  ${both ? register(e) : ""}
+  ${tile ? register(e) : ""}
   <section class="olist" style="padding-top:0"><div class="wrap"><div class="oalso"><div><h2>Questions about this event?</h2><p>Write to us and we'll get back to you.</p></div><a class="pill" href="/contact/?topic=ticket">Contact us</a></div></div></section>`;
   const shown = e.popup ? body + POPUP : body;
   const desc = e.summary || `${e.title}, ${w.d}${e.venue ? ", " + e.venue : ""}.`;
