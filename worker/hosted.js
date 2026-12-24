@@ -1,10 +1,11 @@
 // Events hosted by Bubble Tea Island ("Our events"): stored in D1 (hosted_events),
 // posters in KV (poster/<name>, served at /media/poster/<name>), pages rendered here.
 import { HOSTED_PAGE } from "./hosted_template.js";
+import { LNY, vibeFor } from "./vibes.js";
 import { POPUP, popupReady, sessionPaid } from "./checkout.js";
 
 const COLS = ["slug", "title", "short_title", "date", "end_date", "start_time", "end_time", "venue", "address", "map_url",
-  "summary", "body", "poster", "price", "hosts", "reg_type", "reg_url", "reg_label", "sold_out", "status", "door_price", "door_seats"];
+  "summary", "body", "poster", "price", "hosts", "reg_type", "reg_url", "reg_label", "sold_out", "status", "door_price", "door_seats", "vibe"];
 const REG = ["stripe", "external", "free", "soon"];
 const SITE = "https://www.bubbleteaisland.com";
 
@@ -33,6 +34,7 @@ export async function saveHosted(env, d) {
   e.slug = slugify(e.slug || e.title + "-" + e.date.slice(0, 4));
   if (!e.slug) throw new Error("Add a title.");
   e.sold_out = e.sold_out ? 1 : 0;
+  if (e.vibe && e.vibe !== LNY && !/^v\d+$/.test(e.vibe)) e.vibe = "";
   e.door_seats = Math.max(0, Math.floor(+e.door_seats || 0));
   e.status = e.status === "published" ? "published" : "draft";
   for (const k of COLS) if (e[k] == null) e[k] = k === "sold_out" ? 0 : "";
@@ -154,8 +156,9 @@ const ICON = {
   tag: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3.5 12.5V4.5a1 1 0 0 1 1-1h8l8 8-9 9z"/><circle cx="8.5" cy="8.5" r="1.4"/></svg>',
 };
 
-function page(title, desc, body, og) {
-  return new Response(HOSTED_PAGE.replace("{{TITLE}}", esc(title)).replace(/\{\{DESC\}\}/g, esc(desc)).replace("{{OG}}", og || "").replace("{{BODY}}", body),
+function page(title, desc, body, og, vibe) {
+  const shell = vibe ? HOSTED_PAGE.replace(/<body([^>]*)>/, (m, a) => `<body${a} class="vibed" style="${vibe.style}">${vibe.layer}`) : HOSTED_PAGE;
+  return new Response(shell.replace("{{TITLE}}", esc(title)).replace(/\{\{DESC\}\}/g, esc(desc)).replace("{{OG}}", og || "").replace("{{BODY}}", body),
     { headers: { "content-type": "text/html; charset=utf-8", "cache-control": "public, max-age=120" } });
 }
 
@@ -225,7 +228,7 @@ export async function hostedPage(env, slug, url) {
   const og = `<meta property="og:type" content="event"><meta property="og:title" content="${esc(e.title)}"><meta property="og:description" content="${esc(desc)}">` +
     (p ? `<meta property="og:image" content="${SITE}${p}"><meta name="twitter:card" content="summary_large_image">` : "") +
     (e.status !== "published" ? '<meta name="robots" content="noindex">' : "");
-  const res = page(e.title + " · Bubble Tea Island", desc, shown, og);
+  const res = page(e.title + " · Bubble Tea Island", desc, shown, og, e.vibe ? await vibeFor(env, e.vibe) : null);
   if (preview || paid || url.searchParams.has("session_id")) res.headers.set("cache-control", "no-store");
   return res;
 }

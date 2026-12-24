@@ -83,5 +83,32 @@
 @media(max-width:1000px){.ogrid{grid-template-columns:repeat(2,minmax(0,1fr))}.ogrid.small{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:800px){.oregs{grid-template-columns:1fr}.ogrid2{grid-template-columns:1fr;gap:28px}.oev-ph{position:static;max-width:460px}.oev{padding-top:28px}}
 @media(max-width:640px){.ogrid{grid-template-columns:1fr}.ogrid.small{grid-template-columns:1fr 1fr}.oalso,.oempty{padding:24px}.ohead{padding-top:40px}}
+/* ---- Vibes: themed event pages (worker/vibes.js sets the colours) ---- */
+.vibed{background:var(--vbg)}
+.vibed main{--green:var(--vtx);position:relative}
+.vibed main>:not(dialog):not(script){position:relative;z-index:1}
+.vibed main .otag{background:var(--vtag)}
+.vibed main .pill:not(.line):not(.off){background:var(--vac);color:var(--von)}
+.vibed main .pill.line{background:var(--vpan)}
+.vibed main .oalso{background:var(--vtag)}
+.vibed .otext{background:var(--vpan);border-radius:18px;box-shadow:0 0 0 1px var(--vline);padding:34px 38px 18px;max-width:800px}
+.vibed .ofacts{background:var(--vpan);border:0;border-radius:18px;box-shadow:0 0 0 1px var(--vline);padding:4px 22px}
+.vibed .ofacts li:last-child{border-bottom:0}
+.vibed .oropt input{border-color:var(--vline)}
+.vibed .oev h1,.vibed .olede,.vibed .oback,.vibed .oreg h2,.vibed .osecure{text-shadow:0 0 5px var(--vbg),0 0 5px var(--vbg),0 0 10px var(--vbg),0 0 14px var(--vbg)}
+.vibed .nav,.vibed footer{z-index:5}
+.vibed footer{position:relative}
+#vibe{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+.vf{position:absolute;top:0;left:var(--x);width:var(--s);animation:vfall var(--d) linear var(--w) infinite;will-change:transform}
+.vf>*{display:block;width:100%;height:auto;animation:vsway var(--r) ease-in-out infinite alternate;filter:drop-shadow(0 6px 6px rgba(80,40,10,.13))}
+.vf>span{font-size:calc(var(--s)*.86);line-height:1.15;text-align:center;white-space:nowrap}
+@keyframes vfall{from{transform:translateY(-22vh)}to{transform:translateY(112vh)}}
+@keyframes vsway{from{transform:translateX(-16px) rotate(-17deg)}to{transform:translateX(16px) rotate(15deg)}}
+.vl{position:absolute;top:0;transform-origin:50% 0;animation:vswing 4.6s ease-in-out infinite alternate}
+.vl svg{display:block;width:100%;height:auto}
+@keyframes vswing{from{transform:rotate(-4deg)}to{transform:rotate(4deg)}}
+@media(min-width:801px) and (max-width:1560px){.vl.lf{display:none}}
+@media(max-width:800px){.vf{width:calc(var(--s)*.68)}.vf>span{font-size:calc(var(--s)*.58)}.vf.dk,.vl.dk{display:none}.vibed .otext{padding:24px 22px 8px}}
+@media(prefers-reduced-motion:reduce){.vf{animation:none;transform:translateY(var(--y))}.vf>*,.vl{animation:none}}
 </style>
 {{BODY}}

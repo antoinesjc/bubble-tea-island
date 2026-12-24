@@ -4,7 +4,7 @@ const SITE = "https://www.bubbleteaisland.com";
 const q = s => document.querySelector(s);
 const h = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const today = new Date(Date.now() + 8 * 3600e3).toISOString().slice(0, 10);
-let EVS = null, editing = null, busy = false;
+let EVS = null, editing = null, busy = false, VIBES = [], vedit = null;
 
 const REG = [
   ["stripe", "Sell tickets with Stripe", "Paste the Stripe Payment Link for this event."],
@@ -46,6 +46,41 @@ function field(id, label, val, o = {}) {
   return `<label class="evf ${o.cls || ""}"><span>${label}${o.hint ? `<small>${o.hint}</small>` : ""}</span>${o.area ? `<textarea ${attrs} rows="${o.area}">${h(val)}</textarea>` : `<input ${attrs} value="${h(val)}">`}</label>`;
 }
 
+// ---- Vibes: themed backgrounds for the event page ----
+const seg = s => [...new Intl.Segmenter("en", { granularity: "grapheme" }).segment(s)].map(x => x.segment).filter(x => x.trim());
+const bit = i => i.t === "i" ? `<img src="/media/poster/${h(i.v)}" alt="">` : h(i.v);
+function vibeField(e) {
+  const opts = [{ key: "", name: "Neutral", bg: "#ffffff", accent: "#eec399", show: "" },
+    { key: "lunar-new-year", name: "Lunar New Year", bg: "#fff4e2", accent: "#d8301c", show: "🧧🏮🍊" },
+    ...VIBES.map(v => ({ key: "v" + v.id, id: v.id, name: v.name, bg: v.bg, accent: v.accent, show: v.items.slice(0, 3).map(bit).join("") }))];
+  return `<fieldset class="evreg" id="evvibe"><legend>Vibe</legend>
+    <p class="vhint">Changes the background and colours of this event's page.</p>
+    <div class="vopts">${opts.map(o => `<label class="vopt" style="--b:${h(o.bg)};--a:${h(o.accent)}"><input type="radio" name="ev_vibe" value="${h(o.key)}" ${(e.vibe || "") === o.key ? "checked" : ""}><i>${o.show}<u></u></i><b>${h(o.name)}</b>${o.id ? `<button type="button" data-v-edit="${o.id}">Edit</button>` : ""}</label>`).join("")}
+      <button type="button" class="vopt vnew" data-v-new><i>+</i><b>New vibe</b></button></div>
+    ${vedit ? vibeEditor() : ""}</fieldset>`;
+}
+function vibeEditor() {
+  const v = vedit, em = v.items.filter(i => i.t === "e").map(i => i.v).join(" "), im = v.items.filter(i => i.t === "i");
+  return `<div class="vedit"><b class="vh">${v.id ? "Edit vibe" : "New vibe"}</b>
+    <div class="evgrid two">${field("v_name", "Name", v.name, { ph: "Halloween" })}${field("v_emoji", "Floating emoji", em, { ph: "🎃 👻 🍂" })}</div>
+    <div class="evgrid"><label class="evf"><span>Background</span><input type="color" id="v_bg" value="${h(v.bg)}"></label><label class="evf"><span>Buttons and prices</span><input type="color" id="v_accent" value="${h(v.accent)}"></label>
+      <label class="evf"><span>How much floats</span><select id="v_amount">${[["few", "A little"], ["normal", "Normal"], ["many", "A lot"]].map(([k, t]) => `<option value="${k}" ${v.amount === k ? "selected" : ""}>${t}</option>`).join("")}</select></label></div>
+    <div class="vimgs"><span>Your own images <small>Optional. Small PNGs with a transparent background look best.</small></span>${im.map(i => `<button type="button" title="Remove" data-v-rmimg="${h(i.v)}">${bit(i)}<em>×</em></button>`).join("")}<button type="button" class="btn s" data-v-addimg>Add image</button><input type="file" id="v_file" accept="image/png,image/webp,image/jpeg" hidden></div>
+    <div class="vprev" id="v_prev"></div>
+    <div class="evfoot"><button class="btn g" type="button" data-v-save>Save vibe</button><button class="btn s" type="button" data-v-cancel>Cancel</button>${v.id ? `<button class="btn r" type="button" data-v-del="${v.id}">Delete vibe</button>` : ""}</div></div>`;
+}
+function readVibe() {
+  if (!vedit || !q("#v_name")) return;
+  Object.assign(vedit, { name: q("#v_name").value, bg: q("#v_bg").value, accent: q("#v_accent").value, amount: q("#v_amount").value,
+    items: [...seg(q("#v_emoji").value).map(v => ({ t: "e", v })), ...vedit.items.filter(i => i.t === "i")].slice(0, 8) });
+}
+function vibePreview() {
+  const p = q("#v_prev"); if (!p) return;
+  const spots = [[4, 14, -14], [17, 58, 10], [31, 20, 8], [66, 60, -10], [78, 16, 12], [90, 52, -8], [48, 70, 6], [57, 8, -6]];
+  p.style.background = vedit.bg;
+  p.innerHTML = (vedit.items.length ? spots.slice(0, { few: 4, normal: 6, many: 8 }[vedit.amount]).map(([x, y, r], i) => `<i style="left:${x}%;top:${y}%;transform:rotate(${r}deg)">${bit(vedit.items[i % vedit.items.length])}</i>`).join("") : "") + `<div><b>${h(vedit.name || "Your event")}</b><u style="background:${h(vedit.accent)}">Save your seat</u></div>`;
+}
+
 function formView() {
   const e = editing;
   const thanks = `${SITE}/our-events/${e.slug || "your-event"}/?paid=1`;
@@ -77,6 +112,8 @@ function formView() {
       </div>
     </div>
 
+    ${vibeField(e)}
+
     <fieldset class="evreg"><legend>Registration</legend>
       <div class="evopts">${REG.map(([v, t, d]) => `<label class="evopt"><input type="radio" name="ev_reg" value="${v}" ${e.reg_type === v ? "checked" : ""}><b>${t}</b><small>${d}</small></label>`).join("")}</div>
       <div id="ev_regurl" class="evgrid two">${field("ev_url", e.reg_type === "stripe" ? "Stripe Payment Link" : "Registration link", e.reg_url, { ph: e.reg_type === "stripe" ? "https://buy.stripe.com/…" : "https://lu.ma/…" })}${field("ev_label", "Button text", e.reg_label, { ph: e.reg_type === "stripe" ? "Get tickets" : e.reg_type === "external" ? "Register" : e.reg_type === "free" ? "Free entry, no registration needed" : "Tickets coming soon", hint: "Optional" })}</div>
@@ -104,13 +141,13 @@ function readForm() {
     title: v("ev_title"), short_title: v("ev_short"), date: v("ev_date"), start_time: v("ev_start"), end_time: v("ev_endt"), end_date: v("ev_enddate"),
     venue: v("ev_venue"), address: v("ev_addr"), map_url: v("ev_map"), summary: v("ev_summary"), body: v("ev_body"), price: v("ev_price"), hosts: v("ev_hosts"),
     reg_type: (document.querySelector("[name=ev_reg]:checked") || {}).value || "soon", reg_url: v("ev_url"), reg_label: v("ev_label"),
-    door_price: v("ev_door"), door_seats: +v("ev_dseats") || 0, sold_out: q("#ev_sold") && q("#ev_sold").checked ? 1 : 0, slug: v("ev_slug"),
+    vibe: (document.querySelector("[name=ev_vibe]:checked") || { value: editing.vibe || "" }).value, door_price: v("ev_door"), door_seats: +v("ev_dseats") || 0, sold_out: q("#ev_sold") && q("#ev_sold").checked ? 1 : 0, slug: v("ev_slug"),
   });
 }
 
 function draw() {
   q("#app").innerHTML = editing ? formView() : listView();
-  if (editing) { updateRegUrl(); loadRes(); }
+  if (editing) { updateRegUrl(); loadRes(); vibePreview(); }
 }
 function updateRegUrl() {
   const t = (document.querySelector("[name=ev_reg]:checked") || {}).value;
@@ -125,12 +162,12 @@ async function loadRes() {
     box.innerHTML = `<h2>Paying at the door (${r.length})</h2>` + (r.length ? r.map(x => `<p><b>${h(x.name)}</b> · ${h(x.email)}${x.diet ? " · " + h(x.diet) : ""} <button class="btn s" type="button" data-res-del="${x.id}">Remove</button></p>`).join("") : "<p>No reservations yet.</p>");
   } catch (err) { box.lastElementChild.textContent = err.message; }
 }
-async function load() { const r = await call("/admin/api/hosted"); EVS = Array.isArray(r) ? r : []; }
+async function load() { const r = await call("/admin/api/hosted"); EVS = Array.isArray(r) ? r : []; VIBES = await call("/admin/api/vibes"); }
 
 // Resize the poster in the browser (max 1600px on the long side) before uploading
-async function upload(file) {
+async function upload(file, max = 1600) {
   const img = new Image(); img.src = URL.createObjectURL(file); await img.decode();
-  const k = Math.min(1, 1600 / Math.max(img.naturalWidth, img.naturalHeight));
+  const k = Math.min(1, max / Math.max(img.naturalWidth, img.naturalHeight));
   const c = document.createElement("canvas"); c.width = Math.round(img.naturalWidth * k); c.height = Math.round(img.naturalHeight * k);
   const x = c.getContext("2d"); x.imageSmoothingQuality = "high"; x.drawImage(img, 0, 0, c.width, c.height);
   const blob = await new Promise(r => c.toBlob(r, "image/webp", 0.86));
@@ -143,13 +180,42 @@ window.renderEvents = async () => {
   if (!EVS) { try { await load(); } catch (err) { q("#app").innerHTML = `<div class="card empty">${h(err.message)}</div>`; return; } draw(); }
 };
 
+document.head.insertAdjacentHTML("beforeend", `<style>
+.vhint{margin:0 0 12px;font-size:14px;color:#666}
+.vopts{display:flex;flex-wrap:wrap;gap:12px}
+.vopt{position:relative;width:148px;border:1.5px solid #e2dbd2;border-radius:14px;background:#fff;padding:0 0 10px;cursor:pointer;text-align:center;font-family:Poppins,sans-serif;overflow:hidden;color:var(--ink)}
+.vopt input{position:absolute;opacity:0}
+.vopt:has(input:checked){border-color:var(--green);box-shadow:0 0 0 2px var(--green)}
+.vopt:has(input:focus-visible){outline:2px solid var(--green);outline-offset:3px}
+.vopt i{font-style:normal;display:flex;align-items:center;justify-content:center;gap:4px;height:76px;background:var(--b);font-size:22px;border-bottom:1px solid #eee;margin-bottom:8px;position:relative}
+.vopt i u{position:absolute;bottom:7px;width:44px;height:8px;border-radius:9px;background:var(--a)}
+.vopt i img{width:26px;height:26px;object-fit:contain}
+.vopt b{font-weight:600;font-size:14px;display:block;padding:0 6px}
+.vopt button{border:0;background:none;color:var(--green);font:500 13px Poppins,sans-serif;text-decoration:underline;cursor:pointer;padding:2px 6px}
+.vnew i{font-size:30px;color:var(--green);background:#f7f4f0}
+.vedit{margin-top:16px;border:1px solid #e2dbd2;border-radius:14px;padding:18px;display:grid;gap:14px;background:#fcfaf7}
+.vedit .vh{font:600 17px Poppins,sans-serif}
+.vedit input[type=color]{padding:4px;height:46px;cursor:pointer}
+.vedit select{width:100%;height:46px;border:1px solid #d6d6d6;border-radius:10px;padding:0 10px;font:400 15px Roboto,sans-serif;background:#fff}
+.vimgs{display:flex;flex-wrap:wrap;gap:10px;align-items:center;font:500 14px Poppins,sans-serif}
+.vimgs small{display:block;font:400 13px Roboto,sans-serif;color:#777}
+.vimgs button[data-v-rmimg]{position:relative;width:48px;height:48px;border:1px solid #ddd;border-radius:10px;background:#fff;padding:4px;cursor:pointer}
+.vimgs button img{width:100%;height:100%;object-fit:contain}
+.vimgs em{position:absolute;top:-7px;right:-7px;width:18px;height:18px;border-radius:50%;background:#b3261e;color:#fff;font:600 13px/18px Roboto,sans-serif}
+.vprev{position:relative;height:150px;border-radius:14px;overflow:hidden;box-shadow:inset 0 0 0 1px rgba(0,0,0,.08);display:grid;place-items:center;text-align:center;color:#22252a}
+.vprev>i{position:absolute;font-style:normal;font-size:30px;line-height:1}
+.vprev>i img{width:36px;height:36px;object-fit:contain}
+.vprev>div{position:relative}
+.vprev b{display:block;font:700 22px Poppins,sans-serif;margin-bottom:8px}
+.vprev u{display:inline-block;text-decoration:none;border-radius:99px;padding:7px 18px;font:600 14px Poppins,sans-serif;color:#fff}
+</style>`);
 document.addEventListener("click", async ev => {
   const t = ev.target.closest("[data-ev-new],[data-ev-edit],[data-ev-back],[data-ev-del],[data-ev-copy],[data-ev-rmposter],#evdrop");
   if (!t) return;
   if (t.id === "evdrop") { q("#evfile").click(); return; }
   if (t.dataset.evNew !== undefined) { editing = { reg_type: "stripe", status: "draft", hosts: "" }; draw(); window.scrollTo({ top: 0 }); return; }
   if (t.dataset.evEdit) { editing = Object.assign({}, EVS.find(e => e.id === +t.dataset.evEdit)); draw(); window.scrollTo({ top: 0 }); return; }
-  if (t.dataset.evBack !== undefined) { editing = null; draw(); return; }
+  if (t.dataset.evBack !== undefined) { editing = null; vedit = null; draw(); return; }
   if (t.dataset.evCopy !== undefined) { navigator.clipboard.writeText(q("#ev_thanks").textContent).then(() => toast("Copied.")); return; }
   if (t.dataset.evRmposter !== undefined) { editing = readForm(); editing.poster = ""; draw(); return; }
   if (t.dataset.evDel) {
@@ -169,6 +235,35 @@ document.addEventListener("change", async ev => {
     catch (err) { d.innerHTML = "<span>Upload failed. Try another image.</span>"; toast(err.message); }
   }
 });
+const keep = () => { editing = readForm(); readVibe(); };
+document.addEventListener("click", async ev => {
+  const t = ev.target.closest("[data-v-new],[data-v-edit],[data-v-save],[data-v-cancel],[data-v-del],[data-v-addimg],[data-v-rmimg]");
+  if (!t) return;
+  ev.preventDefault(); keep();
+  if (t.dataset.vNew !== undefined) { vedit = { name: "", bg: "#fff3e0", accent: "#c2500f", amount: "normal", items: [] }; draw(); q("#v_name").focus(); return; }
+  if (t.dataset.vEdit) { vedit = JSON.parse(JSON.stringify(VIBES.find(v => v.id === +t.dataset.vEdit))); draw(); q("#v_name").focus(); return; }
+  if (t.dataset.vCancel !== undefined) { vedit = null; draw(); return; }
+  if (t.dataset.vAddimg !== undefined) { q("#v_file").click(); return; }
+  if (t.dataset.vRmimg) { vedit.items = vedit.items.filter(i => i.v !== t.dataset.vRmimg); draw(); return; }
+  try {
+    if (t.dataset.vSave !== undefined) {
+      const r = await call("/admin/api/vibe-save", vedit); VIBES = await call("/admin/api/vibes"); editing.vibe = "v" + r.id; vedit = null; draw(); toast("Vibe saved. Save the event to use it.");
+    } else if (t.dataset.vDel) {
+      if (!confirm("Delete this vibe? Events that use it go back to Neutral.")) return;
+      await call("/admin/api/vibe-delete", { id: +t.dataset.vDel }); if (editing.vibe === "v" + t.dataset.vDel) editing.vibe = "";
+      for (const e of EVS) if (e.vibe === "v" + t.dataset.vDel) e.vibe = "";
+      VIBES = await call("/admin/api/vibes"); vedit = null; draw(); toast("Vibe deleted.");
+    }
+  } catch (err) { toast(err.message); }
+});
+document.addEventListener("change", async ev => {
+  if (ev.target.id === "v_file" && ev.target.files[0]) {
+    try { const name = await upload(ev.target.files[0], 200); keep(); if (vedit.items.length >= 8) vedit.items.pop(); vedit.items.push({ t: "i", v: name }); draw(); }
+    catch (err) { toast(err.message || "Upload failed. Try another image."); }
+  }
+});
+document.addEventListener("keydown", ev => { if (ev.key === "Enter" && /^v_(name|emoji)$/.test(ev.target.id)) ev.preventDefault(); });
+document.addEventListener("input", ev => { if (vedit && /^v_/.test(ev.target.id) && ev.target.id !== "v_file") { readVibe(); vibePreview(); } });
 document.addEventListener("input", ev => {
   if (ev.target.id === "ev_slug" || ev.target.id === "ev_title") {
     const el = q("#ev_thanks"); if (!el) return;
