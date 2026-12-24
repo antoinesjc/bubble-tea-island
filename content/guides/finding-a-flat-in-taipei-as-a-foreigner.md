@@ -71,4 +71,4 @@ Sizes are given in **ping** (坪). One ping is about 3.3 m². Listed sizes usual
 
 Update the address on your residence card within **30 days**. Gold Card holders do this online for free on the Foreign Professionals Online Application Platform; other ARC holders go through the National Immigration Agency. Missing the deadline can mean a fine. Then sort out [utilities, your bank and your phone](/moving-to-taipei/).
 
-Want a second pair of eyes on a lease or a neighbourhood? [Book a free 30-minute consultation](/contact/#book).
+Want a second pair of eyes on a lease or a neighbourhood? [Send us a message](/contact/?topic=move).

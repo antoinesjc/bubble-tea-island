@@ -76,4 +76,4 @@ See our [residence paperwork guide](/guides/arc-aprc-work-permit-re-entry-taiwan
 
 If you meet a criterion, the Gold Card is almost always better than an employer-sponsored permit: more freedom, faster permanent residency and an easier life for your family. If you don't meet one yet, a job offer or the [digital nomad visa](/guides/taiwan-digital-nomad-visa-a-great-way-to-stay-longer-in-taiwan/) may get you here first.
 
-Not sure which criterion fits your background? [Book a free 30-minute consultation](/contact/#book) and we'll go through it with you. This guide is a general overview, not legal advice.
+Not sure which criterion fits your background? [Send us a message](/contact/?topic=move) and we'll go through it with you. This guide is a general overview, not legal advice.

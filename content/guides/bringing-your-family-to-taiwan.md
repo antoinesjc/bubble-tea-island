@@ -94,4 +94,4 @@ Regular application windows for public schools are usually in **August and Janua
 
 Your parents can usually visit on a visitor visa or visa exemption. Under the 2026 rules, parents of foreign professionals can extend their visitor stay without leaving Taiwan. Long-term residence for parents is harder, so plan around visits rather than a permanent move.
 
-Planning a family move? [Book a free 30-minute consultation](/contact/#book) and we'll help you map out the visas and timeline. This guide is a general overview; check the current requirements with the National Immigration Agency and your chosen schools.
+Planning a family move? [Send us a message](/contact/?topic=move) and we'll help you map out the visas and timeline. This guide is a general overview; check the current requirements with the National Immigration Agency and your chosen schools.

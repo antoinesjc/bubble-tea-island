@@ -66,4 +66,4 @@ Our guides on [finding a job in Taiwan](/guides/how-i-d-actually-go-about-findin
 - If you work remotely for clients abroad, look at the [digital nomad visa](/guides/taiwan-digital-nomad-visa-a-great-way-to-stay-longer-in-taiwan/).
 - Under 31? The [working holiday visa](/guides/taiwan-working-holiday-visa/) lets you work while you look.
 
-Want help choosing a route or planning your search? [Book a free 30-minute consultation](/contact/#book). This guide is a general overview; check the current requirements with the Bureau of Consular Affairs before applying.
+Want help choosing a route or planning your search? [Send us a message](/contact/?topic=move). This guide is a general overview; check the current requirements with the Bureau of Consular Affairs before applying.

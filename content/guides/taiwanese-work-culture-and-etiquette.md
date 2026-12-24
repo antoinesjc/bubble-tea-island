@@ -81,4 +81,4 @@ You'll probably be invited to visit a temple, or see colleagues praying before a
 
 Don't try to become someone else. Taiwanese companies hire foreigners for their outside perspective, their languages and their directness, used carefully. The people who do best keep those strengths, and learn when and how to use them.
 
-Starting a job in Taiwan, or managing a Taiwanese team? [Book a free 30-minute consultation](/contact/#book). And if you want to practise in real life, our [events calendar](/events/) and [networking guide](/guides/networking-in-taiwan-where-to-start-and-where-to-go/) are good places to start.
+Starting a job in Taiwan, or managing a Taiwanese team? [Send us a message](/contact/?topic=move). And if you want to practise in real life, our [events calendar](/events/) and [networking guide](/guides/networking-in-taiwan-where-to-start-and-where-to-go/) are good places to start.

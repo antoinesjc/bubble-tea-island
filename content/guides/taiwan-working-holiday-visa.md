@@ -67,4 +67,4 @@ The working holiday visa can't be converted, but a year here is the best prepara
 - **Build a network.** Most good jobs here come through people. Start with our [events calendar](/events/) and [networking guide](/guides/networking-in-taiwan-where-to-start-and-where-to-go/).
 - **Line up your next route** before the year ends: a job offer and work permit, the [Gold Card](/guides/taiwan-employment-gold-card-guide/), study, or the [digital nomad visa](/guides/taiwan-digital-nomad-visa-a-great-way-to-stay-longer-in-taiwan/).
 
-Not sure which route comes next? [Book a free 30-minute consultation](/contact/#book). This guide is a general overview; always check the current rules for your nationality with the Bureau of Consular Affairs or the Taiwan office in your country.
+Not sure which route comes next? [Send us a message](/contact/?topic=move). This guide is a general overview; always check the current rules for your nationality with the Bureau of Consular Affairs or the Taiwan office in your country.

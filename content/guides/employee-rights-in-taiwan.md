@@ -95,4 +95,4 @@ Employers can only fire you without notice or severance in specific cases, like 
 
 Mediation is free, quick and less confrontational than going to court, and most disputes end there.
 
-Need help reading a contract or negotiating an offer? [Book a free 30-minute consultation](/contact/#book). This guide is a general overview, not legal advice; check the current rules with the Ministry of Labor or a lawyer for your specific case.
+Need help reading a contract or negotiating an offer? [Send us a message](/contact/?topic=move). This guide is a general overview, not legal advice; check the current rules with the Ministry of Labor or a lawyer for your specific case.

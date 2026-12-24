@@ -87,4 +87,4 @@ If you hire foreigners, the changes make your life easier too: more graduates qu
 - You still need the right visa or permit for what you do. Freelancing on a work permit tied to an employer remains off limits, unless you're in the new graduate window or hold an open permit.
 - Permanent residency still needs proof that you can support yourself and a clean record.
 
-Planning your move or your next step under the new rules? [Book a free 30-minute consultation](/contact/#book). This guide is a general overview; the authorities are still publishing detailed rules, so check with the National Immigration Agency or the Workforce Development Agency before you apply.
+Planning your move or your next step under the new rules? [Send us a message](/contact/?topic=move). This guide is a general overview; the authorities are still publishing detailed rules, so check with the National Immigration Agency or the Workforce Development Agency before you apply.

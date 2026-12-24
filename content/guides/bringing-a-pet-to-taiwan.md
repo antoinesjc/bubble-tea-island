@@ -64,4 +64,4 @@ Airline rules vary a lot. Depending on the airline, your pet's size and breed, a
 
 !tip Keep a folder with every original document, plus copies, in your hand luggage. You'll need them at the quarantine counter, and losing one there can mean days of delays.
 
-Moving with a pet is one more thing to plan around a relocation. If you want help with the bigger picture, [book a free 30-minute consultation](/contact/#book). This guide is a general overview; the official requirements are set by APHIA and can change, so check them before you start.
+Moving with a pet is one more thing to plan around a relocation. If you want help with the bigger picture, [send us a message](/contact/?topic=move). This guide is a general overview; the official requirements are set by APHIA and can change, so check them before you start.

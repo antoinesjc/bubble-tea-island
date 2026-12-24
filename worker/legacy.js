@@ -125,7 +125,7 @@ export async function renderLegacy(env, slug) {
 const PAGES = {
   "/about-us": "/about/",
   "/contactus": "/contact/",
-  "/tell-me-about-your-situation": "/contact/#book",
+  "/tell-me-about-your-situation": "/contact/?topic=move",
   "/networking-social-events-in-taiwan": "/events/",
   "/relocation-to-taiwan-study-or-work": "/moving-to-taipei/",
   "/taiwan-salary-check": "/jobs/",

@@ -87,4 +87,4 @@ Amounts and calls change every year, so check the Department of Economic Develop
 
 !tip Join a startup community early. Coworking spaces, chambers of commerce and founder meetups are where you'll find accountants, first clients and honest advice about which grants are worth the paperwork. Our [events calendar](/events/) lists many of them.
 
-Thinking about setting up in Taiwan, or expanding a European business here? [Book a free 30-minute consultation](/contact/#book). This guide is a general overview, not legal or tax advice; work with a Taiwanese accountant or lawyer for your set-up.
+Thinking about setting up in Taiwan, or expanding a European business here? [Send us a message](/contact/?topic=move). This guide is a general overview, not legal or tax advice; work with a Taiwanese accountant or lawyer for your set-up.

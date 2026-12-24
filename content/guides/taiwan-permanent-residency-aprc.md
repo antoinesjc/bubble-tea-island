@@ -80,4 +80,4 @@ The old rule that cancelled your APRC if you spent too little time in Taiwan eac
 
 Naturalising as a Taiwanese citizen usually means giving up your original nationality, with limited exceptions for high-level professionals. For most foreigners, the APRC gives almost everything they need, without that trade-off.
 
-Want help working out your timeline or preparing your file? [Book a free 30-minute consultation](/contact/#book). This guide is a general overview; check the current requirements with the National Immigration Agency before applying.
+Want help working out your timeline or preparing your file? [Send us a message](/contact/?topic=move). This guide is a general overview; check the current requirements with the National Immigration Agency before applying.

@@ -87,4 +87,4 @@ The standard rule is **five years of continuous legal residence, with at least 1
 
 Rules change, and individual cases vary. The National Immigration Agency handles ARCs, re-entry permits and APRCs, and Talent Taiwan runs a free bilingual help desk for foreign professionals. This guide is a general overview, not legal advice.
 
-If you want to talk through which route fits your situation, [book a free 30-minute consultation](/contact/#book). For the full move, see our [moving to Taipei plan](/moving-to-taipei/).
+If you're not sure which route fits your situation, [send us a message](/contact/?topic=move). For the full move, see our [moving to Taipei plan](/moving-to-taipei/).

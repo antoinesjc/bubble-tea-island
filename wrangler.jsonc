@@ -15,7 +15,9 @@
     "CANONICAL_HOST": "www.bubbleteaisland.com",
     // Google Analytics: the tag added to every public page, and the property the dashboard reads
     "GA_MEASUREMENT_ID": "G-YWYVWBDC91",
-    "GA_PROPERTY_ID": "318716124"
+    "GA_PROPERTY_ID": "318716124",
+    // Free consultation booking: paused. "yes" turns the booking API back on
+    "BOOKING_OPEN": "no"
   },
   // Contact form messages are stored here (Cloudflare dashboard > D1 > bti-contact)
   "d1_databases": [

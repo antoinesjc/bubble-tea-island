@@ -153,6 +153,10 @@ async function route(request, env) {
       if (request.method !== "POST") return json({ ok: false, error: "Use POST" }, 405);
       return contact(request, env);
     }
+    // Consultation booking is paused (24 Dec 2026). To bring it back, set BOOKING_OPEN to "yes" in wrangler.jsonc
+    // and restore the calendar on the contact page from commit 7f3837e.
+    if (env.BOOKING_OPEN !== "yes" && p === "/api/slots") return json({ live: false });
+    if (env.BOOKING_OPEN !== "yes" && p === "/api/book") return json({ ok: false, error: "Booking is paused. Please send us a message instead." }, 410);
     if (p === "/api/slots") {
       try { return json(await openSlots(env)); } catch (e) { return json({ live: false, error: "Booking is temporarily unavailable." }); }
     }

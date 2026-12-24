@@ -70,4 +70,4 @@ Under the rules amended in 2026, you must submit your tax break application **wi
 
 Our guide to [filing taxes in Taiwan](/guides/filing-taxes-in-taiwan-as-a-foreigner/) covers the rest of the tax return.
 
-Need help with a renewal, or working out whether you qualify for the tax break? [Book a free 30-minute consultation](/contact/#book). This guide is a general overview, not tax advice; check with the National Immigration Agency, the National Taxation Bureau or a tax adviser for your situation.
+Need help with a renewal, or working out whether you qualify for the tax break? [Send us a message](/contact/?topic=move). This guide is a general overview, not tax advice; check with the National Immigration Agency, the National Taxation Bureau or a tax adviser for your situation.
