@@ -20,6 +20,40 @@ async function call(path, body) {
   return j;
 }
 const toast = t => window.toast ? window.toast(t) : alert(t);
+const ZERO = ["jpy", "krw", "vnd", "clp", "pyg", "ugx", "xaf", "xof", "bif", "djf", "gnf", "kmf", "mga", "rwf", "vuv", "xpf"];
+const money = (v, c) => c ? new Intl.NumberFormat("en-GB", { style: "currency", currency: c.toUpperCase(), maximumFractionDigits: ZERO.includes(c) || c === "twd" ? 0 : 2 }).format(ZERO.includes(c) ? v : v / 100) : "–";
+const sum = (list, k, cur) => list.filter(x => x[cur] === list[0][cur]).reduce((n, x) => n + (x[k] || 0), 0);
+function salesPanel() {
+  if (!SALES) return `<div class="card evsales"><span class="muted">Loading ticket sales from Stripe…</span></div>`;
+  if (SALES.configured === false) return `<div class="card evsales"><b>Ticket sales</b><p class="muted">Connect Stripe to see sales here: add a read-only Stripe key to the website (see the steps in our chat). Until then, sales are in your Stripe dashboard.</p></div>`;
+  if (SALES.error) return `<div class="card evsales"><b>Ticket sales</b><p class="muted">Couldn't read Stripe: ${h(SALES.error)}</p></div>`;
+  const ev = SALES.events.filter(e => e.linked);
+  if (!ev.length) return `<div class="card evsales"><b>Ticket sales</b><p class="muted">No event is selling tickets through Stripe yet.</p></div>`;
+  const cur = ev[0].currency, pc = (ev.find(e => e.payout_currency) || {}).payout_currency;
+  const mixed = ev.some(e => e.currency !== cur);
+  const tiles = [["Tickets sold", ev.reduce((n, e) => n + e.tickets, 0)], ["Orders", ev.reduce((n, e) => n + e.orders, 0)],
+    ["Ticket revenue", money(sum(ev, "gross", "currency"), cur)], ["Refunded", money(sum(ev, "refunded", "currency"), cur)],
+    ["Stripe fees", pc ? money(ev.reduce((n, e) => n + e.fees, 0), pc) : "–"], ["Net payout", pc ? money(ev.reduce((n, e) => n + e.net, 0), pc) : "–"]];
+  return `<div class="card evsales"><div class="evsh"><b>Ticket sales, all events</b><span class="muted">From Stripe, ${new Date(SALES.checked_at).toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" })} · <button class="lnk" type="button" data-ev-refresh>Refresh</button></span></div>
+    <div class="evtiles">${tiles.map(([k, v]) => `<div><span>${k}</span><b>${h(String(v))}</b></div>`).join("")}</div>
+    ${mixed ? `<p class="muted">Totals only add up events sold in ${cur.toUpperCase()}.</p>` : ""}
+    <p class="muted small">Net payout is what reaches the bank after Stripe fees, in your payout currency. Refunds don't give back Stripe's fee.</p></div>`;
+}
+function eventSales(e) {
+  if (!SALES || !SALES.events) return "";
+  const s = SALES.events.find(x => x.id === e.id);
+  if (!s) return "";
+  if (!s.linked) return `<span class="evsale warn">Stripe link not found. Check the link in the event.</span>`;
+  const seats = s.limit ? ` · ${s.orders}/${s.limit} orders` : "";
+  return `<span class="evsale"><b>${s.tickets} ticket${s.tickets === 1 ? "" : "s"}</b> · ${money(s.gross, s.currency)}${s.refunded ? " · " + money(s.refunded, s.currency) + " refunded" : ""}${s.payout_currency ? " · net " + money(s.net, s.payout_currency) : ""}${seats}${s.buyers.length ? ` · <button class="lnk" type="button" data-ev-buyers="${e.id}">${openBuyers === e.id ? "Hide" : "See"} buyers</button>` : ""}</span>`;
+}
+function buyersList(e) {
+  const s = SALES && SALES.events && SALES.events.find(x => x.id === e.id);
+  if (!s || openBuyers !== e.id || !s.buyers.length) return "";
+  return `<div class="card evbuyers"><table><thead><tr><th>Name</th><th>Email</th><th>Tickets</th><th>Paid</th><th>Notes</th><th>Date</th></tr></thead><tbody>${s.buyers.map(b => `<tr${b.refunded ? ' class="ref"' : ""}><td>${h(b.name)}</td><td>${h(b.email)}</td><td>${b.qty}</td><td>${money(b.amount, s.currency)}${b.refunded ? "<br><small>" + money(b.refunded, s.currency) + " refunded</small>" : ""}</td><td>${b.fields.map(f => `<small>${h(f[0])}: ${h(f[1])}</small>`).join("<br>")}</td><td>${new Date(b.at * 1000).toLocaleDateString("en-GB", { day: "numeric", month: "short" })}</td></tr>`).join("")}</tbody></table>
+    <button class="btn s" type="button" data-ev-csv="${e.id}">Download list (CSV)</button></div>`;
+}
+async function loadSales() { try { SALES = await call("/admin/api/ticket-sales"); } catch (err) { SALES = { configured: true, error: err.message }; } }
 const fdate = s => new Date(s + "T12:00:00Z").toLocaleDateString("en-GB", { timeZone: "UTC", weekday: "short", day: "numeric", month: "short", year: "numeric" });
 
 // ---- Mailing list: people who asked to hear about future events ----
@@ -56,13 +90,15 @@ function listView() {
     return `<div class="card evrow">
       <div class="evth" style="${e.poster ? `background-image:url('/media/poster/${h(e.poster)}')` : ""}"></div>
       <div><b>${h(e.title)}</b><span>${h(fdate(e.date))}${e.start_time ? " · " + h(e.start_time) : ""}${e.venue ? " · " + h(e.venue) : ""}</span>
+        ${eventSales(e)}
         <span class="evbadges"><i class="${e.status === "published" ? "pub" : "dr"}">${e.status === "published" ? "Published" : "Draft"}</i><i>${reg}</i>${e.sold_out ? "<i class=so>Sold out</i>" : ""}</span></div>
       <div class="acts"><button class="btn g" type="button" data-ev-edit="${e.id}">Edit</button>
         <a class="btn s" style="display:inline-flex;align-items:center;text-decoration:none;color:var(--ink)" href="/our-events/${h(e.slug)}/${e.status === "published" ? "" : "?preview"}" target="_blank" rel="noopener">${e.status === "published" ? "View" : "Preview"}</a></div>
-    </div>`;
+    </div>${buyersList(e)}`;
   };
   return `<div class="evtop"><div><h2>Our events</h2><p>Events you host. Published ones appear on <a href="/our-events/" target="_blank" rel="noopener">/our-events/</a>, at the top of Events in Taipei, and in the header button while tickets are on sale.</p></div>
     <button class="btn g" type="button" data-ev-new>+ New event</button></div>
+    ${salesPanel()}
     ${up.length ? up.map(row).join("") : `<div class="card empty">No upcoming events yet. Click “New event” to add one.</div>`}
     ${past.length ? `<h3 class="evh">Past events</h3>` + past.map(row).join("") : ""}
     <h3 class="evh">Mailing list</h3><div class="card" id="evsubs">${subsView()}</div>`;
@@ -206,6 +242,7 @@ async function upload(file, max = 1600) {
 window.renderEvents = async () => {
   draw();
   if (!EVS) { try { await load(); } catch (err) { q("#app").innerHTML = `<div class="card empty">${h(err.message)}</div>`; return; } draw(); }
+  if (!SALES) { await loadSales(); if (!editing) draw(); }
 };
 
 document.head.insertAdjacentHTML("beforeend", `<style>
@@ -238,6 +275,18 @@ document.head.insertAdjacentHTML("beforeend", `<style>
 .vprev u{display:inline-block;text-decoration:none;border-radius:99px;padding:7px 18px;font:600 14px Poppins,sans-serif;color:#fff}
 </style>`);
 document.addEventListener("click", async ev => {
+  const b = ev.target.closest("[data-ev-buyers],[data-ev-refresh],[data-ev-csv]");
+  if (b) {
+    if (b.dataset.evBuyers) { openBuyers = openBuyers === +b.dataset.evBuyers ? null : +b.dataset.evBuyers; draw(); }
+    else if (b.dataset.evRefresh !== undefined) { SALES = null; draw(); await loadSales(); draw(); }
+    else if (b.dataset.evCsv) {
+      const s = SALES.events.find(x => x.id === +b.dataset.evCsv), cell = v => '"' + String(v ?? "").replace(/"/g, '""') + '"';
+      const keys = [...new Set(s.buyers.flatMap(x => x.fields.map(f => f[0])))];
+      const rows = [["Name", "Email", "Tickets", "Paid", "Refunded", "Date", ...keys], ...s.buyers.map(x => [x.name, x.email, x.qty, money(x.amount, s.currency), x.refunded ? money(x.refunded, s.currency) : "", new Date(x.at * 1000).toISOString().slice(0, 10), ...keys.map(k => (x.fields.find(f => f[0] === k) || [])[1] || "")])];
+      const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([rows.map(r => r.map(cell).join(",")).join("\n")], { type: "text/csv" })); a.download = s.slug + "-buyers.csv"; a.click();
+    }
+    return;
+  }
   const t = ev.target.closest("[data-ev-new],[data-ev-edit],[data-ev-back],[data-ev-del],[data-ev-copy],[data-ev-rmposter],#evdrop");
   if (!t) return;
   if (t.id === "evdrop") { q("#evfile").click(); return; }

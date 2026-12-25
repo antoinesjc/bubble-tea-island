@@ -7,6 +7,7 @@ import { accept, cancel, config, decline, openSlots, requestBooking } from "./bo
 import { eventCover } from "./covers.js";
 import { websiteStats } from "./stats.js";
 import { emptyBox, listMessages, messageAction, replyToMessage, spamSenders } from "./messages.js";
+import { ticketSales } from "./sales.js";
 import { listHosted, saveHosted, deleteHosted, savePoster, hostedApi, hostedList, hostedPage, servePoster } from "./hosted.js";
 import { listVibes, saveVibe, deleteVibe } from "./vibes.js";
 import { listSubscribers, removeSubscriber } from "./subscribers.js";
@@ -70,6 +71,9 @@ async function admin(request, env, url) {
       return json(results);
     }
     if (p === "/admin/api/hosted") return json(await listHosted(env));
+    if (p === "/admin/api/ticket-sales") {
+      try { return json(await ticketSales(env)); } catch (e) { return json({ configured: true, error: e.message }); }
+    }
     if (p === "/admin/api/subscribers") return json(await listSubscribers(env));
     if (p === "/admin/api/vibes") return json(await listVibes(env));
     if (p === "/admin/api/reservations") return json(await listReservations(env, url.searchParams.get("event")));
