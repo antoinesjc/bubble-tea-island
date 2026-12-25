@@ -4,7 +4,7 @@ const SITE = "https://www.bubbleteaisland.com";
 const q = s => document.querySelector(s);
 const h = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const today = new Date(Date.now() + 8 * 3600e3).toISOString().slice(0, 10);
-let EVS = null, editing = null, busy = false, VIBES = [], vedit = null, SUBS = null;
+let EVS = null, editing = null, busy = false, VIBES = [], vedit = null, SUBS = null, SALES = null, openBuyers = null;
 
 const REG = [
   ["stripe", "Sell tickets with Stripe", "Paste the Stripe Payment Link for this event."],
