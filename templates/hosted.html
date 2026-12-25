@@ -115,3 +115,11 @@
 @media(prefers-reduced-motion:reduce){.vf{animation:none;transform:translateY(var(--y))}.vf>*,.vl{animation:none}}
 </style>
 {{BODY}}
+<script>
+// Count visits and ticket-button clicks for our events (no cookies, see /privacy/)
+(()=>{const hit=(slug,kind)=>{try{navigator.sendBeacon("/api/ev-hit",new Blob([JSON.stringify({slug,kind,ref:document.referrer})],{type:"application/json"}))}catch(e){}};
+const m=location.pathname.match(/^\/our-events\/([a-z0-9-]+)\/$/);
+if(m&&!location.search.includes("preview"))hit(m[1],"view");
+document.addEventListener("click",e=>{const a=e.target.closest("a[data-ev]");if(a)hit(a.dataset.ev,"checkout")},true);
+document.addEventListener("submit",e=>{if(e.target.id==="reserve"&&e.target.dataset.slug)hit(e.target.dataset.slug,"reserve")},true);})();
+</script>

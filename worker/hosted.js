@@ -113,8 +113,8 @@ function cta(e, past, big) {
   const cls = "pill" + (big ? " big" : "");
   if (past) return `<span class="${cls} off">This event has ended</span>`;
   if (e.sold_out) return `<span class="${cls} off">Sold out</span>`;
-  if (e.reg_type === "stripe") return `<a class="${cls}" href="${esc(e.reg_url)}"${e.popup ? ` data-buy="${esc(e.slug)}"` : ""}>${esc(e.reg_label || "Get tickets")}</a>`;
-  if (e.reg_type === "external") return `<a class="${cls}" href="${esc(e.reg_url)}" target="_blank" rel="noopener">${esc(e.reg_label || "Register")}</a>`;
+  if (e.reg_type === "stripe") return `<a class="${cls}" href="${esc(e.reg_url)}" data-ev="${esc(e.slug)}"${e.popup ? ` data-buy="${esc(e.slug)}"` : ""}>${esc(e.reg_label || "Get tickets")}</a>`;
+  if (e.reg_type === "external") return `<a class="${cls}" href="${esc(e.reg_url)}" data-ev="${esc(e.slug)}" target="_blank" rel="noopener">${esc(e.reg_label || "Register")}</a>`;
   if (e.reg_type === "free") return `<span class="freenote">${esc(e.reg_label || "Free entry, no registration needed")}</span>`;
   return `<span class="${cls} off">${esc(e.reg_label || "Tickets coming soon")}</span>`;
 }

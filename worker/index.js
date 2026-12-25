@@ -8,6 +8,7 @@ import { eventCover } from "./covers.js";
 import { websiteStats } from "./stats.js";
 import { emptyBox, listMessages, messageAction, replyToMessage, spamSenders } from "./messages.js";
 import { ticketSales } from "./sales.js";
+import { recordHit, eventStats } from "./evstats.js";
 import { listHosted, saveHosted, deleteHosted, savePoster, hostedApi, hostedList, hostedPage, servePoster } from "./hosted.js";
 import { listVibes, saveVibe, deleteVibe } from "./vibes.js";
 import { listSubscribers, removeSubscriber } from "./subscribers.js";
@@ -71,6 +72,7 @@ async function admin(request, env, url) {
       return json(results);
     }
     if (p === "/admin/api/hosted") return json(await listHosted(env));
+    if (p === "/admin/api/event-stats") return json(await eventStats(env));
     if (p === "/admin/api/ticket-sales") {
       try { return json(await ticketSales(env)); } catch (e) { return json({ configured: true, error: e.message }); }
     }
@@ -176,6 +178,10 @@ async function route(request, env) {
       const d = await request.json().catch(() => ({}));
       try { const r = await requestBooking(env, d, url.origin); return json(r, r.ok ? 200 : 400); }
       catch (e) { return json({ ok: false, error: "Booking failed. Please try again or use the message form." }, 500); }
+    }
+    if (p === "/api/ev-hit" && request.method === "POST") {
+      try { await recordHit(env, request, await request.json()); } catch (e) {}
+      return new Response(null, { status: 204 });
     }
     if (p === "/api/checkout" && request.method === "POST") {
       const d = await request.json().catch(() => ({}));
