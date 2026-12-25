@@ -98,3 +98,10 @@ footer summary::-webkit-details-marker{display:none}
 55%{transform:translateY(-5px) scale(.96,1.06)}
 }
 @media(prefers-reduced-motion:reduce){.ntag.dance{animation:none}}
+
+/* newsletter sign-up forms */
+.hp{position:absolute!important;left:-9999px!important;width:1px;height:1px;opacity:0}
+.nlform{display:flex;gap:10px;flex-wrap:wrap;max-width:560px}
+.nlform input[type=email]{flex:1 1 240px;min-height:52px;border:1px solid #d9d2c9;border-radius:999px;padding:0 20px;font:400 16px Roboto,sans-serif;background:#fff}
+.nlform input[type=email]:focus{outline:2px solid var(--green);outline-offset:1px}
+.nlmsg{flex-basis:100%;margin:4px 0 0;min-height:20px;font:500 15px Poppins,sans-serif;color:var(--green)}

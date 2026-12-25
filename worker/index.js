@@ -8,6 +8,8 @@ import { eventCover } from "./covers.js";
 import { websiteStats } from "./stats.js";
 import { emptyBox, listMessages, messageAction, replyToMessage, spamSenders } from "./messages.js";
 import { ticketSales } from "./sales.js";
+import { subscribe, confirmPage, unsubscribePage, trackOpen, trackClick, nlOverview, nlSubscribers, nlSubscriberSave, nlImport, nlSettingsSave,
+  campaignGet, campaignSave, campaignDelete, campaignPreview, campaignTest, campaignSend, campaignStats, briefApi, briefList, briefPage } from "./newsletter.js";
 import { recordHit, eventStats } from "./evstats.js";
 import { listHosted, saveHosted, deleteHosted, savePoster, hostedApi, hostedList, hostedPage, servePoster } from "./hosted.js";
 import { listVibes, saveVibe, deleteVibe } from "./vibes.js";
@@ -73,6 +75,21 @@ async function admin(request, env, url) {
     }
     if (p === "/admin/api/hosted") return json(await listHosted(env));
     if (p === "/admin/api/event-stats") return json(await eventStats(env));
+    if (p === "/admin/api/nl") return json(await nlOverview(env));
+    if (p === "/admin/api/nl/subscribers") return json(await nlSubscribers(env));
+    if (p === "/admin/api/nl/campaign") return json(await campaignGet(env, url.searchParams.get("id")));
+    if (p === "/admin/api/nl/campaign-stats") return json(await campaignStats(env, url.searchParams.get("id")));
+    if (p.startsWith("/admin/api/nl/") && request.method === "POST") {
+      try {
+        const d = await request.json(), a = p.slice(14);
+        const fn = { "subscriber-save": nlSubscriberSave, import: nlImport, settings: nlSettingsSave, "campaign-save": campaignSave, "campaign-preview": campaignPreview,
+          "campaign-test": campaignTest }[a];
+        if (fn) return json({ ok: true, ...(await fn(env, d)) });
+        if (a === "campaign-delete") return json(await campaignDelete(env, d.id));
+        if (a === "campaign-send") return json({ ok: true, ...(await campaignSend(env, d.id)) });
+        if (a === "subscriber-remove") { await env.DB.prepare("UPDATE subscribers SET brief=0, events=0, removed=1, pending='', removed_at=datetime('now') WHERE id=?").bind(+d.id).run(); return json({ ok: true }); }
+      } catch (e) { return json({ ok: false, error: e.message }); }
+    }
     if (p === "/admin/api/ticket-sales") {
       try { return json(await ticketSales(env)); } catch (e) { return json({ configured: true, error: e.message }); }
     }
@@ -120,8 +137,8 @@ async function admin(request, env, url) {
       const page = await env.ASSETS.fetch(new Request(origin + "/admin/", { headers: request.headers }));
       return new Response(page.body, { status: page.status, headers: { "content-type": "text/html; charset=utf-8", "cache-control": "no-store" } });
     }
-    if (p === "/admin/events.js") {
-      const js = await env.ASSETS.fetch(new Request(origin + "/admin/events.js"));
+    if (p === "/admin/events.js" || p === "/admin/newsletter.js") {
+      const js = await env.ASSETS.fetch(new Request(origin + p));
       return new Response(js.body, { status: js.status, headers: { "content-type": "text/javascript; charset=utf-8", "cache-control": "no-store" } });
     }
     return json({ ok: false, error: "Not found" }, 404);
@@ -179,6 +196,18 @@ async function route(request, env) {
       try { const r = await requestBooking(env, d, url.origin); return json(r, r.ok ? 200 : 400); }
       catch (e) { return json({ ok: false, error: "Booking failed. Please try again or use the message form." }, 500); }
     }
+    if (p === "/api/subscribe" && request.method === "POST") {
+      try { const r = await subscribe(env, await request.json(), request); return json(r, r.ok ? 200 : 400); }
+      catch (e) { console.log("subscribe failed", e.message); return json({ ok: false, error: "Something went wrong. Please try again in a minute." }, 500); }
+    }
+    if (p === "/newsletter/confirm") return confirmPage(env, url);
+    if (p === "/newsletter/unsubscribe") return unsubscribePage(env, request, url);
+    { const m = p.match(/^\/n\/o\/(\d+)\.gif$/); if (m) return trackOpen(env, m[1], url); }
+    { const m = p.match(/^\/n\/c\/(\d+)$/); if (m) return trackClick(env, m[1], url); }
+    if (p === "/api/brief") return briefApi(env);
+    if (p === "/brief") return Response.redirect(url.origin + "/brief/", 301);
+    if (p === "/brief/") return briefList(env);
+    { const m = p.match(/^\/brief\/([a-z0-9-]+)\/?$/); if (m) { if (!p.endsWith("/")) return Response.redirect(url.origin + p + "/", 301); const r = await briefPage(env, m[1]); if (r) return r; } }
     if (p === "/api/ev-hit" && request.method === "POST") {
       try { await recordHit(env, request, await request.json()); } catch (e) {}
       return new Response(null, { status: 204 });

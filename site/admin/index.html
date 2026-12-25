@@ -148,6 +148,22 @@ main{padding:22px 0 80px}
 .evrow b{display:block;font:600 17px Poppins,sans-serif}.evrow span{display:block;font-size:14px;color:#666}
 .evbadges{display:flex!important;gap:6px;flex-wrap:wrap;margin-top:6px}.evbadges i{font:500 12px Poppins,sans-serif;font-style:normal;background:#f3eee8;border-radius:999px;padding:3px 10px;color:#555}
 .evbadges i.pub{background:#e2efe6;color:var(--green)}.evbadges i.dr{background:#fff1e2;color:#9a5b1d}.evbadges i.so{background:#f6dcdc;color:#9b2c2c}
+.nltiles{grid-template-columns:repeat(4,minmax(0,1fr))}
+.nlwarn{background:#fff1e2;color:#7a4a17;margin-bottom:14px}
+.nltabs{display:flex;gap:6px;margin:18px 0 6px;border-bottom:1px solid #ece6df}.nltabs button{background:none;border:0;padding:10px 14px;font:500 15px Poppins,sans-serif;color:#777;cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-1px}.nltabs button[aria-current=true]{color:var(--ink);border-color:var(--green)}
+.nlrow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:center}.nlrow b{font:600 16px Poppins,sans-serif}.nlrow span{display:block;font-size:14px;margin-top:3px}.nlrow .warn{display:inline;color:#9b2c2c}
+.nled{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;align-items:start}
+.nlform2{display:flex;flex-direction:column;gap:14px}.evf select{border:1px solid #ddd5cc;border-radius:10px;padding:10px 12px;font:400 15px Roboto,sans-serif;background:#fff}
+#nl_body{font:15px/1.6 ui-monospace,SFMono-Regular,Menlo,monospace;min-height:420px;border:1px solid #ddd5cc;border-radius:10px;padding:12px;resize:vertical}
+.nltools{display:flex;flex-wrap:wrap;gap:6px}.nltools button{background:#f6f3ee;border:1px solid #ece6df;border-radius:8px;padding:6px 10px;font:500 13px Poppins,sans-serif;cursor:pointer}.nltools button:hover{border-color:var(--green)}.nltools .nlev{background:#e2efe6;color:var(--green);border-color:#c9e4d0}
+.nltest{display:inline-flex;gap:6px}.nltest input{border:1px solid #ddd5cc;border-radius:10px;padding:8px 10px;font:14px Roboto,sans-serif;width:190px}
+.nlprev{position:sticky;top:16px;background:#fff;border-radius:16px;box-shadow:0 0 0 1px #ece6df;overflow:hidden}.nlprevh{padding:10px 16px;border-bottom:1px solid #ece6df;display:flex;gap:10px;align-items:baseline}.nlprev iframe{width:100%;height:calc(100vh - 120px);min-height:560px;border:0;background:#f6f3ee}
+.nlsubtop{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:10px}.nlfilters{display:flex;gap:6px;flex-wrap:wrap}.nlfilters button{background:#f6f3ee;border:1px solid #ece6df;border-radius:999px;padding:6px 12px;font:500 13px Poppins,sans-serif;cursor:pointer}.nlfilters button[aria-pressed=true]{background:#e2efe6;border-color:var(--green);color:var(--green)}.nlfilters span{color:#888}
+#nl_search{border:1px solid #ddd5cc;border-radius:999px;padding:8px 14px;font:14px Roboto,sans-serif;min-width:220px}
+.nlsubs .evbuyers{max-height:560px;overflow:auto;margin:0}.nladd{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.nladd input:not([type=checkbox]){border:1px solid #ddd5cc;border-radius:10px;padding:9px 12px;font:14px Roboto,sans-serif}
+.card+.card{margin-top:14px}
+@media(max-width:1100px){.nled{grid-template-columns:1fr}.nlprev{position:static}.nlprev iframe{height:640px}}
+@media(max-width:600px){.nltiles{grid-template-columns:1fr 1fr}.nlrow{grid-template-columns:1fr}}
 .evsales{margin-bottom:14px}.evsh{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}.evsh b{font:600 17px Poppins,sans-serif}
 .evtiles{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;margin:14px 0 6px}.evtiles div{background:#faf7f3;border-radius:12px;padding:12px 14px}
 .evtiles span{display:block;font-size:13px;color:#777}.evtiles b{display:block;font:600 20px Poppins,sans-serif;margin-top:2px}
@@ -188,6 +204,7 @@ main{padding:22px 0 80px}
     <button type="button" data-section="bookings" aria-current="true">Bookings</button>
     <button type="button" data-section="stats" aria-current="false">Website stats</button>
     <button type="button" data-section="events" aria-current="false">Our events</button>
+    <button type="button" data-section="newsletter" aria-current="false">Newsletter</button>
   </nav>
   <div class="tabs" id="subtabs" role="tablist">
     <button type="button" data-tab="requests" aria-pressed="true">Requests<span class="n" id="npend">0</span></button>
@@ -203,7 +220,7 @@ main{padding:22px 0 80px}
 <script>
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-let S=null, tab=(location.hash==="#messages"?"messages":"requests"), mbox="inbox", openMsg=null, replying=false, section=(location.hash==="#stats"?"stats":location.hash==="#events"?"events":"bookings"), statDays=28, ST=null;
+let S=null, tab=(location.hash==="#messages"?"messages":"requests"), mbox="inbox", openMsg=null, replying=false, section=(location.hash==="#stats"?"stats":location.hash==="#events"?"events":location.hash==="#newsletter"?"newsletter":"bookings"), statDays=28, ST=null;
 const DAYS=["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
 const EVENTS_CAL="2651694a5e293f57447e57f35500e8fbdd09bcbf3fa93510d223e63c0d799bd9@group.calendar.google.com";
 function toast(t){const e=$("#toast");e.textContent=t;e.style.display="block";clearTimeout(e._t);e._t=setTimeout(()=>e.style.display="none",3500)}
@@ -227,6 +244,7 @@ function render(){
   $("#subtabs").style.display=section==="bookings"?"":"none";
   if(section==="stats"){renderStats();return}
   if(section==="events"){renderEvents();return}
+  if(section==="newsletter"){renderNewsletter();return}
   document.querySelectorAll("[data-tab]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.tab===tab));
   {const a=document.querySelector(`[data-tab="${tab}"]`),bar=$("#subtabs");if(a&&bar.scrollWidth>bar.clientWidth)bar.scrollLeft=a.offsetLeft-bar.offsetLeft-16}
   const pend=S.bookings.filter(b=>b.status==="pending"), up=S.bookings.filter(b=>b.status==="accepted"&&b.end_utc>S.now);
@@ -406,7 +424,7 @@ document.addEventListener("click",async e=>{
   if(t.dataset.send){const id=+t.dataset.send,body=$("#rtext").value;if(body.trim().length<2)return toast("Write a reply first.");
     t.disabled=true;t.textContent="Sending…";try{await api("/admin/api/reply",{id,body});replying=false;toast("Reply sent.");await load()}catch(err){toast(err.message);t.disabled=false;t.textContent="Send reply"}return}
   if(t.dataset.empty){if(!confirm(`Delete everything in ${t.dataset.empty} for good? This can't be undone.`))return;t.disabled=true;try{await api("/admin/api/empty",{box:t.dataset.empty});toast("Emptied.");await load()}catch(err){toast(err.message);t.disabled=false}return}
-  if(t.dataset.section){section=t.dataset.section;history.replaceState(null,"",section==="stats"?"#stats":section==="events"?"#events":location.pathname+location.search);if(section==="stats"&&!ST)loadStats();else render();return}
+  if(t.dataset.section){section=t.dataset.section;history.replaceState(null,"",section==="stats"?"#stats":section==="events"?"#events":section==="newsletter"?"#newsletter":location.pathname+location.search);if(section==="stats"&&!ST)loadStats();else render();return}
   if(t.dataset.days){statDays=+t.dataset.days;loadStats();return}
   const run=async(fn,msg)=>{t.disabled=true;try{await fn();toast(msg);await load()}catch(err){toast(err.message);t.disabled=false}};
   if(t.dataset.accept) return run(()=>api("/admin/api/accept",{id:t.dataset.accept}),"Accepted. The invite with the Meet link is on its way.");
@@ -429,5 +447,6 @@ if(q==="connected"){setTimeout(()=>toast("Google connected."),300);history.repla
 load().then(()=>{if(section==="stats")loadStats()}).catch(e=>$("#app").innerHTML=`<div class="card empty">${esc(e.message)}</div>`);
 </script>
 <script src="/admin/events.js"></script>
+<script src="/admin/newsletter.js"></script>
 </body>
 </html>

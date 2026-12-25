@@ -25,6 +25,11 @@ mb.addEventListener('click',()=>{const o=navw.classList.toggle('open');mb.setAtt
 navw.querySelectorAll('nav a').forEach(a=>{if(a.dataset.k===document.body.dataset.page)a.setAttribute('aria-current','page');a.addEventListener('click',()=>{navw.classList.remove('open');mb.setAttribute('aria-expanded','false')})});
 }
 {
+// Newsletter sign-up forms (any form with data-subscribe): double opt-in, confirmation email sent from our own site
+document.querySelectorAll('form[data-subscribe]').forEach(f=>f.addEventListener('submit',async e=>{e.preventDefault();const b=f.querySelector('button'),m=f.querySelector('.nlmsg');const d=Object.fromEntries(new FormData(f));b.disabled=true;
+try{const r=await fetch('/api/subscribe',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(d)});const j=await r.json();
+if(m)m.textContent=j.ok?(j.already?"You're already subscribed. Thanks!":'Almost done: check your inbox and click the link to confirm.'):(j.error||'Something went wrong.');if(j.ok&&!j.already)f.reset();if(j.ok&&window.gtag)gtag('event','generate_lead',{form:'newsletter'})}
+catch(x){if(m)m.textContent='Something went wrong. Please try again.'}b.disabled=false}));
 // While one of our own events is coming up, the bubble tea in the menu dances;
 // while one is selling tickets, the header button points to it
 const b=document.querySelector('.nav .bar>.pill'),tea=document.querySelector('.nav .ntag');
