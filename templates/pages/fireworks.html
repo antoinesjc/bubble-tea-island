@@ -18,7 +18,7 @@ key: events
 .fw-mapwrap{position:sticky;top:0;height:100vh;max-height:900px;isolation:isolate;z-index:0}
 #fwmap{position:absolute;inset:0;background:#f4eee2}
 #fwmap .leaflet-top{top:96px}
-#fwmap .leaflet-tile-pane{filter:sepia(.32) saturate(.85) brightness(1.02) contrast(.95)}
+#fwmap .leaflet-tile-pane{filter:saturate(.35) sepia(.28) brightness(1.06) contrast(.92)}
 .fw-side{padding:24px 24px 40px;background:#fbf8f2;border-left:1px solid #e6dccb}
 .fw-side h2{font-size:24px}
 .fw-side .sub{font-weight:400;font-size:15px;color:#5c5c5c;margin:6px 0 14px}
@@ -179,7 +179,7 @@ const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",
 const km=d=>d<1?Math.round(d*1000/50)*50+" m":d.toFixed(1)+" km";
 
 const map=L.map('fwmap',{zoomControl:true,scrollWheelZoom:false,attributionControl:true}).setView([25.050,121.566],13);
-L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager_nolabels/{z}/{x}/{y}{r}.png',{subdomains:'abcd',maxZoom:18,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/attributions">CARTO</a>'}).addTo(map);
+L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'}).addTo(map);
 map.on('focus',()=>map.scrollWheelZoom.enable());map.on('blur',()=>map.scrollWheelZoom.disable());
 const tower='<svg width="20" height="30" viewBox="0 0 20 30" fill="#fff" aria-hidden="true"><rect x="9.3" y="0" width="1.4" height="4"/><path d="M7 4h6l-.6 3H7.6z"/><path d="M5.5 7h9l-1 4h-7zM5.5 11.4h9l-1 4h-7zM5.5 15.8h9l-1 4h-7zM5.5 20.2h9l-1 4h-7z"/><path d="M4 24.6h12V30H4z"/></svg>';
 L.marker(T101,{icon:L.divIcon({className:'',html:'<div class="fw-101">'+tower+'</div>',iconSize:[46,46],iconAnchor:[23,23]}),keyboard:false,zIndexOffset:1000})
