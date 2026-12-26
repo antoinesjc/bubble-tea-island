@@ -125,6 +125,8 @@ Promise.all([
 ]).then(([ours,feat])=>{
   const box=document.getElementById('lk-ev'),out=[];
   ours.forEach(e=>out.push(row({url:e.url,title:e.title,hot:e.on_sale,img:e.poster||'/img/icon-192.png',sub:day(e.date)+(e.start?", "+e.start:"")+(e.venue?" · "+e.venue:"")})));
+  // Fireworks map: shown until the morning of 1 January 2027 (Taipei time), then it hides itself
+  if(Date.now()<Date.UTC(2026,11,31,22,0,0)){const f=row({url:'/taipei-101-fireworks/',title:'Where to watch the 101 fireworks',img:'/img/links/fireworks.svg',sub:'Map of 19 spots for New Year\'s Eve, with MRT and tips'});out.push(f)}
   const seen=new Set(ours.map(e=>e.title.toLowerCase()));
   feat.filter(e=>!seen.has(e.title.toLowerCase())).slice(0,8).forEach(e=>{const ph='/img/photos/'+(PH[e.cat]||'taipei-skyline')+'-sm.webp';
     out.push(row({url:/^https?:/.test(e.link)?e.link:'/events/',title:e.title,img:/^https?:/.test(e.link)?'/api/event-cover?u='+encodeURIComponent(e.link):ph,fallback:ph,sub:day(e.date)+(e.start?", "+e.start:"")+(e.venue?" · "+e.venue:"")}))});
