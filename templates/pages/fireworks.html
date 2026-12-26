@@ -1,0 +1,228 @@
+title: Where to watch the Taipei 101 fireworks, New Year's Eve 2027 · Bubble Tea Island
+desc: An interactive map of 19 spots to watch the Taipei 101 New Year fireworks: up close, from the hills and along the river, with crowds, wind, MRT and how to get home.
+key: events
+---
+<link rel="stylesheet" href="/assets/vendor/leaflet/leaflet.css">
+<style>
+.fw-hero{background:#f7f1e6;padding:56px 0 34px}
+.fw-hero h1{font-size:clamp(34px,5vw,56px);line-height:1.08;max-width:14em}
+.fw-hero h1 span{color:var(--green)}
+.fw-hero p.lead{max-width:40em;margin:16px 0 0;font-weight:400;font-size:18px}
+.fw-facts{display:flex;flex-wrap:wrap;gap:10px 28px;margin-top:26px;font-weight:400}
+.fw-facts div{min-width:120px}
+.fw-facts b{display:block;font:700 24px/1.2 Poppins,sans-serif;color:var(--ink)}
+.fw-facts span{font-size:14px;color:#5c5c5c}
+#fw-count b{font-variant-numeric:tabular-nums}
+
+.fw-app{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:0;border-top:1px solid #e6dccb;background:#f7f1e6}
+.fw-mapwrap{position:sticky;top:0;height:100vh;max-height:900px}
+#fwmap{position:absolute;inset:0;background:#f4eee2}
+#fwmap .leaflet-top{top:96px}
+#fwmap .leaflet-tile-pane{filter:sepia(.32) saturate(.85) brightness(1.02) contrast(.95)}
+.fw-side{padding:24px 24px 40px;background:#fbf8f2;border-left:1px solid #e6dccb}
+.fw-side h2{font-size:24px}
+.fw-side .sub{font-weight:400;font-size:15px;color:#5c5c5c;margin:6px 0 14px}
+.fw-chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.fw-chips button{border:1px solid #d8ccb8;background:#fff;border-radius:999px;padding:7px 14px;font:500 14px Poppins,sans-serif;cursor:pointer;color:var(--ink)}
+.fw-chips button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.fw-chips button:focus-visible,.fw-card:focus-visible{outline:2px solid var(--green);outline-offset:2px}
+.fw-sort{font-size:14px;font-weight:400;color:#5c5c5c;margin:0 0 12px}
+.fw-sort select{font:500 14px Poppins,sans-serif;border:1px solid #d8ccb8;border-radius:8px;padding:4px 8px;background:#fff}
+.fw-card{display:block;width:100%;text-align:left;background:#fff;border:1px solid #e9e1d3;border-radius:12px;padding:14px 16px;margin-bottom:10px;cursor:pointer;font:inherit;color:inherit}
+.fw-card:hover{border-color:#cdbfa8}
+.fw-card.on{border-color:var(--green);box-shadow:0 0 0 1px var(--green)}
+.fw-card .t{display:flex;gap:10px;align-items:baseline;justify-content:space-between}
+.fw-card b{font:600 17px/1.3 Poppins,sans-serif}
+.fw-card .zh{font-size:14px;color:#6b6b6b;font-weight:400;margin-left:6px}
+.fw-card .km{font:500 13px Poppins,sans-serif;color:#6b6b6b;white-space:nowrap}
+.fw-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.fw-tags span{font:500 12px Poppins,sans-serif;border-radius:999px;padding:3px 9px;background:#f2ede4;color:#4d4d4d}
+.fw-tags .k-close{background:#e3efe6;color:#2f5a3a}.fw-tags .k-hill{background:#efe6dc;color:#6b5440}.fw-tags .k-river{background:#e2edf6;color:#2d5b80}.fw-tags .k-paid{background:#f6e6d3;color:#7a4b1e}
+.fw-tags .c3{background:#fbe1dc;color:#9a2d1f}.fw-tags .c2{background:#fdf0d5;color:#7a5410}.fw-tags .c1{background:#e3efe6;color:#2f5a3a}
+.fw-tags .wind{background:#fff;border:1px solid #cfe0d3;color:#2f5a3a}
+.fw-more{display:none;margin-top:10px;font-weight:400;font-size:15px;line-height:1.55}
+.fw-card.on .fw-more{display:block}
+.fw-more dl{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;margin:8px 0 0}
+.fw-more dt{font:600 13px Poppins,sans-serif;color:#6b6b6b;padding-top:2px}
+.fw-more dd{margin:0}
+.fw-more a{font-weight:500}
+
+/* map markers */
+.fw-pin{width:18px;height:18px;border-radius:50%;border:3px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.25)}
+.fw-pin.k-close{background:var(--green)}.fw-pin.k-hill{background:#8a6a4a}.fw-pin.k-river{background:#3f7bab}.fw-pin.k-paid{background:#c27a2c}
+.fw-pin.on{transform:scale(1.35);box-shadow:0 0 0 4px rgba(65,117,78,.35)}
+.fw-101{width:46px;height:46px;border-radius:50%;background:#212529;display:grid;place-items:center;box-shadow:0 2px 8px rgba(0,0,0,.3)}
+.leaflet-tooltip.fw-lab{background:transparent;border:0;box-shadow:none;padding:0 0 0 4px;font:600 14px/1.2 Poppins,sans-serif;color:#212529;text-shadow:0 0 3px #f7f1e6,0 0 3px #f7f1e6,0 0 6px #f7f1e6}
+.leaflet-tooltip.fw-lab small{display:block;font:400 12px Roboto,sans-serif;color:#555}
+.leaflet-tooltip.fw-lab::before{display:none}
+.leaflet-tooltip.fw-lab.big{font-size:18px}
+.fw-legend{position:absolute;left:12px;bottom:24px;z-index:500;background:rgba(255,255,255,.94);border-radius:10px;padding:8px 12px;font:500 13px Poppins,sans-serif;display:flex;gap:12px;flex-wrap:wrap;max-width:calc(100% - 24px)}
+.fw-legend i{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:5px;vertical-align:-1px}
+
+.fw-sec{padding:64px 0}
+.fw-sec h2{margin-bottom:20px}
+.fw-time{list-style:none;margin:0;padding:0;max-width:760px}
+.fw-time li{display:grid;grid-template-columns:120px 1fr;gap:16px;padding:14px 0;border-top:1px solid #e9e1d3;font-weight:400}
+.fw-time li b{font:700 18px Poppins,sans-serif}
+.fw-time li.star b{color:var(--green)}
+.fw-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.fw-box{background:#fff;border:1px solid #e9e1d3;border-radius:14px;padding:22px}
+.fw-box h3{font-size:19px;margin-bottom:8px}
+.fw-box p,.fw-box li{font-weight:400;font-size:16px}
+.fw-box ul{margin:0;padding-left:18px}
+.fw-src{font-size:14px;color:#6b6b6b;font-weight:400;max-width:60em}
+@media(max-width:900px){
+  .fw-app{grid-template-columns:1fr}
+  .fw-mapwrap{position:relative;height:62vh;min-height:380px;top:auto}
+  .fw-side{border-left:0;border-top:1px solid #e6dccb;padding:20px 16px 32px}
+  .fw-grid{grid-template-columns:1fr}
+  .fw-time li{grid-template-columns:84px 1fr}
+}
+</style>
+
+<section class="fw-hero">
+  <div class="wrap">
+    <h1>Where to watch the Taipei 101 fireworks, <span>New Year's Eve 2027</span></h1>
+    <p class="lead">Six minutes of fireworks fired from the tower itself at midnight. Here are 19 places to see them, from right under the tower to quiet hilltops and riverbanks, with how crowded each gets, which side the smoke usually drifts to, and how to get home.</p>
+    <div class="fw-facts">
+      <div id="fw-count"><b>–</b><span>until midnight in Taipei</span></div>
+      <div><b>00:00</b><span>Fri 1 Jan 2027</span></div>
+      <div><b>360 s</b><span>in five chapters</span></div>
+      <div><b>Free</b><span>from any street, park or hill</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="fw-app" aria-label="Map of viewing spots">
+  <div class="fw-mapwrap">
+    <div id="fwmap" role="application" aria-label="Map of Taipei with fireworks viewing spots"></div>
+    <div class="fw-legend" aria-hidden="true"><span><i style="background:var(--green)"></i>Up close</span><span><i style="background:#8a6a4a"></i>Hills</span><span><i style="background:#3f7bab"></i>Riverside</span><span><i style="background:#c27a2c"></i>Paid</span></div>
+  </div>
+  <div class="fw-side">
+    <h2>Pick your spot</h2>
+    <p class="sub">Tap a place on the map or in the list for directions and tips.</p>
+    <div class="fw-chips" role="group" aria-label="Filter spots" id="fw-chips">
+      <button type="button" data-f="all" aria-pressed="true">All</button>
+      <button type="button" data-f="close" aria-pressed="false">Up close</button>
+      <button type="button" data-f="hill" aria-pressed="false">Hills</button>
+      <button type="button" data-f="river" aria-pressed="false">Riverside</button>
+      <button type="button" data-f="quiet" aria-pressed="false">Fewer crowds</button>
+      <button type="button" data-f="easy" aria-pressed="false">No climbing</button>
+    </div>
+    <p class="fw-sort"><label>Sort by <select id="fw-sort"><option value="dist">distance from Taipei 101</option><option value="crowd">fewest crowds first</option></select></label></p>
+    <div id="fw-list"></div>
+  </div>
+</section>
+
+<section class="fw-sec">
+  <div class="wrap">
+    <h2>The night, hour by hour</h2>
+    <ol class="fw-time">
+      <li><b>All day</b><span>The MRT runs non-stop for 42 hours, from the morning of 31 December until the end of service on 1 January.</span></li>
+      <li><b>17:00</b><span>Trains get more frequent: about every 2 to 3 minutes on the blue line and every 3 minutes on the red line. Roadside parking in Xinyi is banned and the first YouBike stations close.</span></li>
+      <li><b>19:00</b><span>The free concert starts on City Hall Plaza, with A-Lin, YENA, Crowd Lu, 5566 and more. Car traffic in Xinyi is cut back in stages from now on.</span></li>
+      <li><b>20:27</b><span>Want a second show? New Taipei's 13-minute river fireworks go off in Tamsui, early enough to come back to the city for midnight.</span></li>
+      <li><b>22:00</b><span>Cars are banned from the whole Xinyi area until 03:00.</span></li>
+      <li class="star"><b>00:00</b><span>Countdown, then six minutes of fireworks from Taipei 101.</span></li>
+      <li><b>00:00–06:00</b><span>Free rides home from Nanjing Sanmin and Taipei Arena stations on the green line, whatever ticket you use. Shuttle buses run from Xinyi until about 01:30.</span></li>
+      <li><b>01:00–05:00</b><span>The after-party at Sun Yat-sen Memorial Hall: free entry with registration, plus food trucks.</span></li>
+    </ol>
+  </div>
+</section>
+
+<section class="fw-sec" style="background:#f7f1e6">
+  <div class="wrap">
+    <h2>Good to know</h2>
+    <div class="fw-grid">
+      <div class="fw-box"><h3>Watch from upwind</h3><p>In winter the wind usually blows from the north-east, so the smoke drifts south-west of the tower. Spots marked "Usually upwind" sit north or east of Taipei 101 and tend to stay clear. If it rains, go close rather than high: distant hills disappear in drizzle.</p></div>
+      <div class="fw-box"><h3>Getting home</h3><ul><li>Skip City Hall and Taipei 101/World Trade Center stations: walk to Sun Yat-sen Memorial Hall, Xinyi Anhe or Xiangshan instead.</li><li>Or walk north to Nanjing Sanmin or Taipei Arena: rides from there are free from 00:00 to 06:00.</li><li>Shuttle buses go towards Zhongxiao Xinsheng, Gongguan and Muzha from 00:00 to 01:30.</li></ul></div>
+      <div class="fw-box"><h3>What to bring</h3><ul><li>A warm layer: riversides and hilltops get windy and cold.</li><li>A headlamp, water and good shoes for the trails, and rain gear.</li><li>A bag for your rubbish. Don't tie tripods to railings on the hills.</li><li>No smoking: the area around the party is smoke-free this year for the first time.</li></ul></div>
+    </div>
+    <p class="fw-src" style="margin-top:28px">Can't make it? The concert and fireworks stream live on the Taipei City Government YouTube channel and on LINE TODAY from 19:00. Details on this page come from Taipei City Government, Taipei Metro and Taiwanese news reports published in December 2026; check official notices on the night, as plans can change with the weather.</p>
+  </div>
+</section>
+
+<script src="/assets/vendor/leaflet/leaflet.js"></script>
+<script>
+{
+const T101=[25.03396,121.56447];
+// kind: close / hill / river / paid · crowd 1–3 · climb: minutes of walking uphill (0 = none)
+const S=[
+ {n:"Taipei City Hall Plaza",zh:"市民廣場",k:"close",c:3,climb:0,p:[25.0375,121.5640],how:"MRT City Hall (blue line), 6 minutes' walk, but the station is packed: Sun Yat-sen Memorial Hall is a better bet.",tip:"The concert stage is here, so you get the music and the countdown with the tower right in front of you. Expect a dense crowd from late afternoon."},
+ {n:"Sun Yat-sen Memorial Hall",zh:"國父紀念館",k:"close",c:3,climb:0,p:[25.0398,121.5600],how:"MRT Sun Yat-sen Memorial Hall (blue line), about 12 minutes' walk to the lawn.",tip:"Watch from the south lawn or by Emerald Lake (翠湖), where the tower reflects in the water. The after-party runs here from 01:00 to 05:00."},
+ {n:"Songshou Road and Shifu Road",zh:"松壽路・市府路",k:"close",c:3,climb:0,p:[25.0360,121.5667],how:"Walk from MRT Taipei 101/World Trade Center (7 minutes) or Xiangshan.",tip:"The classic straight-up view between the malls. Very loud, very crowded, and you may lose sight of the top in the smoke if the wind turns."},
+ {n:"Four Four South Village",zh:"四四南村",k:"close",c:3,climb:0,p:[25.0313,121.5619],how:"MRT Taipei 101/World Trade Center, about 7 minutes' walk.",tip:"Old military village houses in the foreground make it a favourite for photos, so the best corners fill up hours ahead."},
+ {n:"Wuxing Street and Fude Street",zh:"吳興街・福德街",k:"close",c:2,climb:0,p:[25.0288,121.5672],how:"MRT Xiangshan or Taipei 101/World Trade Center, 10 to 15 minutes' walk.",tip:"South and east of the tower, a little away from the main crowd. Higher stretches of these streets give a clear view; grab food in the Wuxing Street market first."},
+ {n:"Yongchun Gang Park",zh:"永春崗公園",k:"close",c:2,climb:5,p:[25.0349,121.5781],how:"MRT Yongchun (blue line), about 20 minutes' walk.",tip:"A small park at the foot of the Four Beasts hills, east of the tower. A good fallback if Elephant Mountain is full."},
+ {n:"Elephant Mountain",zh:"象山步道",k:"hill",c:3,climb:25,p:[25.0272,121.5768],how:"MRT Xiangshan (red line, exit 2), about 15 minutes' walk to the trailhead, then 20 to 30 minutes of steep steps.",tip:"The postcard view, looking down on the tower. The new Shoushe platform (攝手平臺) opens in late December; the Six Giant Rocks may be fenced off for works, so follow the detour signs. Arrive several hours early."},
+ {n:"Tiger Mountain, 120 Highland",zh:"虎山120高地",k:"hill",c:2,climb:25,p:[25.0367,121.5845],how:"MRT Yongchun or Houshanpi, then up the Fengtian Temple trail; about 25 minutes of climbing.",tip:"The city suggests it for beginners and families: an easier climb than Elephant Mountain, fewer people, and the tower faces you directly."},
+ {n:"Leopard Mountain",zh:"豹山",k:"hill",c:1,climb:25,p:[25.0406,121.5866],how:"MRT Houshanpi (blue line), then the Cishan Temple trail, about 25 minutes up.",tip:"Next to Tiger Mountain and quieter still, looking straight at the tower from the north-east."},
+ {n:"Nangang Mountain, Jiuwu Peak",zh:"南港山九五峰",k:"hill",c:1,climb:60,p:[25.0236,121.5930],how:"MRT Kunyang or Xiangshan, then about an hour on steep trails.",tip:"For experienced hikers only. A wide, quiet view over the whole city with the tower in the middle. Bring a headlamp for the way down."},
+ {n:"Thumb Mountain",zh:"拇指山",k:"hill",c:1,climb:45,p:[25.0261,121.5883],how:"From the Xiangshan or Wuxing Street trailheads, about 45 minutes up.",tip:"A rocky summit on the Nangang Mountain ridge. Steep and narrow in the dark, so only if you know the trail."},
+ {n:"Fuzhou Mountain Park",zh:"福州山公園",k:"hill",c:1,climb:15,p:[25.0168,121.5565],how:"MRT Linguang (brown line), then about 15 minutes uphill.",tip:"A quiet hill south-west of the tower with several angles on it. The tower sits downwind here on a normal winter night, so smoke can get in the way."},
+ {n:"Maokong",zh:"貓空",k:"hill",c:2,climb:0,p:[25.0045,121.5867],how:"Maokong Gondola from MRT Taipei Zoo, or bus Brown 15. Check gondola hours for the night before you go.",tip:"Tea houses, cold air and the whole city below you, far from the tower but with no climbing. Bus Brown 15 runs until about 01:30."},
+ {n:"Bishan Temple and campground",zh:"碧山巖・碧山露營場",k:"hill",c:2,climb:0,p:[25.0968,121.5888],how:"Taxi or bus up to Bishan Temple in Neihu; little parking on the night.",tip:"A temple terrace high above Neihu, recommended by the city for its wide view. Far from the tower (about 7 km), so you see the whole display small but clear."},
+ {n:"Yuanshan: Laodifang platform",zh:"圓山老地方觀機平台",k:"hill",c:2,climb:35,p:[25.0858,121.5318],how:"MRT Jiantan (red line), then 30 to 40 minutes up Jiantan Mountain.",tip:"Looks across the river and Dazhi to the tower, with planes landing at Songshan Airport. The city also recommends the nearby Forest Ark platform (森林方舟)."},
+ {n:"Rainbow Riverside Park",zh:"彩虹河濱公園",k:"river",c:2,climb:0,p:[25.0567,121.5778],how:"MRT Songshan (green line), cross Rainbow Bridge from Raohe Street; parking in the riverside lots.",tip:"The city's top riverside pick: north-north-east of the tower, upwind, flat and open. Raohe Night Market is right there for food after."},
+ {n:"Meiti Riverside Park",zh:"美堤河濱公園",k:"river",c:1,climb:0,p:[25.0797,121.5502],how:"MRT Jiannan Road (brown line), about 10 minutes' walk.",tip:"Grass by the river in Dazhi, with room to spread out a picnic. Far from the tower but rarely crowded."},
+ {n:"Guanshan Riverside Park",zh:"觀山河濱公園",k:"river",c:1,climb:0,p:[25.0643,121.5640],how:"MRT Songshan Airport or Nanjing Sanmin, about 15 minutes' walk.",tip:"South bank of the Keelung River, straight north of the tower. Easy to walk to Nanjing Sanmin station afterwards for the free ride home."},
+ {n:"Minquan Bridge",zh:"民權大橋",k:"river",c:1,climb:0,p:[25.0708,121.5692],how:"Walk from MRT Dazhi or Wende, or from Guanshan Riverside Park.",tip:"A wide bridge between Dazhi and Neihu where photographers line up. Plenty of space and nothing in front of you but the river and the tower."},
+ {n:"CÉ LA VI, Breeze Nan Shan 48F",zh:"微風南山",k:"paid",c:2,climb:0,p:[25.0340,121.5668],how:"In Xinyi, next to the tower; tickets only.",tip:"A rooftop party right next to the tower, if you'd rather pay than queue. Book well ahead."}
+];
+const R=Math.PI/180;
+function dist(a){const dLat=(a[0]-T101[0])*R,dLon=(a[1]-T101[1])*R,x=Math.sin(dLat/2)**2+Math.cos(a[0]*R)*Math.cos(T101[0]*R)*Math.sin(dLon/2)**2;return 6371*2*Math.asin(Math.sqrt(x))}
+function bearing(a){const y=Math.sin((a[1]-T101[1])*R)*Math.cos(a[0]*R),x=Math.cos(T101[0]*R)*Math.sin(a[0]*R)-Math.sin(T101[0]*R)*Math.cos(a[0]*R)*Math.cos((a[1]-T101[1])*R);return(Math.atan2(y,x)/R+360)%360}
+const DIRS=["north","north-east","east","south-east","south","south-west","west","north-west"];
+S.forEach((s,i)=>{s.i=i;s.d=dist(s.p);s.b=bearing(s.p);s.dir=DIRS[Math.round(s.b/45)%8];s.up=s.d>0.35&&(s.b<=120||s.b>=345)});
+const KIND={close:"Up close",hill:"Hills",river:"Riverside",paid:"Paid"},CROWD=["","Fewer crowds","Busy","Very crowded"];
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const km=d=>d<1?Math.round(d*1000/50)*50+" m":d.toFixed(1)+" km";
+
+const map=L.map('fwmap',{zoomControl:true,scrollWheelZoom:false,attributionControl:true}).setView([25.050,121.566],13);
+L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager_nolabels/{z}/{x}/{y}{r}.png',{subdomains:'abcd',maxZoom:18,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/attributions">CARTO</a>'}).addTo(map);
+map.on('focus',()=>map.scrollWheelZoom.enable());map.on('blur',()=>map.scrollWheelZoom.disable());
+const tower='<svg width="20" height="30" viewBox="0 0 20 30" fill="#fff" aria-hidden="true"><rect x="9.3" y="0" width="1.4" height="4"/><path d="M7 4h6l-.6 3H7.6z"/><path d="M5.5 7h9l-1 4h-7zM5.5 11.4h9l-1 4h-7zM5.5 15.8h9l-1 4h-7zM5.5 20.2h9l-1 4h-7z"/><path d="M4 24.6h12V30H4z"/></svg>';
+L.marker(T101,{icon:L.divIcon({className:'',html:'<div class="fw-101">'+tower+'</div>',iconSize:[46,46],iconAnchor:[23,23]}),keyboard:false,zIndexOffset:1000})
+ .bindTooltip('Taipei 101<small>台北101 · fireworks here</small>',{permanent:true,direction:'left',offset:[-24,0],className:'fw-lab big'}).addTo(map);
+const MK=S.map(s=>{const m=L.marker(s.p,{icon:L.divIcon({className:'',html:'<div class="fw-pin k-'+s.k+'"></div>',iconSize:[18,18],iconAnchor:[9,9]}),title:s.n,alt:s.n});
+  m.bindTooltip(esc(s.n)+'<small>'+esc(s.zh)+'</small>',{direction:'right',offset:[10,0],className:'fw-lab'});m.on('click',()=>pick(s.i,true));m.addTo(map);return m});
+// Labels: always shown when zoomed in, on hover when zoomed out
+function labels(){const z=map.getZoom();MK.forEach((m,i)=>{const on=z>=15||i===cur;const t=m.getTooltip();if(on&&!m.isTooltipOpen())m.openTooltip();if(!on&&m.isTooltipOpen()&&!m._hover)m.closeTooltip()})}
+MK.forEach(m=>{m.on('mouseover',()=>{m._hover=1;m.openTooltip()});m.on('mouseout',()=>{m._hover=0;labels()})});
+map.on('zoomend',labels);
+
+let cur=-1,F="all";
+const list=document.getElementById('fw-list'),sortSel=document.getElementById('fw-sort');
+function card(s){const tags=[`<span class="k-${s.k}">${KIND[s.k]}</span>`,`<span class="c${s.c}">${CROWD[s.c]}</span>`];
+  if(s.climb)tags.push(`<span>${s.climb} min climb</span>`);if(s.up)tags.push('<span class="wind">Usually upwind</span>');
+  const g='https://www.google.com/maps/dir/?api=1&destination='+s.p.join(',')+'&travelmode=transit';
+  return `<button type="button" class="fw-card${s.i===cur?' on':''}" data-i="${s.i}" aria-expanded="${s.i===cur}">
+   <span class="t"><span><b>${esc(s.n)}</b><span class="zh">${esc(s.zh)}</span></span><span class="km">${km(s.d)} ${s.d>0.35?esc(s.dir):''}</span></span>
+   <span class="fw-tags">${tags.join('')}</span>
+   <span class="fw-more"><span>${esc(s.tip)}</span><dl><dt>Getting there</dt><dd>${esc(s.how)}</dd><dt>From 101</dt><dd>${km(s.d)}${s.d>0.35?', '+esc(s.dir)+' of the tower':''}</dd></dl><a href="${g}" target="_blank" rel="noopener" onclick="event.stopPropagation()">Directions in Google Maps</a></span>
+  </button>`}
+function show(){let l=S.filter(s=>F==="all"||(F==="quiet"?s.c===1:F==="easy"?!s.climb:s.k===F));
+  l.sort(sortSel.value==="crowd"?(a,b)=>a.c-b.c||a.d-b.d:(a,b)=>a.d-b.d);
+  list.innerHTML=l.map(card).join('')||'<p class="sub">No spots match this filter.</p>';
+  MK.forEach((m,i)=>{const vis=l.some(s=>s.i===i);if(vis&&!map.hasLayer(m))m.addTo(map);if(!vis&&map.hasLayer(m))map.removeLayer(m)})}
+function pick(i,fromMap){cur=cur===i&&!fromMap?-1:i;
+  document.querySelectorAll('.fw-pin').forEach(p=>p.classList.remove('on'));
+  if(cur>=0){const el=MK[cur].getElement();if(el)el.firstChild.classList.add('on');
+    const b=L.latLngBounds([S[cur].p,T101]).pad(.35);map.flyToBounds(b,{maxZoom:16,duration:.6})}
+  show();labels();
+  if(cur>=0){const c=list.querySelector('[data-i="'+cur+'"]');if(c&&fromMap)c.scrollIntoView({block:'nearest',behavior:'smooth'})}}
+list.addEventListener('click',e=>{const c=e.target.closest('.fw-card');if(c)pick(+c.dataset.i,false)});
+document.getElementById('fw-chips').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;F=b.dataset.f;
+  document.querySelectorAll('#fw-chips button').forEach(x=>x.setAttribute('aria-pressed',x===b));show()});
+sortSel.addEventListener('change',show);
+show();
+
+// Countdown to midnight in Taipei (UTC+8)
+const goal=Date.UTC(2026,11,31,16,0,0),cd=document.querySelector('#fw-count b'),cl=document.querySelector('#fw-count span');
+function tick(){const ms=goal-Date.now();
+  if(ms<=0){cd.textContent=ms>-6*60e3?"Now!":"Happy 2027";cl.textContent=ms>-6*60e3?"look up":"see you next year";return}
+  const d=Math.floor(ms/864e5),h=Math.floor(ms/36e5)%24,m=Math.floor(ms/6e4)%60,s=Math.floor(ms/1e3)%60;
+  cd.textContent=(d?d+"d ":"")+String(h).padStart(2,"0")+":"+String(m).padStart(2,"0")+(d?"":":"+String(s).padStart(2,"0"));setTimeout(tick,1000)}
+tick();
+}
+</script>
