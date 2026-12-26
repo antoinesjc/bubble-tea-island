@@ -134,8 +134,8 @@ addEventListener('scroll',onScroll,{passive:true}); onScroll();
 <script>
 {
 const navw=document.querySelector('.nav'),mb=document.querySelector('.menu');
-mb.addEventListener('click',()=>{const o=navw.classList.toggle('open');mb.setAttribute('aria-expanded',o);mb.setAttribute('aria-label',o?'Close menu':'Open menu')});
-navw.querySelectorAll('nav a').forEach(a=>{if(a.dataset.k===document.body.dataset.page)a.setAttribute('aria-current','page');a.addEventListener('click',()=>{navw.classList.remove('open');mb.setAttribute('aria-expanded','false')})});
+if(mb)mb.addEventListener('click',()=>{const o=navw.classList.toggle('open');mb.setAttribute('aria-expanded',o);mb.setAttribute('aria-label',o?'Close menu':'Open menu')});
+if(navw)navw.querySelectorAll('nav a').forEach(a=>{if(a.dataset.k===document.body.dataset.page)a.setAttribute('aria-current','page');a.addEventListener('click',()=>{navw.classList.remove('open');mb.setAttribute('aria-expanded','false')})});
 }
 {
 // Newsletter sign-up forms (any form with data-subscribe): double opt-in, confirmation email sent from our own site
