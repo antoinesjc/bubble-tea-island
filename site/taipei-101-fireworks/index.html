@@ -49,7 +49,7 @@
 .fw-mapwrap{position:sticky;top:0;height:100vh;max-height:900px;isolation:isolate;z-index:0}
 #fwmap{position:absolute;inset:0;background:#f4eee2}
 #fwmap .leaflet-top{top:96px}
-#fwmap .leaflet-tile-pane{filter:saturate(.3) sepia(.25) brightness(1.1) contrast(.78)}
+#fwmap .leaflet-tile-pane{filter:saturate(.3) sepia(.25) contrast(.85);opacity:.42}
 .fw-side{padding:24px 24px 40px;background:#fbf8f2;border-left:1px solid #e6dccb}
 .fw-side h2{font-size:24px}
 .fw-side .sub{font-weight:400;font-size:15px;color:#5c5c5c;margin:6px 0 14px}
@@ -81,7 +81,16 @@
 /* map markers */
 .fw-pin{width:18px;height:18px;border-radius:50%;border:3px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.25)}
 .fw-pin.k-close{background:var(--green)}.fw-pin.k-hill{background:#8a6a4a}.fw-pin.k-river{background:#3f7bab}.fw-pin.k-paid{background:#c27a2c}
-.fw-pin.on{transform:scale(1.35);box-shadow:0 0 0 4px rgba(65,117,78,.35)}
+.fw-pin{position:relative;transition:transform .2s}
+.fw-pin.on{transform:scale(1.4);animation:fwpop .45s cubic-bezier(.3,1.6,.5,1)}
+.fw-pin.on::after{content:"";position:absolute;inset:-3px;border-radius:50%;border:3px solid currentColor;animation:fwring 1.6s ease-out infinite}
+.fw-pin.k-close{color:var(--green)}.fw-pin.k-hill{color:#8a6a4a}.fw-pin.k-river{color:#3f7bab}.fw-pin.k-paid{color:#c27a2c}
+@keyframes fwpop{0%{transform:scale(1)}50%{transform:scale(1.8)}100%{transform:scale(1.4)}}
+@keyframes fwring{0%{transform:scale(1);opacity:.7}100%{transform:scale(2.6);opacity:0}}
+.leaflet-tooltip.fw-lab.sel{background:#fff;border-radius:10px;padding:8px 12px;box-shadow:0 4px 14px rgba(0,0,0,.18);text-shadow:none;font-size:15px;animation:fwin .25s ease-out}
+.leaflet-tooltip.fw-lab.big{background:rgba(255,255,255,.92);border-radius:10px;padding:6px 10px;text-shadow:none}
+@keyframes fwin{from{opacity:0;transform:translateX(-6px)}}
+@media (prefers-reduced-motion:reduce){.fw-pin.on,.fw-pin.on::after,.leaflet-tooltip.fw-lab.sel{animation:none}}
 .fw-101{width:46px;height:46px;border-radius:50%;background:#212529;display:grid;place-items:center;box-shadow:0 2px 8px rgba(0,0,0,.3)}
 .leaflet-tooltip.fw-lab{background:transparent;border:0;box-shadow:none;padding:0 0 0 4px;font:600 14px/1.2 Poppins,sans-serif;color:#212529;text-shadow:0 0 3px #f7f1e6,0 0 3px #f7f1e6,0 0 6px #f7f1e6}
 .leaflet-tooltip.fw-lab small{display:block;font:400 12px Roboto,sans-serif;color:#555}
@@ -218,9 +227,10 @@ L.marker(T101,{icon:L.divIcon({className:'',html:'<div class="fw-101">'+tower+'<
 const MK=S.map(s=>{const m=L.marker(s.p,{icon:L.divIcon({className:'',html:'<div class="fw-pin k-'+s.k+'"></div>',iconSize:[18,18],iconAnchor:[9,9]}),title:s.n,alt:s.n});
   m.bindTooltip(esc(s.n)+'<small>'+esc(s.zh)+'</small>',{direction:'right',offset:[10,0],className:'fw-lab'});m.on('click',()=>pick(s.i,true));m.addTo(map);return m});
 // Labels: always shown when zoomed in, on hover when zoomed out
-function labels(){const z=map.getZoom();MK.forEach((m,i)=>{const on=z>=15||i===cur;const t=m.getTooltip();if(on&&!m.isTooltipOpen())m.openTooltip();if(!on&&m.isTooltipOpen()&&!m._hover)m.closeTooltip()})}
+function labels(){const z=map.getZoom();MK.forEach((m,i)=>{const on=z>=15||i===cur;if(on&&!m.isTooltipOpen())m.openTooltip();if(!on&&m.isTooltipOpen()&&!m._hover)m.closeTooltip();
+  const te=m.getTooltip().getElement();if(te)te.classList.toggle('sel',i===cur);const pe=m.getElement();if(pe)pe.firstChild.classList.toggle('on',i===cur);if(i===cur)m.setZIndexOffset(900);else m.setZIndexOffset(0)})}
 MK.forEach(m=>{m.on('mouseover',()=>{m._hover=1;m.openTooltip()});m.on('mouseout',()=>{m._hover=0;labels()})});
-map.on('zoomend',labels);
+map.on('zoomend moveend',labels);
 
 let cur=-1,F="all";
 const list=document.getElementById('fw-list'),sortSel=document.getElementById('fw-sort');
@@ -237,9 +247,7 @@ function show(){let l=S.filter(s=>F==="all"||(F==="quiet"?s.c===1:F==="easy"?!s.
   list.innerHTML=l.map(card).join('')||'<p class="sub">No spots match this filter.</p>';
   MK.forEach((m,i)=>{const vis=l.some(s=>s.i===i);if(vis&&!map.hasLayer(m))m.addTo(map);if(!vis&&map.hasLayer(m))map.removeLayer(m)})}
 function pick(i,fromMap){cur=cur===i&&!fromMap?-1:i;
-  document.querySelectorAll('.fw-pin').forEach(p=>p.classList.remove('on'));
-  if(cur>=0){const el=MK[cur].getElement();if(el)el.firstChild.classList.add('on');
-    const b=L.latLngBounds([S[cur].p,T101]).pad(.35);map.flyToBounds(b,{maxZoom:16,duration:.6})}
+  if(cur>=0){const b=L.latLngBounds([S[cur].p,T101]).pad(.35);map.flyToBounds(b,{maxZoom:16,duration:.6})}
   show();labels();
   if(cur>=0){const c=list.querySelector('[data-i="'+cur+'"]');if(c&&fromMap)c.scrollIntoView({block:'nearest',behavior:'smooth'})}}
 list.addEventListener('click',e=>{const c=e.target.closest('.fw-card');if(c)pick(+c.dataset.i,false)});
