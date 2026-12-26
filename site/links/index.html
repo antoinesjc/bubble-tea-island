@@ -82,9 +82,8 @@ body{background:var(--tint)}
     </form>
   </section>
 
-  <h2 class="lk-h">Events and community</h2>
-  <div id="lk-ev"><a class="lk-l" href="/events/"><span class="ic ph"><img src="/img/photos/taipei-skyline-sm.webp" alt=""></span><div><b>Events in Taipei</b><span>Networking, talks and nights out around the city</span></div></a></div>
-  <a class="lk-l" href="https://asiaglot.com/" target="_blank" rel="noopener"><span class="ic"><img src="/media/org/asiaglot" alt=""></span><div><b>Asiaglot</b><span>Multilingual language festival</span></div></a>
+  <h2 class="lk-h" id="lk-evh" hidden>Events and community</h2>
+  <div id="lk-ev"></div>
 
   <h2 class="lk-h">Chinese learning</h2>
   <a class="lk-l" href="https://app.mandarinzest.com" target="_blank" rel="noopener"><span class="ic ph"><img src="/img/links/app.webp" alt=""></span><div><b>Mandarin Zest app</b><span>Learn Chinese with the Mandarin Zest app</span></div></a>
@@ -124,13 +123,13 @@ Promise.all([
     return R.map(r=>({date:nd(g(r,"date")),end:nd(g(r,"end date")),start:g(r,"start"),title:g(r,"title"),venue:g(r,"venue"),link:g(r,"link"),cat:g(r,"category"),feat:/^(true|yes|y|x|1|✓|✔)$/i.test(g(r,"featured"))}))
       .filter(e=>e.feat&&e.title&&e.date&&(e.end||e.date)>=today).sort((a,b)=>(a.date+a.start).localeCompare(b.date+b.start))}).catch(()=>[])
 ]).then(([ours,feat])=>{
-  const box=document.getElementById('lk-ev'),all=box.lastElementChild,out=[];
+  const box=document.getElementById('lk-ev'),out=[];
   ours.forEach(e=>out.push(row({url:e.url,title:e.title,hot:e.on_sale,img:e.poster||'/img/icon-192.png',sub:day(e.date)+(e.start?", "+e.start:"")+(e.venue?" · "+e.venue:"")})));
   const seen=new Set(ours.map(e=>e.title.toLowerCase()));
   feat.filter(e=>!seen.has(e.title.toLowerCase())).slice(0,8).forEach(e=>{const ph='/img/photos/'+(PH[e.cat]||'taipei-skyline')+'-sm.webp';
     out.push(row({url:/^https?:/.test(e.link)?e.link:'/events/',title:e.title,img:/^https?:/.test(e.link)?'/api/event-cover?u='+encodeURIComponent(e.link):ph,fallback:ph,sub:day(e.date)+(e.start?", "+e.start:"")+(e.venue?" · "+e.venue:"")}))});
-  out.forEach(a=>box.insertBefore(a,all));
-  all.querySelector('b').textContent=out.length?'More events in Taipei':'Events in Taipei';
+  out.forEach(a=>box.append(a));
+  if(out.length)document.getElementById('lk-evh').hidden=false;
 });
 const f=document.getElementById('lkcf'),st=document.getElementById('lkst'),btn=document.getElementById('lk-send');
 f.addEventListener('submit',async e=>{e.preventDefault();st.className='st';st.textContent='';
