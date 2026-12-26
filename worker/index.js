@@ -200,6 +200,7 @@ async function route(request, env) {
       try { const r = await subscribe(env, await request.json(), request); return json(r, r.ok ? 200 : 400); }
       catch (e) { console.log("subscribe failed", e.message); return json({ ok: false, error: "Something went wrong. Please try again in a minute." }, 500); }
     }
+    if (p === "/newsletter" || p === "/newsletter/") return Response.redirect(url.origin + "/#subscribe", 301);
     if (p === "/newsletter/confirm") return confirmPage(env, url);
     if (p === "/newsletter/unsubscribe") return unsubscribePage(env, request, url);
     { const m = p.match(/^\/n\/o\/(\d+)\.gif$/); if (m) return trackOpen(env, m[1], url); }

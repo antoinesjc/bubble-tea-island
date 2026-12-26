@@ -26,7 +26,7 @@
       <a href="/moving-to-taipei/" data-k="moving">Moving to Taipei</a>
       <a href="/about/" data-k="about">About</a>
       <a href="/contact/" data-k="contact">Contact</a>
-      <a class="mob" href="/newsletter/">Newsletter</a>
+      <a class="mob" href="#subscribe">Newsletter</a>
     </nav>
     <a class="pill" href="/contact/">Contact us</a>
   </div>
@@ -55,7 +55,7 @@
     <li><strong>When you send us a message:</strong> your name, email address, the topic you picked and your message.</li>
     <li><strong>When you buy a ticket or reserve a seat for one of our events:</strong> your name, email address, what you bought, and any dietary needs you choose to tell us about. If you pay online, you do it on a payment form run by Stripe. We never see or store your full card number.</li>
     <li><strong>When you ask to hear about future events:</strong> if you say yes when you register, we add your name and email address to our events mailing list. It's never ticked for you, and it makes no difference to your ticket.</li>
-    <li><strong>When you subscribe to the Taiwan Career Brief:</strong> your email address, the name you give if any, when you subscribed, and roughly which country you were in. We send the newsletter ourselves through Resend, an email delivery service that sends it on our behalf. To know which topics are useful, each email counts whether it was opened and which links were clicked. Every email has an unsubscribe link, and unsubscribing takes effect straight away.</li>
+    <li><strong>When you subscribe to our newsletter:</strong> your email address, the name you give if any, when you subscribed, and roughly which country you were in. We send the newsletter ourselves through Resend, an email delivery service that sends it on our behalf. To know which topics are useful, each email counts whether it was opened and which links were clicked. Every email has an unsubscribe link, and unsubscribing takes effect straight away.</li>
   </ul>
   <ul>
     <li><strong>When you browse the site:</strong> anonymous usage statistics through Google Analytics, such as which pages are visited, roughly which country visitors come from, the type of device, and how visitors found the site. We don't see who you are.</li>
@@ -88,6 +88,15 @@
 
 </main>
 <footer>
+  <div class="wrap fnl" id="subscribe">
+    <div><h3>Get the Bubble Tea Island newsletter</h3><p>Events in Taipei, who's hiring and what changed for foreigners in Taiwan. Twice a month, free.</p></div>
+    <form data-subscribe>
+      <label for="fnl-email" class="sr">Your email</label>
+      <input id="fnl-email" name="email" type="email" placeholder="you@example.com" required autocomplete="email"><input type="text" name="website" tabindex="-1" autocomplete="off" class="hp" aria-hidden="true">
+      <button class="pill" type="submit">Subscribe</button>
+      <div class="nlmsg" role="status"></div>
+    </form>
+  </div>
   <div class="wrap cols">
     <div class="fbrand">
       <img class="flogo" src="/img/logo-white.png" alt="Bubble Tea Island" width="113" height="48">
@@ -95,7 +104,7 @@
       <div class="fsoc">
         <a href="https://www.instagram.com/thebubbleteaisland/" aria-label="Instagram" target="_blank" rel="noopener"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1.1" fill="currentColor" stroke="none"/></svg></a>
         <a href="https://www.linkedin.com/company/bubble-tea-island/" aria-label="LinkedIn" target="_blank" rel="noopener"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.75h4V21H3zM9.5 9.75h3.8v1.6h.05c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.78 2.6 4.78 6V21h-4v-5c0-1.2-.02-2.73-1.7-2.73-1.7 0-1.95 1.3-1.95 2.65V21h-4z"/></svg></a>
-        <a href="/newsletter/" aria-label="Newsletter"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7 8 6 8-6"/></svg></a>
+        <a href="#subscribe" aria-label="Newsletter"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7 8 6 8-6"/></svg></a>
       </div>
     </div>
     <details class="fcol" open><summary><h3>Explore</h3></summary><ul><li><a href="/our-events/">Our events</a></li><li><a href="/events/">More events in Taipei</a></li><li><a href="/jobs/">Jobs</a></li><li><a href="/guides/">Guides</a></li><li><a href="/moving-to-taipei/">Moving to Taipei</a></li><li><a href="/taiwan-organisations-directory/">Organisations directory</a></li><li><a href="https://www.mandarinzest.com" target="_blank" rel="noopener">Learn Mandarin</a></li></ul></details>

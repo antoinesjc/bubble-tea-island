@@ -27,7 +27,7 @@ Live page: https://antoinesjc.github.io/bubble-tea-island/events/
    approval shows on the site within a few minutes. Nothing else needs to be deployed.
 4. **Google Calendar.** The weekly task also copies approved events to the
    *Bubble Tea Island* Google Calendar, which readers can subscribe to.
-5. **Newsletter.** On the 1st and 15th, a scheduled task drafts a Taiwan Career Brief
+5. **Newsletter.** On the 1st and 15th, a scheduled task drafts a Bubble Tea Island newsletter
    post from the approved upcoming events.
 
 ### Categories

@@ -1,4 +1,4 @@
-// Dashboard section: "Newsletter" (Taiwan Career Brief): issues, subscribers, settings
+// Dashboard section: "Newsletter" (Bubble Tea Island newsletter): issues, subscribers, settings
 (() => {
 const q = s => document.querySelector(s);
 const h = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -21,7 +21,7 @@ function tabs() {
 }
 function head() {
   const c = O.counts;
-  return `<div class="evtop"><div><h2>Taiwan Career Brief</h2><p>Your newsletter, sent from bubbleteaisland.com. Sign-ups on the site land here after people confirm their email.</p></div>
+  return `<div class="evtop"><div><h2>Bubble Tea Island newsletter</h2><p>Your newsletter, sent from bubbleteaisland.com. Sign-ups on the site land here after people confirm their email.</p></div>
     <button class="btn g" type="button" data-nl-new>+ New issue</button></div>
     ${O.ready ? "" : `<div class="card nlwarn"><b>Sending isn't connected yet.</b> Add the RESEND_API_KEY secret to the website (see our chat). You can already write issues and manage subscribers.</div>`}
     <div class="evtiles nltiles"><div><span>Subscribers</span><b>${c.brief}</b></div><div><span>New in 30 days</span><b>${c.new30}</b></div><div><span>Waiting to confirm</span><b>${c.pending}</b></div><div><span>Event updates list</span><b>${c.events}</b></div></div>`;
@@ -46,7 +46,7 @@ function editorView() {
   return `<div class="evtop"><div><button class="btn s" type="button" data-nl-back>← All issues</button></div></div>
   <div class="nled">
     <div class="card nlform2">
-      <label class="evf"><span>Subject</span><input id="nl_subject" value="${h(e.subject)}" placeholder="Taiwan Career Brief #12: events, jobs and the new Gold Card rules"></label>
+      <label class="evf"><span>Subject</span><input id="nl_subject" value="${h(e.subject)}" placeholder="Bubble Tea Island newsletter #12: events, jobs and the new Gold Card rules"></label>
       <label class="evf"><span>Preview text<small>The grey line inboxes show after the subject.</small></span><input id="nl_pre" value="${h(e.preheader)}" placeholder="Lunar New Year dinner, 8 jobs and what's new for APRC holders"></label>
       <div class="evgrid two">
         <label class="evf"><span>Send to</span><select id="nl_aud">${Object.entries(AUD).map(([k, t]) => `<option value="${k}"${e.audience === k ? " selected" : ""}>${t}</option>`).join("")}</select></label>
@@ -100,10 +100,10 @@ function subsView() {
     <form id="nl_add" class="nladd"><input name="email" type="email" required placeholder="email@example.com"><input name="name" placeholder="Name (optional)">
     <label class="evcheck"><input type="checkbox" name="brief" checked> Newsletter</label><label class="evcheck"><input type="checkbox" name="events"> Event updates</label>
     <button class="btn g" type="submit">Add</button></form>
-    <p class="muted small">Only add people who asked to get it. To let someone sign up themselves, send them to bubbleteaisland.com/newsletter/.</p></div>
+    <p class="muted small">Only add people who asked to get it. To let someone sign up themselves, point them to the sign-up box at the bottom of every page on bubbleteaisland.com.</p></div>
   <div class="card"><h3 class="evh" style="margin-top:0">Import a list (CSV)</h3>
     <p class="muted small">A CSV file with an "Email" column, and optionally "Name". Exports from Substack, Mailchimp and most tools work as they are.</p>
-    <input type="file" id="nl_csv" accept=".csv,text/csv"><label class="evcheck" style="margin-top:10px"><input type="checkbox" id="nl_consent"> Everyone on this list agreed to get the Taiwan Career Brief</label>
+    <input type="file" id="nl_csv" accept=".csv,text/csv"><label class="evcheck" style="margin-top:10px"><input type="checkbox" id="nl_consent"> Everyone on this list agreed to get the Bubble Tea Island newsletter</label>
     <div class="evfoot"><button class="btn g" type="button" data-nl-import>Import</button></div></div>`;
 }
 

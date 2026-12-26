@@ -14,7 +14,7 @@ const slugify = s => String(s).toLowerCase().normalize("NFKD").replace(/[\u0300-
 
 async function settings(env) {
   return {
-    from_name: await getSetting(env, "nl_from_name", "Taiwan Career Brief"),
+    from_name: await getSetting(env, "nl_from_name", "Bubble Tea Island"),
     from_email: await getSetting(env, "nl_from_email", "brief@bubbleteaisland.com"),
     reply_to: await getSetting(env, "nl_reply_to", ""),
   };
@@ -67,7 +67,7 @@ function wrapEmail({ subject, preheader, body, footer }) {
 <div style="display:none;max-height:0;overflow:hidden;opacity:0">${esc(preheader || "")}&nbsp;&#8204;&nbsp;&#8204;&nbsp;&#8204;&nbsp;&#8204;</div>
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#f6f3ee"><tr><td align="center" style="padding:28px 12px">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:620px;background:#ffffff;border-radius:16px">
-<tr><td style="padding:30px 34px 6px"><a href="${SITE}/newsletter/"><img src="${SITE}/img/career-brief-email.png" width="280" height="52" alt="Taiwan Career Brief by Bubble Tea Island" style="display:block;border:0;width:280px;height:auto"></a></td></tr>
+<tr><td style="padding:30px 34px 6px"><a href="${SITE}/"><img src="${SITE}/img/logo-email.png" width="160" height="68" alt="Bubble Tea Island" style="display:block;border:0;width:280px;height:auto"></a></td></tr>
 <tr><td style="padding:14px 34px 26px">${body}</td></tr></table>
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:620px"><tr><td style="padding:20px 34px;font:13px/1.6 ${FONT};color:#7a746d;text-align:center">${footer}</td></tr></table>
 </td></tr></table></body></html>`;
@@ -78,7 +78,7 @@ const plain = s => String(s || "").replace(/\[\[([^|\]]+)\|([^\]]+)\]\]/g, "$1: 
 // Build the email for one recipient. sendId=null for previews and tests (no tracking).
 async function render(env, c, sub, sendId) {
   let body = md(c.body, MAIL);
-  const unsub = sub && sub.token ? `${SITE}/newsletter/unsubscribe?t=${sub.token}` : `${SITE}/newsletter/`;
+  const unsub = sub && sub.token ? `${SITE}/newsletter/unsubscribe?t=${sub.token}` : `${SITE}/#subscribe`;
   if (sendId) {
     const links = new Map();
     for (const m of body.matchAll(/href="([^"]+)"/g)) links.set(m[1], null);
@@ -86,7 +86,7 @@ async function render(env, c, sub, sendId) {
     body = body.replace(/href="([^"]+)"/g, (_, u) => `href="${links.get(u)}"`);
     body += `<img src="${SITE}/n/o/${sendId}.gif?k=${await sign(env, sendId + "|o")}" width="1" height="1" alt="" style="display:block;border:0;width:1px;height:1px">`;
   }
-  const footer = `You get this because you subscribed to the Taiwan Career Brief from Bubble Tea Island.<br>
+  const footer = `You get this because you subscribed to the Bubble Tea Island newsletter from Bubble Tea Island.<br>
 <a href="${unsub}" style="color:#7a746d">Unsubscribe</a> · ${c.slug && c.archive ? `<a href="${SITE}/brief/${c.slug}/" style="color:#7a746d">Read it on the web</a> · ` : ""}<a href="${SITE}/" style="color:#7a746d">bubbleteaisland.com</a><br>${ADDRESS}`;
   return {
     html: wrapEmail({ subject: c.subject, preheader: c.preheader, body, footer }),
@@ -125,17 +125,17 @@ export async function subscribe(env, d, request) {
     .bind(email, name, "website", iso(new Date()), t, iso(new Date()), (request.cf && request.cf.country) || "").run();
   const link = `${SITE}/newsletter/confirm?t=${t}`;
   await sendOne(env, {
-    to: email, subject: "Confirm your subscription to the Taiwan Career Brief",
+    to: email, subject: "Confirm your subscription to the Bubble Tea Island newsletter",
     html: wrapEmail({ subject: "Confirm your subscription", preheader: "One click and you're in.", footer: `If you didn't ask for this, just ignore this email.<br>${ADDRESS}`,
-      body: `<p style="${MAIL.p}">Hi${name ? " " + esc(name) : ""},</p><p style="${MAIL.p}">Thanks for signing up to the Taiwan Career Brief: the best upcoming events in Taipei, who is hiring, and what changed for foreigners in Taiwan, twice a month.</p><p style="${MAIL.p}">Please confirm your email address so we can start sending it to you.</p><p style="${MAIL.p}"><a href="${link}" style="${MAIL.btn}">Confirm my subscription</a></p><p style="${MAIL.p};font-size:14px;color:#7a746d">Or open this link: ${link}</p>` }),
-    text: `Thanks for signing up to the Taiwan Career Brief. Confirm your subscription: ${link}\n\nIf you didn't ask for this, ignore this email.`,
+      body: `<p style="${MAIL.p}">Hi${name ? " " + esc(name) : ""},</p><p style="${MAIL.p}">Thanks for signing up to the Bubble Tea Island newsletter: the best upcoming events in Taipei, who is hiring, and what changed for foreigners in Taiwan, twice a month.</p><p style="${MAIL.p}">Please confirm your email address so we can start sending it to you.</p><p style="${MAIL.p}"><a href="${link}" style="${MAIL.btn}">Confirm my subscription</a></p><p style="${MAIL.p};font-size:14px;color:#7a746d">Or open this link: ${link}</p>` }),
+    text: `Thanks for signing up to the Bubble Tea Island newsletter. Confirm your subscription: ${link}\n\nIf you didn't ask for this, ignore this email.`,
   });
   return { ok: true, sent: true };
 }
 
 function msgPage(title, html) {
   const body = `<section style="padding:80px 0 100px"><div class="wrap" style="max-width:640px"><h1 style="font:700 40px/1.15 Poppins,sans-serif;margin:0 0 16px">${title}</h1>${html}</div></section>`;
-  return new Response(PAGE.replace("{{TITLE}}", esc(title) + " · Bubble Tea Island").replace(/\{\{DESC\}\}/g, "Taiwan Career Brief newsletter").replace("{{OG}}", '<meta name="robots" content="noindex">').replace("{{BODY}}", body),
+  return new Response(PAGE.replace("{{TITLE}}", esc(title) + " · Bubble Tea Island").replace(/\{\{DESC\}\}/g, "Bubble Tea Island newsletter newsletter").replace("{{OG}}", '<meta name="robots" content="noindex">').replace("{{BODY}}", body),
     { headers: { "content-type": "text/html; charset=utf-8", "cache-control": "no-store" } });
 }
 const P = s => `<p style="font-size:18px;color:#4a4f54;margin:0 0 18px">${s}</p>`;
@@ -143,9 +143,9 @@ const P = s => `<p style="font-size:18px;color:#4a4f54;margin:0 0 18px">${s}</p>
 export async function confirmPage(env, url) {
   const t = url.searchParams.get("t") || "";
   const s = /^[0-9a-f]{32}$/.test(t) && await env.DB.prepare("SELECT id, brief FROM subscribers WHERE token=?").bind(t).first();
-  if (!s) return msgPage("This link doesn't work", P("It may be old or incomplete. You can <a href=\"/newsletter/\">sign up again</a> in a few seconds."));
+  if (!s) return msgPage("This link doesn't work", P("It may be old or incomplete. You can <a href=\"/#subscribe\">sign up again</a> in a few seconds."));
   await env.DB.prepare("UPDATE subscribers SET brief=1, removed=0, removed_at='', pending='', consent_at=? WHERE id=?").bind(iso(new Date()), s.id).run();
-  return msgPage("You're subscribed", P("Thanks! The next Taiwan Career Brief will land in your inbox. In the meantime, see what's on in Taipei.") +
+  return msgPage("You're subscribed", P("Thanks! The next Bubble Tea Island newsletter will land in your inbox. In the meantime, see what's on in Taipei.") +
     `<p><a class="pill big" href="/events/">More events in Taipei</a> <a class="pill big line" href="/brief/">Read past issues</a></p>`);
 }
 
@@ -156,10 +156,10 @@ export async function unsubscribePage(env, request, url) {
   if (request.method === "POST") {
     await env.DB.prepare("UPDATE subscribers SET brief=0, removed=CASE WHEN events=1 THEN 0 ELSE 1 END, removed_at=? WHERE id=?").bind(iso(new Date()), s.id).run();
     if ((request.headers.get("content-type") || "").includes("application/x-www-form-urlencoded") && !url.searchParams.has("web")) return new Response("Unsubscribed", { status: 200 }); // one-click from the inbox
-    return msgPage("You're unsubscribed", P(`${esc(s.email)} won't get the Taiwan Career Brief any more. Sorry to see you go.`) + P(`Changed your mind? <a href="/newsletter/">Subscribe again</a>.`));
+    return msgPage("You're unsubscribed", P(`${esc(s.email)} won't get the Bubble Tea Island newsletter any more. Sorry to see you go.`) + P(`Changed your mind? <a href="/#subscribe">Subscribe again</a>.`));
   }
-  if (!s.brief) return msgPage("You're already unsubscribed", P(`${esc(s.email)} doesn't get the Taiwan Career Brief.`) + P(`<a href="/newsletter/">Subscribe again</a>`));
-  return msgPage("Unsubscribe?", P(`Stop sending the Taiwan Career Brief to ${esc(s.email)}?`) +
+  if (!s.brief) return msgPage("You're already unsubscribed", P(`${esc(s.email)} doesn't get the Bubble Tea Island newsletter.`) + P(`<a href="/#subscribe">Subscribe again</a>`));
+  return msgPage("Unsubscribe?", P(`Stop sending the Bubble Tea Island newsletter to ${esc(s.email)}?`) +
     `<form method="post" action="/newsletter/unsubscribe?t=${t}&web=1"><button class="pill big" type="submit">Unsubscribe</button> <a class="pill big line" href="/">Keep me subscribed</a></form>`);
 }
 
@@ -237,7 +237,7 @@ export async function nlSettingsSave(env, d) {
   const fe = String(d.from_email || "").trim().toLowerCase();
   if (!/^[^\s@]+@bubbleteaisland\.com$/.test(fe)) throw new Error("The sender address must end in @bubbleteaisland.com (the domain set up for sending).");
   if (d.reply_to && !okEmail(String(d.reply_to).trim())) throw new Error("The reply-to address doesn't look right.");
-  await setSetting(env, "nl_from_name", String(d.from_name || "Taiwan Career Brief").trim().slice(0, 60));
+  await setSetting(env, "nl_from_name", String(d.from_name || "Bubble Tea Island").trim().slice(0, 60));
   await setSetting(env, "nl_from_email", fe);
   await setSetting(env, "nl_reply_to", String(d.reply_to || "").trim());
   return { ok: true };
@@ -338,10 +338,10 @@ export async function briefApi(env) {
 const fmt = s => new Date(s.replace(" ", "T") + "Z").toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "Asia/Taipei" });
 export async function briefList(env) {
   const { results } = await env.DB.prepare("SELECT subject, preheader, slug, sent_at FROM campaigns WHERE status='sent' AND archive=1 AND audience<>'events' ORDER BY sent_at DESC").all();
-  const body = `<section class="bhead"><div class="wrap"><h1>Taiwan Career Brief</h1><p>Twice a month: the best upcoming events in Taipei, who is hiring, and what changed for foreigners in Taiwan. Here are the past issues.</p>
+  const body = `<section class="bhead"><div class="wrap"><h1>Bubble Tea Island newsletter</h1><p>Twice a month: the best upcoming events in Taipei, who is hiring, and what changed for foreigners in Taiwan. Here are the past issues.</p>
   <form class="nlform" data-subscribe><input type="email" name="email" placeholder="you@example.com" required aria-label="Your email"><input type="text" name="website" tabindex="-1" autocomplete="off" class="hp" aria-hidden="true"><button class="pill big" type="submit">Subscribe for free</button><p class="nlmsg" role="status"></p></form></div></section>
   <section class="blist"><div class="wrap">${results.length ? results.map(r => `<a class="bitem" href="/brief/${esc(r.slug)}/"><span>${fmt(r.sent_at)}</span><b>${esc(r.subject)}</b>${r.preheader ? `<em>${esc(r.preheader)}</em>` : ""}</a>`).join("") : `<p class="muted">The first issue on our new home is on its way.</p>`}</div></section>`;
-  return archivePage("Taiwan Career Brief · Bubble Tea Island", "Past issues of the Taiwan Career Brief: events in Taipei, jobs and news for foreigners in Taiwan.", body, "");
+  return archivePage("Bubble Tea Island newsletter · Bubble Tea Island", "Past issues of the Bubble Tea Island newsletter: events in Taipei, jobs and news for foreigners in Taiwan.", body, "");
 }
 export async function briefPage(env, slug) {
   const c = await env.DB.prepare("SELECT * FROM campaigns WHERE slug=? AND status='sent' AND archive=1").bind(slug).first();
@@ -349,7 +349,7 @@ export async function briefPage(env, slug) {
   const body = `<article class="bissue"><div class="wrap"><a class="bback" href="/brief/">← All issues</a><span class="bdate">${fmt(c.sent_at)}</span><h1>${esc(c.subject)}</h1>
   <div class="btext">${md(c.body, WEB)}</div>
   <div class="bsub"><h2>Get the next one in your inbox</h2><form class="nlform" data-subscribe><input type="email" name="email" placeholder="you@example.com" required aria-label="Your email"><input type="text" name="website" tabindex="-1" autocomplete="off" class="hp" aria-hidden="true"><button class="pill big" type="submit">Subscribe for free</button><p class="nlmsg" role="status"></p></form></div></div></article>`;
-  return archivePage(c.subject + " · Taiwan Career Brief", c.preheader || c.subject, body, `<meta property="og:title" content="${esc(c.subject)}"><meta property="og:image" content="${SITE}/img/career-brief.webp">`);
+  return archivePage(c.subject + " · Bubble Tea Island newsletter", c.preheader || c.subject, body, `<meta property="og:title" content="${esc(c.subject)}"><meta property="og:image" content="${SITE}/img/logo.webp">`);
 }
 const ARCH_CSS = `<style>.bhead{padding:64px 0 24px}.bhead h1{font:700 clamp(36px,5vw,54px)/1.1 Poppins,sans-serif;margin:0 0 12px}.bhead p{font-size:18px;color:#4a4f54;max-width:40em;margin:0 0 20px}
 .blist{padding:12px 0 80px}.bitem{display:block;padding:20px 0;border-top:1px solid #ece6df;text-decoration:none;color:var(--ink);max-width:760px}.bitem:hover b{color:var(--green)}
