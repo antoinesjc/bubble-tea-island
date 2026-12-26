@@ -187,7 +187,7 @@ export async function hostedList(env) {
   <section class="olist"><div class="wrap">
     ${upcoming.length ? `<div class="ogrid">${upcoming.map(e => card(e)).join("")}</div>` :
       `<div class="oempty"><h2>No events on sale right now</h2><p>The next one is in the works. Get our newsletter to hear first, or browse what's on around the city in the meantime.</p>
-       <div class="oe-acts"><a class="pill" href="#subscribe">Get the newsletter</a><a class="pill line" href="/events/">Events in Taipei</a></div></div>`}
+       <div class="oe-acts"><a class="pill" href="#join">Get the newsletter</a><a class="pill line" href="/events/">Events in Taipei</a></div></div>`}
     ${past.length ? `<h2 class="opast">Past events</h2><div class="ogrid small">${past.slice(0, 9).map(e => card(e, true)).join("")}</div>` : ""}
     <div class="oalso"><div><h2>Looking for more?</h2><p>Every week we also pick the best events run by others around Taipei.</p></div><a class="pill" href="/events/">See Events in Taipei</a></div>
   </div></section>`;

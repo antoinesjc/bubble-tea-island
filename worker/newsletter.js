@@ -78,7 +78,7 @@ const plain = s => String(s || "").replace(/\[\[([^|\]]+)\|([^\]]+)\]\]/g, "$1: 
 // Build the email for one recipient. sendId=null for previews and tests (no tracking).
 async function render(env, c, sub, sendId) {
   let body = md(c.body, MAIL);
-  const unsub = sub && sub.token ? `${SITE}/newsletter/unsubscribe?t=${sub.token}` : `${SITE}/#subscribe`;
+  const unsub = sub && sub.token ? `${SITE}/newsletter/unsubscribe?t=${sub.token}` : `${SITE}/#join`;
   if (sendId) {
     const links = new Map();
     for (const m of body.matchAll(/href="([^"]+)"/g)) links.set(m[1], null);
@@ -143,7 +143,7 @@ const P = s => `<p style="font-size:18px;color:#4a4f54;margin:0 0 18px">${s}</p>
 export async function confirmPage(env, url) {
   const t = url.searchParams.get("t") || "";
   const s = /^[0-9a-f]{32}$/.test(t) && await env.DB.prepare("SELECT id, brief FROM subscribers WHERE token=?").bind(t).first();
-  if (!s) return msgPage("This link doesn't work", P("It may be old or incomplete. You can <a href=\"/#subscribe\">sign up again</a> in a few seconds."));
+  if (!s) return msgPage("This link doesn't work", P("It may be old or incomplete. You can <a href=\"/#join\">sign up again</a> in a few seconds."));
   await env.DB.prepare("UPDATE subscribers SET brief=1, removed=0, removed_at='', pending='', consent_at=? WHERE id=?").bind(iso(new Date()), s.id).run();
   return msgPage("You're subscribed", P("Thanks! The next Bubble Tea Island newsletter will land in your inbox. In the meantime, see what's on in Taipei.") +
     `<p><a class="pill big" href="/events/">More events in Taipei</a> <a class="pill big line" href="/brief/">Read past issues</a></p>`);
@@ -156,9 +156,9 @@ export async function unsubscribePage(env, request, url) {
   if (request.method === "POST") {
     await env.DB.prepare("UPDATE subscribers SET brief=0, removed=CASE WHEN events=1 THEN 0 ELSE 1 END, removed_at=? WHERE id=?").bind(iso(new Date()), s.id).run();
     if ((request.headers.get("content-type") || "").includes("application/x-www-form-urlencoded") && !url.searchParams.has("web")) return new Response("Unsubscribed", { status: 200 }); // one-click from the inbox
-    return msgPage("You're unsubscribed", P(`${esc(s.email)} won't get the Bubble Tea Island newsletter any more. Sorry to see you go.`) + P(`Changed your mind? <a href="/#subscribe">Subscribe again</a>.`));
+    return msgPage("You're unsubscribed", P(`${esc(s.email)} won't get the Bubble Tea Island newsletter any more. Sorry to see you go.`) + P(`Changed your mind? <a href="/#join">Subscribe again</a>.`));
   }
-  if (!s.brief) return msgPage("You're already unsubscribed", P(`${esc(s.email)} doesn't get the Bubble Tea Island newsletter.`) + P(`<a href="/#subscribe">Subscribe again</a>`));
+  if (!s.brief) return msgPage("You're already unsubscribed", P(`${esc(s.email)} doesn't get the Bubble Tea Island newsletter.`) + P(`<a href="/#join">Subscribe again</a>`));
   return msgPage("Unsubscribe?", P(`Stop sending the Bubble Tea Island newsletter to ${esc(s.email)}?`) +
     `<form method="post" action="/newsletter/unsubscribe?t=${t}&web=1"><button class="pill big" type="submit">Unsubscribe</button> <a class="pill big line" href="/">Keep me subscribed</a></form>`);
 }
