@@ -46,7 +46,7 @@
 #fw-count b{font-variant-numeric:tabular-nums}
 
 .fw-app{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:0;border-top:1px solid #e6dccb;background:#f7f1e6}
-.fw-mapwrap{position:sticky;top:0;height:100vh;max-height:900px}
+.fw-mapwrap{position:sticky;top:0;height:100vh;max-height:900px;isolation:isolate;z-index:0}
 #fwmap{position:absolute;inset:0;background:#f4eee2}
 #fwmap .leaflet-top{top:96px}
 #fwmap .leaflet-tile-pane{filter:sepia(.32) saturate(.85) brightness(1.02) contrast(.95)}
