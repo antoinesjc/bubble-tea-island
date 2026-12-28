@@ -50,7 +50,7 @@ function eventSales(e) {
 function buyersList(e) {
   const s = SALES && SALES.events && SALES.events.find(x => x.id === e.id);
   if (!s || openBuyers !== e.id || !s.buyers.length) return "";
-  return `<div class="card evbuyers"><table><thead><tr><th>Name</th><th>Email</th><th>Tickets</th><th>Paid</th><th>Notes</th><th>Date</th></tr></thead><tbody>${s.buyers.map(b => `<tr${b.refunded ? ' class="ref"' : ""}><td>${h(b.name)}</td><td>${h(b.email)}</td><td>${b.qty}</td><td>${money(b.amount, s.currency)}${b.refunded ? "<br><small>" + money(b.refunded, s.currency) + " refunded</small>" : ""}</td><td>${b.fields.map(f => `<small>${h(f[0])}: ${h(f[1])}</small>`).join("<br>")}</td><td>${new Date(b.at * 1000).toLocaleDateString("en-GB", { day: "numeric", month: "short" })}</td></tr>`).join("")}</tbody></table>
+  return `<div class="card evbuyers"><table><thead><tr><th>Name</th><th>Email</th><th>Tickets</th><th>Paid</th><th>Notes</th><th>Date</th><th>Ticket email</th></tr></thead><tbody>${s.buyers.map(b => `<tr${b.refunded ? ' class="ref"' : ""}><td>${h(b.name)}</td><td>${h(b.email)}</td><td>${b.qty}</td><td>${money(b.amount, s.currency)}${b.refunded ? "<br><small>" + money(b.refunded, s.currency) + " refunded</small>" : ""}</td><td>${b.fields.map(f => `<small>${h(f[0])}: ${h(f[1])}</small>`).join("<br>")}</td><td>${new Date(b.at * 1000).toLocaleDateString("en-GB", { day: "numeric", month: "short" })}</td><td>${b.mail && !b.mail.error ? "<small>Sent " + h(b.mail.at.slice(5, 16).replace("-", "/")) + "</small><br>" : b.mail && b.mail.error ? "<small class=\"err\">Not sent: " + h(b.mail.error) + "</small><br>" : "<small>Not sent</small><br>"}<button class="lnk" type="button" data-ev-resend="${h(b.sid)}">${b.mail && !b.mail.error ? "Send again" : "Send now"}</button></td></tr>`).join("")}</tbody></table>
     <button class="btn s" type="button" data-ev-csv="${e.id}">Download list (CSV)</button></div>`;
 }
 function eventTraffic(e) {
@@ -284,6 +284,16 @@ document.head.insertAdjacentHTML("beforeend", `<style>
 .vprev u{display:inline-block;text-decoration:none;border-radius:99px;padding:7px 18px;font:600 14px Poppins,sans-serif;color:#fff}
 </style>`);
 document.addEventListener("click", async ev => {
+  const rs = ev.target.closest("[data-ev-resend]");
+  if (rs) {
+    if (!confirm("Send the ticket confirmation email to this buyer?")) return;
+    rs.disabled = true; rs.textContent = "Sending…";
+    try { const j = await (await fetch("/admin/api/ticket-resend", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ session: rs.dataset.evResend }) })).json();
+      if (!j.ok) throw new Error(j.error || "Failed");
+      rs.textContent = "Sent to " + j.to; SALES = null; }
+    catch (err) { rs.disabled = false; rs.textContent = "Try again"; alert("The email wasn't sent: " + err.message); }
+    return;
+  }
   const b = ev.target.closest("[data-ev-buyers],[data-ev-refresh],[data-ev-csv]");
   if (b) {
     if (b.dataset.evBuyers) { openBuyers = openBuyers === +b.dataset.evBuyers ? null : +b.dataset.evBuyers; draw(); }

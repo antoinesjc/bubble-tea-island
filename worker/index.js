@@ -11,6 +11,7 @@ import { ticketSales } from "./sales.js";
 import { subscribe, confirmPage, unsubscribePage, trackOpen, trackClick, nlOverview, nlSubscribers, nlSubscriberSave, nlImport, nlSettingsSave,
   campaignGet, campaignSave, campaignDelete, campaignPreview, campaignTest, campaignSend, campaignStats, briefApi, briefList, briefPage } from "./newsletter.js";
 import { recordHit, eventStats } from "./evstats.js";
+import { stripeWebhook, sendTicket, ticketMailStatus } from "./tickets.js";
 import { listHosted, saveHosted, deleteHosted, savePoster, hostedApi, hostedList, hostedPage, servePoster } from "./hosted.js";
 import { listVibes, saveVibe, deleteVibe } from "./vibes.js";
 import { listSubscribers, removeSubscriber } from "./subscribers.js";
@@ -90,8 +91,12 @@ async function admin(request, env, url) {
         if (a === "subscriber-remove") { await env.DB.prepare("UPDATE subscribers SET brief=0, events=0, removed=1, pending='', removed_at=datetime('now') WHERE id=?").bind(+d.id).run(); return json({ ok: true }); }
       } catch (e) { return json({ ok: false, error: e.message }); }
     }
+    if (p === "/admin/api/ticket-resend" && request.method === "POST") {
+      const d = await request.json().catch(() => ({}));
+      try { return json(await sendTicket(env, String(d.session || ""), { force: true })); } catch (e) { return json({ ok: false, error: e.message }); }
+    }
     if (p === "/admin/api/ticket-sales") {
-      try { return json(await ticketSales(env)); } catch (e) { return json({ configured: true, error: e.message }); }
+      try { const r = await ticketSales(env); if (r.events) { const m = await ticketMailStatus(env); r.events.forEach(e => (e.buyers || []).forEach(b => b.mail = m[b.sid] || null)); r.mail_ready = !!(env.STRIPE_WEBHOOK_SECRET && env.RESEND_API_KEY); } return json(r); } catch (e) { return json({ configured: true, error: e.message }); }
     }
     if (p === "/admin/api/subscribers") return json(await listSubscribers(env));
     if (p === "/admin/api/vibes") return json(await listVibes(env));
@@ -167,7 +172,7 @@ function withAnalytics(response, env, path) {
 }
 
 export default {
-  async fetch(request, env) {
+  async fetch(request, env, ctx) {
     const response = await route(request, env);
     return withAnalytics(response, env, new URL(request.url).pathname);
   },
@@ -213,6 +218,7 @@ async function route(request, env) {
       try { await recordHit(env, request, await request.json()); } catch (e) {}
       return new Response(null, { status: 204 });
     }
+    if (p === "/api/stripe-webhook" && request.method === "POST") return stripeWebhook(env, request, ctx);
     if (p === "/api/checkout" && request.method === "POST") {
       const d = await request.json().catch(() => ({}));
       try { return json(await startCheckout(env, d.slug, url.origin)); }
