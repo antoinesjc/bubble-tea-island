@@ -118,19 +118,12 @@ export async function subscribe(env, d, request) {
   if (!okEmail(email)) return { ok: false, error: "Please enter a valid email address." };
   const cur = await env.DB.prepare("SELECT id, brief, token, pending FROM subscribers WHERE email=?").bind(email).first();
   if (cur && cur.brief) return { ok: true, already: true };
-  if (cur && cur.pending && Date.now() - Date.parse(cur.pending.replace(" ", "T") + "Z") < 10 * 60e3) return { ok: true, sent: true };
-  const t = (cur && cur.token) || token();
-  if (cur) await env.DB.prepare("UPDATE subscribers SET token=?, pending=?, name=CASE WHEN name='' THEN ? ELSE name END WHERE id=?").bind(t, iso(new Date()), name, cur.id).run();
-  else await env.DB.prepare("INSERT INTO subscribers (email,name,source,consent_at,brief,events,token,pending,removed,country) VALUES (?,?,?,?,0,0,?,?,1,?)")
-    .bind(email, name, "website", iso(new Date()), t, iso(new Date()), (request.cf && request.cf.country) || "").run();
-  const link = `${SITE}/newsletter/confirm?t=${t}`;
-  await sendOne(env, {
-    to: email, subject: "Confirm your subscription to the Bubble Tea Island newsletter",
-    html: wrapEmail({ subject: "Confirm your subscription", preheader: "One click and you're in.", footer: `If you didn't ask for this, just ignore this email.<br>${ADDRESS}`,
-      body: `<p style="${MAIL.p}">Hi${name ? " " + esc(name) : ""},</p><p style="${MAIL.p}">Thanks for signing up to the Bubble Tea Island newsletter: the best upcoming events in Taipei, who is hiring, and what changed for foreigners in Taiwan, twice a month.</p><p style="${MAIL.p}">Please confirm your email address so we can start sending it to you.</p><p style="${MAIL.p}"><a href="${link}" style="${MAIL.btn}">Confirm my subscription</a></p><p style="${MAIL.p};font-size:14px;color:#7a746d">Or open this link: ${link}</p>` }),
-    text: `Thanks for signing up to the Bubble Tea Island newsletter. Confirm your subscription: ${link}\n\nIf you didn't ask for this, ignore this email.`,
-  });
-  return { ok: true, sent: true };
+  // Single opt-in (Dec 2026): signing up subscribes straight away, no confirmation email
+  const now = iso(new Date());
+  if (cur) await env.DB.prepare("UPDATE subscribers SET brief=1, removed=0, removed_at='', pending='', consent_at=?, source=CASE WHEN source='' THEN 'website' ELSE source END, token=CASE WHEN token='' OR token IS NULL THEN ? ELSE token END, name=CASE WHEN name='' THEN ? ELSE name END WHERE id=?").bind(now, token(), name, cur.id).run();
+  else await env.DB.prepare("INSERT INTO subscribers (email,name,source,consent_at,brief,events,token,pending,removed,country) VALUES (?,?,?,?,1,0,?,'',0,?)")
+    .bind(email, name, "website", now, token(), (request.cf && request.cf.country) || "").run();
+  return { ok: true, subscribed: true };
 }
 
 function msgPage(title, html) {

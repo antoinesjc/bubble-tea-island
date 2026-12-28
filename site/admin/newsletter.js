@@ -21,10 +21,10 @@ function tabs() {
 }
 function head() {
   const c = O.counts;
-  return `<div class="evtop"><div><h2>Bubble Tea Island newsletter</h2><p>Your newsletter, sent from bubbleteaisland.com. Sign-ups on the site land here after people confirm their email.</p></div>
+  return `<div class="evtop"><div><h2>Bubble Tea Island newsletter</h2><p>Your newsletter, sent from bubbleteaisland.com. Everyone who signs up on the site lands here straight away.</p></div>
     <button class="btn g" type="button" data-nl-new>+ New issue</button></div>
     ${O.ready ? "" : `<div class="card nlwarn"><b>Sending isn't connected yet.</b> Add the RESEND_API_KEY secret to the website (see our chat). You can already write issues and manage subscribers.</div>`}
-    <div class="evtiles nltiles"><div><span>Subscribers</span><b>${c.brief}</b></div><div><span>New in 30 days</span><b>${c.new30}</b></div><div><span>Waiting to confirm</span><b>${c.pending}</b></div><div><span>Event updates list</span><b>${c.events}</b></div></div>`;
+    <div class="evtiles nltiles"><div><span>Subscribers</span><b>${c.brief}</b></div><div><span>New in 30 days</span><b>${c.new30}</b></div><div><span>Event updates list</span><b>${c.events}</b></div></div>`;
 }
 
 function issuesView() {
@@ -90,10 +90,10 @@ function subsView() {
     && (!search || (s.email + " " + s.name).toLowerCase().includes(search.toLowerCase())));
   const n = k => SUBS.filter(s => k === "brief" ? s.brief : k === "events" ? s.events && !s.removed : s.pending && !s.brief).length;
   return `<div class="card nlsubs">
-    <div class="nlsubtop"><div class="nlfilters">${[["brief", "Newsletter"], ["events", "Event updates"], ["pending", "Waiting to confirm"]].map(([k, t]) => `<button type="button" data-nl-filter="${k}" aria-pressed="${filter === k}">${t} <span>${n(k)}</span></button>`).join("")}</div>
+    <div class="nlsubtop"><div class="nlfilters">${[["brief", "Newsletter"], ["events", "Event updates"]].map(([k, t]) => `<button type="button" data-nl-filter="${k}" aria-pressed="${filter === k}">${t} <span>${n(k)}</span></button>`).join("")}</div>
       <input id="nl_search" type="search" placeholder="Search email or name" value="${h(search)}"></div>
     <div class="evbuyers"><table><thead><tr><th>Email</th><th>Name</th><th>Lists</th><th>Since</th><th>Last opened</th><th></th></tr></thead><tbody>
-    ${f.slice(0, 500).map(s => `<tr><td>${h(s.email)}</td><td>${h(s.name)}</td><td>${[s.brief ? "Newsletter" : "", s.events && !s.removed ? "Events" : "", s.pending && !s.brief ? "Unconfirmed" : ""].filter(Boolean).join(", ")}</td><td>${h(day(s.consent_at))}${s.source ? `<br><small>${h(s.source)}</small>` : ""}</td><td>${h(day(s.last_open))}</td>
+    ${f.slice(0, 500).map(s => `<tr><td>${h(s.email)}</td><td>${h(s.name)}</td><td>${[s.brief ? "Newsletter" : "", s.events && !s.removed ? "Events" : ""].filter(Boolean).join(", ")}</td><td>${h(day(s.consent_at))}${s.source ? `<br><small>${h(s.source)}</small>` : ""}</td><td>${h(day(s.last_open))}</td>
       <td><button class="lnk" type="button" data-nl-rm="${s.id}">Remove</button></td></tr>`).join("") || `<tr><td colspan="6" class="muted">Nobody here.</td></tr>`}</tbody></table></div>
     <div class="evfoot"><button class="btn s" type="button" data-nl-export>Download as CSV</button></div></div>
   <div class="card"><h3 class="evh" style="margin-top:0">Add someone</h3>
