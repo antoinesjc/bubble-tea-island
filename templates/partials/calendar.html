@@ -39,12 +39,19 @@
 .day[aria-pressed=true] .dots i{background:#fff}
 
 .cbody{margin-top:28px}
-.feat{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);background:#fff;border-radius:18px;overflow:hidden;box-shadow:0 0 0 1px #ece6df;margin-bottom:28px}
-.feat .ph{min-height:260px;background:#bbb center/cover;position:relative}
-.feat .ph::after{content:"Featured";position:absolute;left:16px;top:16px;background:var(--sand);color:var(--ink);font:600 13px Poppins,sans-serif;border-radius:999px;padding:6px 12px}
-.feat .tx{padding:28px 30px;display:flex;flex-direction:column;gap:10px}
-.feat .when{font:600 14px Poppins,sans-serif;color:var(--c)}
-.feat h3{font:700 26px/1.25 Poppins,sans-serif}
+.feats{display:grid;gap:12px;margin-bottom:28px}
+.feat{display:grid;grid-template-columns:240px minmax(0,1fr);background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 0 0 1px #ece6df}
+.feat .ph{min-height:150px;background:#bbb center/cover;position:relative}
+.feat .ph::after{content:"Featured";position:absolute;left:10px;top:10px;background:var(--sand);color:var(--ink);font:600 12px Poppins,sans-serif;border-radius:999px;padding:4px 10px}
+.feat .tx{padding:16px 22px;display:flex;flex-direction:column;gap:6px;justify-content:center}
+.feat .when{font:600 13px Poppins,sans-serif;color:var(--c)}
+.feat h3{font:700 19px/1.3 Poppins,sans-serif}
+.feat .frow{display:flex;gap:6px 14px;flex-wrap:wrap;align-items:center;font-size:14px;color:#666;margin-top:4px}
+.feat .frow .tagl{margin:0}
+.feat .fact{display:flex;gap:12px;align-items:center;margin-left:auto}
+.feat .fact .pill{padding:7px 16px;font-size:14px}
+.feat .fact .add{font:500 14px Poppins,sans-serif;color:var(--green)}
+.feat p{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:15px}
 .feat h3 a{color:var(--ink);text-decoration:none}
 .feat p{margin:0;font-weight:400;color:#555}
 
@@ -108,7 +115,7 @@
 .mlegend{margin-top:12px;font-size:14px;color:#777;font-weight:400}
 
 @media(max-width:1000px){
-  .feat{grid-template-columns:1fr}.feat .ph{min-height:200px}
+  .feat{grid-template-columns:96px minmax(0,1fr)}.feat .ph{min-height:0}.feat .ph::after{display:none}.feat .tx{padding:12px 14px}.feat h3{font-size:16px}.feat p,.feat .frow{display:none!important}
   .agenda .group{grid-template-columns:1fr;gap:10px}
   .dlabel{position:static;display:flex;gap:8px;align-items:baseline}
   .dlabel .d{font-size:22px}
@@ -216,9 +223,8 @@ function featCard(e){
   const when=multi(e)?`${fmt(e.date,{weekday:"short",day:"numeric",month:"short"})} to ${fmt(e.endDate,{day:"numeric",month:"short"})}`:fmt(e.date,{weekday:"long",day:"numeric",month:"long"})+(e.start?" · "+e.start:"");
   return`<article class="feat" style="--c:${c}"><div class="ph" style="background-image:${bg(e,1)}" aria-hidden="true"></div><div class="tx">
   <span class="when">${esc(when)}</span><h3>${e.link?`<a href="${esc(e.link)}" target="_blank" rel="noopener">${esc(e.title)}</a>`:esc(e.title)}</h3>
-  ${e.description?`<p>${esc(e.description.length>220?e.description.slice(0,217)+"…":e.description)}</p>`:""}
-  <div class="info" style="display:flex;gap:14px;flex-wrap:wrap;font-size:14px;color:#666">${e.venue?`<span>${ICON.pin} ${esc(e.venue)}</span>`:""}${e.organizer?`<span>${ICON.org} ${esc(e.organizer)}</span>`:""}</div>${tags(e)}
-  <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:6px">${e.link?`<a class="pill" href="${esc(e.link)}" target="_blank" rel="noopener">Details and registration</a>`:""}<a class="add" style="font:500 14px Poppins,sans-serif;color:var(--green)" href="${esc(gcal(e))}" target="_blank" rel="noopener">+ Add to calendar</a></div></div></article>`;
+  ${e.description?`<p>${esc(e.description)}</p>`:""}
+  <div class="frow">${e.venue?`<span>${ICON.pin} ${esc(e.venue)}</span>`:""}${e.organizer?`<span>${ICON.org} ${esc(e.organizer)}</span>`:""}${tags(e)}<span class="fact">${e.link?`<a class="pill" href="${esc(e.link)}" target="_blank" rel="noopener">Details</a>`:""}<a class="add" href="${esc(gcal(e))}" target="_blank" rel="noopener">+ Add to calendar</a></span></div></div></article>`;
 }
 function exCard(e){return`<a class="ex" style="--c:${col(e.category)}" href="${esc(e.link||gcal(e))}" target="_blank" rel="noopener"><span class="r">${fmt(e.date,{day:"numeric",month:"short"})} – ${fmt(e.endDate,{day:"numeric",month:"short"})}</span><b>${esc(e.title)}</b><span>${esc(e.venue||e.organizer||e.category)}</span></a>`}
 
@@ -241,9 +247,9 @@ function renderAgenda(){
   const vis=upcoming().filter(match);
   const single=vis.filter(e=>!multi(e)&&(!S.day||e.date===S.day));
   const ex=vis.filter(e=>multi(e)&&(!S.day||on(e,S.day)));
-  const feat=S.day||S.q?[]:vis.filter(e=>e.featured).slice(0,1);
+  const feat=S.day||S.q?[]:vis.filter(e=>e.featured).sort((a,b)=>(a.date+(a.start||"")).localeCompare(b.date+(b.start||""))).slice(0,3);
   const featSet=new Set(feat);
-  let h=feat.map(featCard).join("");
+  let h=feat.length?`<div class="feats">${feat.map(featCard).join("")}</div>`:"";
   if(ex.length)h+=`<div class="expo"><h3>${S.day?"Exhibitions and trade shows open that day":"Exhibitions and trade shows running soon"} <span class="tg">${ex.length}</span></h3><div class="row">${ex.map(exCard).join("")}</div></div>`;
   const list=single.filter(e=>!featSet.has(e));
   if(!list.length&&!ex.length&&!feat.length)return`<div class="cempty"><b>No events match yet</b>${S.day?"Nothing listed for that day. Try another date.":"Try fewer filters, or check back next week: new events are added every week."}</div>`;
