@@ -173,12 +173,12 @@ function withAnalytics(response, env, path) {
 
 export default {
   async fetch(request, env, ctx) {
-    const response = await route(request, env);
+    const response = await route(request, env, ctx);
     return withAnalytics(response, env, new URL(request.url).pathname);
   },
 };
 
-async function route(request, env) {
+async function route(request, env, ctx) {
   {
     const url = new URL(request.url);
     const p = url.pathname;
