@@ -40,10 +40,10 @@
 
 .cbody{margin-top:28px}
 .feats{display:grid;gap:12px;margin-bottom:28px}
-.feat{display:grid;grid-template-columns:240px minmax(0,1fr);background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 0 0 1px #ece6df}
-.feat .ph{min-height:150px;background:#bbb center/cover;position:relative}
+.feat{display:grid;grid-template-columns:200px minmax(0,1fr);background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 0 0 1px #ece6df}
+.feat .ph{min-height:132px;background:#bbb center/cover;position:relative}
 .feat .ph::after{content:"Featured";position:absolute;left:10px;top:10px;background:var(--sand);color:var(--ink);font:600 12px Poppins,sans-serif;border-radius:999px;padding:4px 10px}
-.feat .tx{padding:16px 22px;display:flex;flex-direction:column;gap:6px;justify-content:center}
+.feat .tx{padding:14px 20px;display:flex;flex-direction:column;gap:4px;justify-content:center}
 .feat .when{font:600 13px Poppins,sans-serif;color:var(--c)}
 .feat h3{font:700 19px/1.3 Poppins,sans-serif}
 .feat .frow{display:flex;gap:6px 14px;flex-wrap:wrap;align-items:center;font-size:14px;color:#666;margin-top:4px}
@@ -51,7 +51,8 @@
 .feat .fact{display:flex;gap:12px;align-items:center;margin-left:auto}
 .feat .fact .pill{padding:7px 16px;font-size:14px}
 .feat .fact .add{font:500 14px Poppins,sans-serif;color:var(--green)}
-.feat p{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:15px}
+.feat .frow>span:not(.fact){white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:260px}
+.feat p{display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden;font-size:15px}
 .feat h3 a{color:var(--ink);text-decoration:none}
 .feat p{margin:0;font-weight:400;color:#555}
 
@@ -224,7 +225,7 @@ function featCard(e){
   return`<article class="feat" style="--c:${c}"><div class="ph" style="background-image:${bg(e,1)}" aria-hidden="true"></div><div class="tx">
   <span class="when">${esc(when)}</span><h3>${e.link?`<a href="${esc(e.link)}" target="_blank" rel="noopener">${esc(e.title)}</a>`:esc(e.title)}</h3>
   ${e.description?`<p>${esc(e.description)}</p>`:""}
-  <div class="frow">${e.venue?`<span>${ICON.pin} ${esc(e.venue)}</span>`:""}${e.organizer?`<span>${ICON.org} ${esc(e.organizer)}</span>`:""}${tags(e)}<span class="fact">${e.link?`<a class="pill" href="${esc(e.link)}" target="_blank" rel="noopener">Details</a>`:""}<a class="add" href="${esc(gcal(e))}" target="_blank" rel="noopener">+ Add to calendar</a></span></div></div></article>`;
+  <div class="frow">${e.venue?`<span>${ICON.pin} ${esc(e.venue)}</span>`:""}${e.organizer?`<span>${ICON.org} ${esc(e.organizer)}</span>`:""}${e.cost==="free"?'<span class="tg free">Free</span>':""}<span class="fact">${e.link?`<a class="pill" href="${esc(e.link)}" target="_blank" rel="noopener">Details</a>`:""}<a class="add" href="${esc(gcal(e))}" target="_blank" rel="noopener">+ Add to calendar</a></span></div></div></article>`;
 }
 function exCard(e){return`<a class="ex" style="--c:${col(e.category)}" href="${esc(e.link||gcal(e))}" target="_blank" rel="noopener"><span class="r">${fmt(e.date,{day:"numeric",month:"short"})} – ${fmt(e.endDate,{day:"numeric",month:"short"})}</span><b>${esc(e.title)}</b><span>${esc(e.venue||e.organizer||e.category)}</span></a>`}
 
