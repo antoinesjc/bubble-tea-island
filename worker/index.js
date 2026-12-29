@@ -165,7 +165,8 @@ gtag("js",new Date());gtag("config","${id}");</script>`;
 }
 function withAnalytics(response, env, path) {
   const id = env.GA_MEASUREMENT_ID;
-  if (!id || path === "/admin" || path.startsWith("/admin/") || path.startsWith("/api/")) return response;
+  // No analytics on error pages (old deleted addresses would otherwise count as visits)
+  if (!id || response.status >= 400 || path === "/admin" || path.startsWith("/admin/") || path.startsWith("/api/")) return response;
   if (!(response.headers.get("content-type") || "").includes("text/html")) return response;
   const tag = gaTag(id);
   return new HTMLRewriter().on("head", { element(el) { el.append(tag, { html: true }); } }).transform(response);
@@ -251,6 +252,8 @@ async function route(request, env, ctx) {
       const page = await renderLegacy(env, slug);
       if (page) return page;
     }
-    return asset;
+    // Pages that no longer exist: answer "410 Gone" so search engines drop them for good
+    const h = new Headers(asset.headers); h.set("x-robots-tag", "noindex"); h.set("cache-control", "public, max-age=3600");
+    return new Response(asset.body, { status: (asset.headers.get("content-type") || "").includes("text/html") ? 410 : 404, headers: h });
   }
 }

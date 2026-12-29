@@ -17,6 +17,13 @@ function table(name, dim, metric, limit, extra = {}) {
   };
 }
 
+// Leave out views of the "page not found" page (old addresses that no longer exist) from every report
+const NOT_404 = { notExpression: { filter: { fieldName: "pageTitle", stringFilter: { matchType: "BEGINS_WITH", value: "Page not found" } } } };
+const clean = reqs => reqs.map(r => ({ ...r, dimensionFilter: r.dimensionFilter ? { andGroup: { expressions: [r.dimensionFilter, NOT_404] } } : NOT_404 }));
+async function batch(env, property, reqs) {
+  try { return await gaBatch(env, property, clean(reqs)); } catch { return await gaBatch(env, property, reqs); }
+}
+
 export async function websiteStats(env, days) {
   days = [7, 28, 90].includes(+days) ? +days : 28;
   const property = (await getSetting(env, "ga_property_id")) || env.GA_PROPERTY_ID || "";
@@ -31,7 +38,7 @@ export async function websiteStats(env, days) {
   const d = { days: days - 1 };
 
   const [a, b] = await Promise.all([
-    gaBatch(env, property, [
+    batch(env, property, [
       { dateRanges: [cur, prev], metrics: KPI.map(name => ({ name })) },
       { dateRanges: [cur], dimensions: [{ name: "date" }], metrics: [{ name: "activeUsers" }, { name: "screenPageViews" }],
         orderBys: [{ dimension: { dimensionName: "date" } }], limit: 100 },
@@ -41,7 +48,7 @@ export async function websiteStats(env, days) {
       table("channels", "sessionDefaultChannelGroup", ["sessions", "engagedSessions"], 10, d),
       table("countries", "country", "activeUsers", 10, d),
     ]),
-    gaBatch(env, property, [
+    batch(env, property, [
       table("sources", "sessionSource", "sessions", 10, d),
       table("devices", "deviceCategory", "sessions", 5, d),
       table("events", "eventName", "eventCount", 10, { ...d,
