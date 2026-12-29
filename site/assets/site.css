@@ -114,3 +114,23 @@ footer summary::-webkit-details-marker{display:none}
 .nlform input[type=email]{flex:1 1 240px;min-height:52px;border:1px solid #d9d2c9;border-radius:999px;padding:0 20px;font:400 16px Roboto,sans-serif;background:#fff}
 .nlform input[type=email]:focus{outline:2px solid var(--green);outline-offset:1px}
 .nlmsg{flex-basis:100%;margin:4px 0 0;min-height:20px;font:500 15px Poppins,sans-serif;color:var(--green)}
+
+/* newsletter pop-up */
+.nlpop[hidden]{display:none}
+.nlpop{position:fixed;inset:0;z-index:100;background:rgba(33,37,41,.45);display:grid;place-items:center;padding:20px}
+.nlpop-card{position:relative;width:100%;max-width:440px;background:#fff;border-radius:20px;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.25)}
+.nlpop-top{background:var(--tint);padding:26px 28px 22px}
+.nlpop-top img{display:block;mix-blend-mode:multiply}
+.nlpop-body{padding:22px 28px 22px}
+.nlpop-body h2{font-size:26px}
+.nlpop-body p{margin:8px 0 18px;font-weight:400;font-size:16px;color:#4a4f54}
+.nlpop form{display:flex;gap:8px;flex-wrap:wrap}
+.nlpop input[type=email]{flex:1 1 200px;min-height:50px;border:1px solid #d9d2c9;border-radius:999px;padding:0 18px;font:400 16px Roboto,sans-serif}
+.nlpop input[type=email]:focus{outline:2px solid var(--green);outline-offset:1px;border-color:var(--green)}
+.nlpop .pill{min-height:50px}
+.nlpop .nlmsg{width:100%;font-size:14px;color:var(--green)}
+.nlpop-no{display:block;margin:12px auto 0;background:none;border:0;font:400 14px Roboto,sans-serif;color:#6b6b6b;text-decoration:underline;cursor:pointer}
+.nlpop-x{position:absolute;top:12px;right:12px;width:36px;height:36px;border-radius:50%;border:0;background:rgba(255,255,255,.8);font-size:22px;line-height:1;cursor:pointer;color:var(--ink)}
+@media(max-width:560px){.nlpop{place-items:end center;padding:0}.nlpop-card{max-width:none;border-radius:20px 20px 0 0;animation:nlup .3s ease-out}.nlpop .pill{width:100%}.nlpop-top{padding:18px 24px 14px}.nlpop-body{padding:18px 24px 20px}}
+@keyframes nlup{from{transform:translateY(40px);opacity:0}}
+@media(prefers-reduced-motion:reduce){.nlpop-card{animation:none!important}}

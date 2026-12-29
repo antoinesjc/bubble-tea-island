@@ -159,6 +159,18 @@ addEventListener('scroll',onScroll,{passive:true}); onScroll();
   <script>if(matchMedia('(max-width:640px)').matches)document.querySelectorAll('footer details.fcol').forEach(d=>d.open=false)</script>
 </footer>
 
+<div class="nlpop" id="nlpop" role="dialog" aria-modal="true" aria-labelledby="nlpop-h" hidden>
+  <div class="nlpop-card">
+    <button class="nlpop-x" type="button" aria-label="Close" data-nlpop-close>×</button>
+    <div class="nlpop-top"><img src="/img/logo.webp" alt="Bubble Tea Island" width="120" height="51" loading="lazy"></div>
+    <div class="nlpop-body">
+      <h2 id="nlpop-h">Taipei, in your inbox <span aria-hidden="true">🧋</span></h2>
+      <p>The best upcoming events, who's hiring internationals, and what changed for foreigners in Taiwan. Twice a month, free.</p>
+      <form data-subscribe data-pop><label for="pop-email" class="sr">Your email</label><input id="pop-email" name="email" type="email" placeholder="you@example.com" required autocomplete="email"><input type="text" name="website" tabindex="-1" autocomplete="off" class="hp" aria-hidden="true"><button class="pill" type="submit">Subscribe</button><div class="nlmsg" role="status"></div></form>
+      <button class="nlpop-no" type="button" data-nlpop-close>No thanks</button>
+    </div>
+  </div>
+</div>
 <script>
 {
 const navw=document.querySelector('.nav'),mb=document.querySelector('.menu');
@@ -169,8 +181,19 @@ if(navw)navw.querySelectorAll('nav a').forEach(a=>{if(a.dataset.k===document.bod
 // Newsletter sign-up forms (any form with data-subscribe): subscribes straight away (no confirmation email)
 document.querySelectorAll('form[data-subscribe]').forEach(f=>f.addEventListener('submit',async e=>{e.preventDefault();const b=f.querySelector('button'),m=f.querySelector('.nlmsg');const d=Object.fromEntries(new FormData(f));b.disabled=true;
 try{const r=await fetch('/api/subscribe',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(d)});const j=await r.json();
-if(m)m.textContent=j.ok?(j.already?"You're already subscribed. Thanks!":"You're subscribed. Thanks! The next newsletter will land in your inbox."):(j.error||'Something went wrong.');if(j.ok&&!j.already)f.reset();if(j.ok&&window.gtag)gtag('event','generate_lead',{form:'newsletter'})}
+if(m)m.textContent=j.ok?(j.already?"You're already subscribed. Thanks!":"You're subscribed. Thanks! The next newsletter will land in your inbox."):(j.error||'Something went wrong.');if(j.ok){try{localStorage.setItem('bti_nl','sub')}catch(_){};if(f.hasAttribute('data-pop'))setTimeout(()=>window.btiPopClose&&btiPopClose(),2200)}if(j.ok&&!j.already)f.reset();if(j.ok&&window.gtag)gtag('event','generate_lead',{form:'newsletter'})}
 catch(x){if(m)m.textContent='Something went wrong. Please try again.'}b.disabled=false}));
+// Newsletter pop-up: after 20 s, once; hidden 30 days after closing, never after subscribing
+{const P=document.getElementById('nlpop');
+ const seen=()=>{try{const v=localStorage.getItem('bti_nl');return v==='sub'||(v&&Date.now()-+v<30*864e5)}catch(_){return true}};
+ let last=null;
+ window.btiPopClose=()=>{if(P.hidden)return;P.hidden=true;document.removeEventListener('keydown',key);try{if(localStorage.getItem('bti_nl')!=='sub')localStorage.setItem('bti_nl',String(Date.now()))}catch(_){};if(last&&last.focus)last.focus()};
+ const key=e=>{if(e.key==='Escape')btiPopClose();if(e.key==='Tab'){const f=[...P.querySelectorAll('button,input:not(.hp)')];const i=f.indexOf(document.activeElement);if(e.shiftKey&&i<=0){e.preventDefault();f[f.length-1].focus()}else if(!e.shiftKey&&i===f.length-1){e.preventDefault();f[0].focus()}}};
+ P.addEventListener('click',e=>{if(e.target===P||e.target.closest('[data-nlpop-close]'))btiPopClose()});
+ const busy=()=>[...document.querySelectorAll('[aria-modal="true"],dialog[open]')].some(d=>d!==P&&d.offsetParent!==null)||(document.activeElement&&document.activeElement.matches('input,textarea,select')&&!P.contains(document.activeElement));
+ const show=()=>{if(seen())return;if(busy()){setTimeout(show,10000);return}last=document.activeElement;P.hidden=false;document.addEventListener('keydown',key);setTimeout(()=>P.querySelector('input[type=email]').focus({preventScroll:true}),50)};
+ if(!/^\/(links|admin)\b/.test(location.pathname)&&!seen())setTimeout(show,20000);}
+
 // While one of our own events is coming up, the bubble tea in the menu dances;
 // while one is selling tickets, the header button points to it
 const b=document.querySelector('.nav .bar>.pill'),tea=document.querySelector('.nav .ntag');
