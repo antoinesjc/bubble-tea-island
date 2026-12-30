@@ -84,15 +84,12 @@ async function admin(request, env, url) {
       try {
         const d = await request.json(), a = p.slice(14);
         const fn = { "subscriber-save": nlSubscriberSave, import: nlImport, settings: nlSettingsSave, "campaign-save": campaignSave, "campaign-preview": campaignPreview,
-          "campaign-test": campaignTest }[a];
+          "campaign-test": campaignTest, "campaign-schedule": campaignSchedule }[a];
         if (fn) return json({ ok: true, ...(await fn(env, d)) });
         if (a === "campaign-delete") return json(await campaignDelete(env, d.id));
         if (a === "campaign-send") return json({ ok: true, ...(await campaignSend(env, d.id)) });
         if (a === "subscriber-remove") { await env.DB.prepare("UPDATE subscribers SET brief=0, events=0, removed=1, pending='', removed_at=datetime('now') WHERE id=?").bind(+d.id).run(); return json({ ok: true }); }
       } catch (e) { return json({ ok: false, error: e.message }); }
-    }
-    if (p === "/admin/api/nl/campaign-schedule" && request.method === "POST") {
-      try { return json(await campaignSchedule(env, await request.json())); } catch (e) { return json({ ok: false, error: e.message }); }
     }
     if (p === "/admin/api/ticket-resend" && request.method === "POST") {
       const d = await request.json().catch(() => ({}));
