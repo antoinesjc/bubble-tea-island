@@ -27,10 +27,12 @@ function head() {
     <div class="evtiles nltiles"><div><span>Subscribers</span><b>${c.brief}</b></div><div><span>New in 30 days</span><b>${c.new30}</b></div><div><span>Event updates list</span><b>${c.events}</b></div></div>`;
 }
 
+// Times are shown and picked in Taipei time (UTC+8), stored in UTC
+const when = utc => new Date(utc.replace(" ", "T") + "Z").toLocaleString("en-GB", { timeZone: "Asia/Taipei", weekday: "short", day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }) + " (Taipei)";
 function issuesView() {
   const drafts = O.campaigns.filter(c => c.status === "draft"), sent = O.campaigns.filter(c => c.status !== "draft");
   const row = c => {
-    const st = c.status === "draft" ? `<i class="dr">Draft</i>` : c.status === "sending" ? `<i class="so">Sending…</i>` : `<i class="pub">Sent ${h(day(c.sent_at))}</i>`;
+    const st = c.status === "draft" ? (c.scheduled_at ? `<i class="so">Scheduled ${h(when(c.scheduled_at))}</i>` : `<i class="dr">Draft</i>`) : c.status === "sending" ? `<i class="so">Sending…</i>` : `<i class="pub">Sent ${h(day(c.sent_at))}</i>`;
     const nums = c.status === "draft" ? `<span class="muted">Last edited ${h(day(c.updated_at))} · to ${h(AUD[c.audience])}</span>` :
       `<span><b>${c.delivered}</b> sent · <b>${pct(c.opened, c.delivered)}</b> opened (${c.opened}) · <b>${pct(c.clicked, c.delivered)}</b> clicked (${c.clicked})${c.failed ? ` · <span class="warn">${c.failed} failed</span>` : ""}</span>`;
     return `<div class="card nlrow"><div><b>${h(c.subject || "(no subject yet)")}</b>${nums}<span class="evbadges">${st}</span></div>
@@ -65,6 +67,7 @@ function editorView() {
         <button class="btn g" type="button" data-nl-save>Save draft</button>
         <span class="nltest"><input id="nl_testto" type="email" placeholder="your@email.com" value="${h(localStorage.getItem("nl_test") || "")}"><button class="btn s" type="button" data-nl-test>Send me a test</button></span>
         <button class="btn g nlsend" type="button" data-nl-send>Send to ${h(AUD[e.audience] || AUD.brief).toLowerCase()}…</button>
+        <span class="nlsched">${e.scheduled_at ? `<b>Scheduled for ${h(when(e.scheduled_at))}</b> <button class="btn s" type="button" data-nl-unsched>Cancel schedule</button>` : `<input id="nl_when" type="datetime-local" aria-label="Send at (Taipei time)"><button class="btn s" type="button" data-nl-sched>Schedule</button>`}</span>
         ${e.id ? `<button class="btn r" type="button" data-nl-del="${e.id}">Delete draft</button>` : ""}
       </div>
       <div id="nl_progress" class="muted"></div>
@@ -188,7 +191,7 @@ async function sendAll(id) {
 window.renderNewsletter = async () => { draw(); if (!O) { try { await load(); } catch (e) { q("#app").innerHTML = `<div class="card empty">${h(e.message)}</div>`; return; } draw(); } };
 
 document.addEventListener("click", async ev => {
-  const t = ev.target.closest("[data-nl-view],[data-nl-new],[data-nl-edit],[data-nl-back],[data-nl-save],[data-nl-test],[data-nl-send],[data-nl-del],[data-nl-stats],[data-nl-resume],[data-md],[data-nl-events],[data-nl-filter],[data-nl-rm],[data-nl-export],[data-nl-import],[data-nl-settings]");
+  const t = ev.target.closest("[data-nl-view],[data-nl-new],[data-nl-edit],[data-nl-back],[data-nl-save],[data-nl-test],[data-nl-send],[data-nl-del],[data-nl-stats],[data-nl-resume],[data-nl-sched],[data-nl-unsched],[data-md],[data-nl-events],[data-nl-filter],[data-nl-rm],[data-nl-export],[data-nl-import],[data-nl-settings]");
   if (!t) return;
   const d = t.dataset;
   try {
@@ -205,6 +208,14 @@ document.addEventListener("click", async ev => {
       if (!confirm(`Send "${e.subject}" to ${n}${typeof n === "number" ? " people" : ""} now? This can't be undone.`)) return;
       await sendAll(e.id);
     }
+    else if (d.nlSched !== undefined) {
+      const v = q("#nl_when").value; if (!v) { toast("Pick a date and time first."); return; }
+      const e = await save(true);
+      const r = await call("/admin/api/nl/campaign-schedule", { id: e.id, at: v + ":00+08:00" });
+      if (!r.ok) throw new Error(r.error);
+      ed.scheduled_at = r.scheduled_at; await load(); draw(); toast("Scheduled for " + when(r.scheduled_at) + ".");
+    }
+    else if (d.nlUnsched !== undefined) { await call("/admin/api/nl/campaign-schedule", { id: ed.id, at: "" }); ed.scheduled_at = ""; await load(); draw(); toast("Schedule cancelled. It's a draft again."); }
     else if (d.nlResume) { if (confirm("Finish sending this issue to the people who haven't got it yet?")) { ed = await call("/admin/api/nl/campaign?id=" + d.nlResume); draw(); await sendAll(+d.nlResume); } }
     else if (d.nlDel) { if (confirm("Delete this draft for good?")) { await call("/admin/api/nl/campaign-delete", { id: +d.nlDel }); ed = null; await load(); draw(); toast("Draft deleted."); } }
     else if (d.nlStats) { stats = { id: +d.nlStats, rows: [] }; draw(); stats.rows = await call("/admin/api/nl/campaign-stats?id=" + d.nlStats); draw(); }

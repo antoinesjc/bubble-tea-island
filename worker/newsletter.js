@@ -183,7 +183,7 @@ export async function nlOverview(env) {
     q("SELECT COUNT(*) n FROM subscribers WHERE brief=1"), q("SELECT COUNT(*) n FROM subscribers WHERE events=1 AND removed=0"),
     q("SELECT COUNT(*) n FROM subscribers WHERE pending<>'' AND brief=0"), q("SELECT COUNT(*) n FROM subscribers WHERE brief=1 AND consent_at >= datetime('now','-30 days')"),
   ]);
-  const { results: campaigns } = await env.DB.prepare(`SELECT c.id, c.subject, c.preheader, c.audience, c.status, c.slug, c.archive, c.created_at, c.updated_at, c.sent_at, c.recipients,
+  const { results: campaigns } = await env.DB.prepare(`SELECT c.id, c.subject, c.preheader, c.audience, c.status, c.slug, c.archive, c.created_at, c.updated_at, c.sent_at, c.scheduled_at, c.recipients,
     (SELECT COUNT(*) FROM sends s WHERE s.campaign_id=c.id AND s.error='') delivered, (SELECT COUNT(*) FROM sends s WHERE s.campaign_id=c.id AND s.opens>0) opened,
     (SELECT COUNT(*) FROM sends s WHERE s.campaign_id=c.id AND s.clicks>0) clicked, (SELECT COUNT(*) FROM sends s WHERE s.campaign_id=c.id AND s.error<>'') failed
     FROM campaigns c ORDER BY CASE c.status WHEN 'sent' THEN 1 ELSE 0 END, COALESCE(NULLIF(c.sent_at,''), c.updated_at) DESC`).all();
@@ -354,4 +354,28 @@ const ARCH_CSS = `<style>.bhead{padding:64px 0 24px}.bhead h1{font:700 clamp(36p
 function archivePage(title, desc, body, og) {
   return new Response(PAGE.replace("{{TITLE}}", esc(title)).replace(/\{\{DESC\}\}/g, esc(desc)).replace("{{OG}}", og).replace("{{BODY}}", ARCH_CSS + body),
     { headers: { "content-type": "text/html; charset=utf-8", "cache-control": "public, max-age=300" } });
+}
+
+// ---------- scheduled issues ----------
+// scheduled_at is stored in UTC ("YYYY-MM-DD HH:MM:SS"); '' means not scheduled. The issue stays an editable draft until then.
+export async function campaignSchedule(env, d) {
+  const c = await campaignGet(env, +d.id);
+  if (!c) throw new Error("Issue not found.");
+  if (c.status !== "draft") throw new Error("This issue has already been sent.");
+  if (!d.at) { await env.DB.prepare("UPDATE campaigns SET scheduled_at='' WHERE id=?").bind(c.id).run(); return { ok: true, scheduled_at: "" }; }
+  const t = new Date(d.at);
+  if (isNaN(t)) throw new Error("Pick a valid date and time.");
+  if (t.getTime() < Date.now() + 2 * 60e3) throw new Error("Pick a time at least a few minutes from now.");
+  if (!c.subject.trim() || !c.body.trim()) throw new Error("Add a subject and some content first.");
+  const at = t.toISOString().slice(0, 19).replace("T", " ");
+  await env.DB.prepare("UPDATE campaigns SET scheduled_at=? WHERE id=?").bind(at, c.id).run();
+  return { ok: true, scheduled_at: at };
+}
+// Runs every few minutes (Cloudflare cron): sends issues whose time has come, and finishes any that stopped halfway
+export async function runScheduled(env) {
+  const { results } = await env.DB.prepare("SELECT id FROM campaigns WHERE (status='draft' AND scheduled_at<>'' AND scheduled_at<=datetime('now')) OR status='sending' ORDER BY id").all();
+  for (const { id } of results) {
+    for (let i = 0; i < 20; i++) { const r = await campaignSend(env, id); if (r.done) break; }
+  }
+  return results.length;
 }

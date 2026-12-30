@@ -21,6 +21,8 @@
     // Free consultation booking: paused. "yes" turns the booking API back on
     "BOOKING_OPEN": "no"
   },
+  // Every 5 minutes: sends newsletter issues scheduled for later
+  "triggers": { "crons": ["*/5 * * * *"] },
   // Contact form messages are stored here (Cloudflare dashboard > D1 > bti-contact)
   "d1_databases": [
     { "binding": "DB", "database_name": "bti-contact", "database_id": "251dd146-99fa-427a-991f-4a9cd52e68db" }

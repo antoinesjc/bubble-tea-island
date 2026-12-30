@@ -9,7 +9,7 @@ import { websiteStats } from "./stats.js";
 import { emptyBox, listMessages, messageAction, replyToMessage, spamSenders } from "./messages.js";
 import { ticketSales } from "./sales.js";
 import { subscribe, confirmPage, unsubscribePage, trackOpen, trackClick, nlOverview, nlSubscribers, nlSubscriberSave, nlImport, nlSettingsSave,
-  campaignGet, campaignSave, campaignDelete, campaignPreview, campaignTest, campaignSend, campaignStats, briefApi, briefList, briefPage } from "./newsletter.js";
+  campaignGet, campaignSave, campaignDelete, campaignPreview, campaignTest, campaignSend, campaignStats, briefApi, briefList, briefPage, campaignSchedule, runScheduled } from "./newsletter.js";
 import { recordHit, eventStats } from "./evstats.js";
 import { stripeWebhook, sendTicket, ticketMailStatus } from "./tickets.js";
 import { listHosted, saveHosted, deleteHosted, savePoster, hostedApi, hostedList, hostedPage, servePoster } from "./hosted.js";
@@ -90,6 +90,9 @@ async function admin(request, env, url) {
         if (a === "campaign-send") return json({ ok: true, ...(await campaignSend(env, d.id)) });
         if (a === "subscriber-remove") { await env.DB.prepare("UPDATE subscribers SET brief=0, events=0, removed=1, pending='', removed_at=datetime('now') WHERE id=?").bind(+d.id).run(); return json({ ok: true }); }
       } catch (e) { return json({ ok: false, error: e.message }); }
+    }
+    if (p === "/admin/api/nl/campaign-schedule" && request.method === "POST") {
+      try { return json(await campaignSchedule(env, await request.json())); } catch (e) { return json({ ok: false, error: e.message }); }
     }
     if (p === "/admin/api/ticket-resend" && request.method === "POST") {
       const d = await request.json().catch(() => ({}));
@@ -173,6 +176,8 @@ function withAnalytics(response, env, path) {
 }
 
 export default {
+  // Every 5 minutes: send newsletter issues that were scheduled for now
+  async scheduled(event, env, ctx) { ctx.waitUntil(runScheduled(env).catch(e => console.log("scheduled send failed", e.message))); },
   async fetch(request, env, ctx) {
     const response = await route(request, env, ctx);
     return withAnalytics(response, env, new URL(request.url).pathname);
