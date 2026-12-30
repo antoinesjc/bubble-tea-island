@@ -68,7 +68,7 @@ function wrapEmail({ subject, preheader, body, footer }) {
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#f6f3ee"><tr><td align="center" style="padding:28px 12px">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:620px;background:#ffffff;border-radius:16px">
 <tr><td style="padding:30px 34px 26px">${body}</td></tr></table>
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:620px"><tr><td align="center" style="padding:22px 34px 0"><a href="${SITE}/"><img src="${SITE}/img/logo-email.png" width="94" height="40" alt="Bubble Tea Island" style="display:block;border:0;width:94px;height:auto;margin:0 auto"></a></td></tr>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:620px"><tr><td align="center" style="padding:22px 34px 0"><a href="${SITE}/"><img src="${SITE}/img/logo-email-t.png" width="94" height="40" alt="Bubble Tea Island" style="display:block;border:0;width:94px;height:auto;margin:0 auto"></a></td></tr>
 <tr><td style="padding:10px 34px 20px;font:13px/1.6 ${FONT};color:#7a746d;text-align:center">${footer}</td></tr></table>
 </td></tr></table></body></html>`;
 }
