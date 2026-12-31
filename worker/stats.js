@@ -74,7 +74,7 @@ export async function websiteStats(env, days, all) {
     tot[which] = Object.fromEntries(KPI.map((k, i) => [k, +r.metricValues[i].value]));
   }
   let botVisits = null;
-  if (real) { try { const [bv] = await gaBatch(env, property, [{ dateRanges: [cur], metrics: [{ name: "sessions" }], dimensionFilter: BOTS }]); botVisits = +(bv.rows?.[0]?.metricValues?.[0]?.value || 0); } catch {} }
+  if (real) { try { const [bv] = await gaBatch(env, property, [{ dateRanges: [cur], metrics: [{ name: "sessions" }], dimensionFilter: { andGroup: { expressions: [NOT_404, BOTS] } } }]); botVisits = +(bv.rows?.[0]?.metricValues?.[0]?.value || 0); } catch {} }
   let active = null;
   try { active = await gaRealtime(env, property); } catch {}
 
