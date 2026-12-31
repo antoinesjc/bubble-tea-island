@@ -158,7 +158,7 @@ async function admin(request, env, url) {
       const page = await env.ASSETS.fetch(new Request(origin + "/admin/", { headers: request.headers }));
       return new Response(page.body, { status: page.status, headers: { "content-type": "text/html; charset=utf-8", "cache-control": "no-store" } });
     }
-    if (p === "/admin/events.js" || p === "/admin/newsletter.js") {
+    if (p === "/admin/events.js" || p === "/admin/newsletter.js" || p === "/admin/advisor.js") {
       const js = await env.ASSETS.fetch(new Request(origin + p));
       return new Response(js.body, { status: js.status, headers: { "content-type": "text/javascript; charset=utf-8", "cache-control": "no-store" } });
     }
