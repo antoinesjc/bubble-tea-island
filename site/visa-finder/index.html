@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Taiwan visa finder: which visa fits you? · Bubble Tea Island</title>
+<meta name="description" content="Pick why you're coming to Taiwan, answer two or three questions, and see the visas and permits that fit: Gold Card, work permit, digital nomad, working holiday, student and more.">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/img/icon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,400;0,500;0,600;0,700;1,700&family=Roboto:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site.css">
+</head>
+<body data-page="moving">
+<a class="skip" href="#main">Skip to content</a>
+<div class="nav">
+  <div class="bar">
+    <a href="/" aria-label="Bubble Tea Island home"><img src="/img/logo.webp" alt="Bubble Tea Island" width="94" height="40"></a>
+    <button class="menu" type="button" aria-expanded="false" aria-controls="mainnav" aria-label="Open menu"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    <nav aria-label="Main" id="mainnav">
+      <a href="/our-events/" data-k="ours">Our events<span class="ntag" aria-hidden="true">🧋</span></a>
+      <a href="/events/" data-k="events">More events in Taipei</a>
+      <a href="/jobs/" data-k="jobs">Jobs</a>
+      <a href="/guides/" data-k="guides">Guides</a>
+      <a href="/moving-to-taipei/" data-k="moving">Moving to Taipei</a>
+      <a href="/about/" data-k="about">About</a>
+      <a href="/contact/" data-k="contact">Contact</a>
+      <a class="mob" href="#join">Newsletter</a>
+    </nav>
+    <a class="pill" href="/contact/">Contact us</a>
+  </div>
+</div>
+
+<main id="main">
+<style>
+.vf{background:var(--tint);padding:56px 0 64px;position:relative;overflow:hidden}
+.vf::after{content:"";position:absolute;right:-120px;top:-80px;width:420px;height:420px;border-radius:50%;background:var(--mint);opacity:.45;z-index:0}
+.vf .wrap{position:relative;z-index:1}
+.vf h1{font-size:clamp(32px,4.2vw,50px);max-width:13em}
+.vf .intro{max-width:36em;font-size:18px;font-weight:400;margin:14px 0 30px}
+.vbox{background:#fff;border-radius:20px;box-shadow:0 18px 50px rgba(65,117,78,.12);padding:32px;max-width:980px;min-height:300px}
+.purps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.purp{text-decoration:none;display:flex;gap:14px;align-items:center;text-align:left;padding:18px;border-radius:14px;border:1.5px solid #ece4da;background:#fffdfa;cursor:pointer;font:inherit;color:var(--ink);transition:border-color .15s,transform .15s}
+.purp:hover{border-color:var(--green);transform:translateY(-2px)}
+.purp:focus-visible,.opt:focus-visible{outline:3px solid var(--mint);outline-offset:2px}
+.purp .ic{flex:none;width:52px;height:52px;border-radius:14px;background:#eef4ef;color:var(--green);display:grid;place-items:center}
+.purp b{display:block;font:600 19px Poppins,sans-serif}
+.purp span span{display:block;font-size:14px;color:#62676b;font-weight:400;line-height:1.4;margin-top:2px}
+.vtop{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:22px}
+.back{border:0;background:none;font:500 15px Poppins,sans-serif;color:var(--green);cursor:pointer;padding:6px 0;display:inline-flex;gap:6px;align-items:center}
+.dots{display:flex;gap:6px}
+.dots i{width:28px;height:5px;border-radius:5px;background:#ece4da}
+.dots i.on{background:var(--green)}
+.crumb{font:500 14px Poppins,sans-serif;color:#7a6f63}
+.vq h2{font-size:clamp(22px,2.4vw,28px);margin-bottom:6px;max-width:26em}
+.vq .help{margin:0 0 20px;font-weight:400;color:#5d6266;max-width:40em}
+.opts{display:grid;gap:10px;margin-top:18px}
+.opt{display:flex;justify-content:space-between;align-items:center;gap:16px;width:100%;text-align:left;padding:16px 20px;border-radius:12px;border:1.5px solid #ece4da;background:#fff;font:500 16.5px/1.4 Poppins,sans-serif;color:var(--ink);cursor:pointer}
+.opt small{display:block;font-weight:400;font-size:14px;color:#6b7074;margin-top:2px}
+.opt::after{content:"";flex:none;width:9px;height:9px;border-right:2px solid var(--green);border-top:2px solid var(--green);transform:rotate(45deg);opacity:.5}
+.opt:hover{border-color:var(--green);background:#f7faf7}
+.opt:hover::after{opacity:1}
+.vstep{animation:vin .28s ease both}
+@keyframes vin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.vstep{animation:none}.purp{transition:none}}
+.vres .lead{font:600 14px Poppins,sans-serif;color:var(--green);margin-bottom:6px}
+.vres h2{font-size:clamp(24px,2.6vw,32px);margin-bottom:8px}
+.vres .sum{margin:0 0 6px;font-weight:400;color:#4b5054;max-width:44em}
+.vnote{margin:14px 0 0;padding:14px 16px;border-radius:12px;background:#fbf1e5;font-weight:400;font-size:15.5px;max-width:52em}
+.rcard{border:1.5px solid #ece4da;border-radius:16px;padding:22px 24px;margin-top:16px;background:#fff}
+.rcard.best{border-color:var(--green);box-shadow:0 8px 24px rgba(65,117,78,.1)}
+.rcard .tag{display:inline-block;font:600 12.5px Poppins,sans-serif;padding:4px 11px;border-radius:999px;background:#eef4ef;color:var(--green);margin-bottom:10px}
+.rcard.best .tag{background:var(--green);color:#fff}
+.rcard h3{font:700 21px/1.3 Poppins,sans-serif;margin-bottom:6px}
+.rcard p{margin:0 0 12px;font-weight:400;color:#41464a}
+.rcard ul{margin:0 0 16px;padding:0;list-style:none;display:grid;gap:7px;font-size:15.5px;font-weight:400}
+.rcard li{padding-left:24px;position:relative}
+.rcard li::before{content:"";position:absolute;left:2px;top:7px;width:12px;height:7px;border-left:2px solid var(--green);border-bottom:2px solid var(--green);transform:rotate(-45deg)}
+.rcard .go{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+.rcard .go a.more{font-size:15px}
+.also{margin-top:28px;font:600 17px Poppins,sans-serif}
+.share{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:28px;padding-top:22px;border-top:1px solid #f0e9e1}
+.share button{font:500 15px Poppins,sans-serif;border-radius:999px;padding:10px 18px;cursor:pointer;border:0;background:#f3ede6;color:var(--ink)}
+.share button:hover{background:#eadfd2}
+.share .ok{font-size:14px;color:var(--green)}
+.vfine{font-size:14px;color:#6b6f73;font-weight:400;margin-top:18px;max-width:52em}
+.after{padding:64px 0 80px}
+.after .cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:22px}
+.after a.c{display:block;padding:22px;border-radius:14px;border:1px solid #ececec;text-decoration:none;color:var(--ink);background:#fff}
+.after a.c:hover{border-color:var(--green)}
+.after a.c b{display:block;font:600 18px Poppins,sans-serif;margin-bottom:4px}
+.after a.c span{font-size:15px;color:#555;font-weight:400}
+@media(max-width:860px){.purps{grid-template-columns:1fr 1fr}.after .cols{grid-template-columns:1fr}}
+@media(max-width:560px){.vbox{padding:20px;border-radius:16px}.purps{grid-template-columns:1fr;gap:10px}.purp{padding:14px}.purp .ic{width:44px;height:44px}.vf{padding:36px 0 44px}.vf .intro{font-size:16.5px;margin-bottom:22px}.rcard{padding:18px}}
+</style>
+<section class="vf">
+  <div class="wrap">
+    <h1>Which Taiwan visa fits you?</h1>
+    <p class="intro">Tell us why you're coming and answer two or three questions. You'll get the routes that fit, and the guide that explains each one.</p>
+    <div class="vbox" id="vbox" aria-live="polite">
+      <div class="vstep">
+        <h2 style="font-size:22px;margin-bottom:18px">What brings you to Taiwan?</h2>
+        <div class="purps">
+          <a class="purp" href="#p=visit" data-p="visit"><span class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="7" width="16" height="13" rx="2"/><path d="M9 7V4h6v3M9 11v5M15 11v5"/></svg></span><span><b>Visit</b><span>A holiday, a business trip or seeing friends</span></span></a>
+          <a class="purp" href="#p=work" data-p="work"><span class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5h6v2M3 12h18"/></svg></span><span><b>Work</b><span>A job here, a job hunt, or remote work</span></span></a>
+          <a class="purp" href="#p=move" data-p="move"><span class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10M10 20v-6h4v6"/></svg></span><span><b>Move</b><span>Joining family, or settling here for good</span></span></a>
+          <a class="purp" href="#p=study" data-p="study"><span class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2.5 9 2.5 12 0v-5M22 9v6"/></svg></span><span><b>Study</b><span>A degree, Mandarin classes or an exchange</span></span></a>
+          <a class="purp" href="#p=startup" data-p="startup"><span class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></svg></span><span><b>Startup</b><span>Founding or running a company</span></span></a>
+          <a class="purp" href="#p=other" data-p="other"><span class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14M12 17.5h.01"/></svg></span><span><b>Other</b><span>Hong Kong and Macau, citizenship, pets</span></span></a>
+        </div>
+      </div>
+    </div>
+    <p class="vfine">A general overview, checked in December 2026, not legal advice. Rules change, so confirm with the agency concerned before you apply. Prefer quick answers? <a href="/faq/">Read the FAQ</a>.</p>
+  </div>
+</section>
+
+<section class="after">
+  <div class="wrap">
+    <h2>Once you know your route</h2>
+    <div class="cols">
+      <a class="c" href="/moving-to-taipei/"><b>Plan the move</b><span>What to do before you fly, in your first week and in your first month.</span></a>
+      <a class="c" href="/guides/arc-aprc-work-permit-re-entry-taiwan-explained/"><b>Understand the paperwork</b><span>Visa, work permit, ARC and APRC: what each one does.</span></a>
+      <a class="c" href="/contact/?topic=move"><b>Talk it through</b><span>Stuck between two routes? Tell us your situation and we'll help.</span></a>
+    </div>
+  </div>
+</section>
+
+<script>
+(function(){
+var G="/guides/";
+var R={
+ visafree:{t:"Visa-free entry",tag:"Visit",s:"Many passports can come for a short stay with no visa at all.",f:["Up to 90 days for most of Europe, the US, the UK, Canada, Australia, New Zealand, Japan and Korea; 30 days for Singapore and Malaysia","Your passport needs six months of validity on arrival (US and Japanese passports only need to cover your stay)","You can't work here on it, and it usually can't be turned into residence from inside Taiwan"],u:"https://www.boca.gov.tw/cp-149-4486-7785a-2.html",c:"Check the official list"},
+ visa:{t:"eVisa or visitor visa",tag:"Visit",s:"If your passport isn't on the visa-free list, or you need longer than it allows, apply before you travel.",f:["Some nationalities can get an eVisa online: NT$1,600, for stays of up to 30 days","Everyone else applies for a visitor visa at the Taiwan office covering their country","The stay allowed depends on your nationality and the purpose of your trip"],u:"https://visawebapp.boca.gov.tw/BOCA_EVISA/MRV04FORM.do",c:"Check eVisa eligibility"},
+ nomad:{t:"Digital nomad visa",tag:"Remote work",s:"For remote workers whose employer or clients are outside Taiwan.",f:["Only for nationals of visa-exempt countries","Income of about US$20,000 a year if you're 20 to 29, about US$40,000 from 30, plus around US$10,000 in the bank","Stays of up to two years since the 2026 rule changes; no work for Taiwanese clients"],u:G+"taiwan-digital-nomad-visa-a-great-way-to-stay-longer-in-taiwan/"},
+ whv:{t:"Working holiday visa",tag:"Under 31",s:"A year to live, travel and work, with no job offer and no sponsor.",f:["For citizens of 17 partner countries, including Belgium, France, Germany, the Netherlands and the UK, usually aged 18 to 30","180 days, extendable once in Taiwan to a year in total; work without a separate permit","One time only, and it can't be converted, so use the year to line up your next route"],u:G+"taiwan-working-holiday-visa/"},
+ esv:{t:"Employment-seeking visa",tag:"Job hunt",s:"Six months on the ground to find a professional job, no offer needed.",f:["Qualify with recent pay of at least NT$47,971 a month, or a degree from a top-1,500 university earned in the past year","Multiple entries for six months; you need NT$100,000 in funds and health insurance","You can't work on it. Once hired, your employer applies for your work permit"],u:G+"taiwan-employment-seeking-visa/"},
+ gold:{t:"Employment Gold Card",tag:"Open work permit",s:"Visa, open work permit, ARC and re-entry permit in one card. No employer needed.",f:["You qualify through your field and track record, for example a high recent salary, awards or a recognised role","Work for anyone, freelance or run your own company; valid 1 to 3 years and renewable","Faster permanent residency (3 years), and your spouse can get their own work permit"],u:G+"taiwan-employment-gold-card-guide/"},
+ permit:{t:"Work permit through your employer",tag:"Job offer",s:"The standard route: your Taiwanese employer applies for your permit once you've signed.",f:["Professional jobs usually need a salary of at least NT$47,971 a month","Plus a degree and two years' experience, or a degree from one of the world's top 1,500 universities","Tied to that employer and that job; you then apply for your ARC within 30 days"],u:G+"arc-aprc-work-permit-re-entry-taiwan-explained/",m:[G+"how-i-d-actually-go-about-finding-a-job-in-taiwan/","How to find a job in Taiwan"]},
+ top200:{t:"Two-year permit for top-200 graduates",tag:"No sponsor",s:"Graduates of the world's top 200 universities can apply for a work permit themselves.",f:["Bachelor's degree or higher from a university on the Ministry of Education's top-200 list","Valid two years, not tied to one employer","A good way to arrive, look around and change jobs freely"],u:G+"taiwan-2026-foreign-professionals-act-changes/"},
+ grad:{t:"Two years of open work after graduating",tag:"Taiwanese graduates",s:"Since 2026, graduates of Taiwanese universities can stay and work freely for up to two years.",f:["Associate degree or higher from a Taiwanese university or college","Full-time, part-time or freelance, with no work permit","Change your residence purpose soon after your diploma; then the points system or a standard permit"],u:G+"from-cap-gown-to-career-starting-work-in-taiwan-after-graduation/"},
+ student:{t:"Student resident visa",tag:"Degree",s:"Get admitted, then apply for a resident visa and an ARC.",f:["Almost 500 English-taught degree programmes across 40+ universities","Apply for your ARC within 30 days of arriving; part-time work up to 20 hours a week with a permit","After graduating, you can stay and work for up to two years"],u:G+"can-you-study-in-taiwan-without-speaking-chinese-yes-here-s-how/"},
+ mandarin:{t:"Residence for Mandarin study",tag:"Language centre",s:"Study at a university language centre, and switch to residence after four months.",f:["At least 15 hours of class a week at a centre attached to an accredited university","Start on visa-free entry or a visitor visa for study","After four months of study, with the next three months paid, apply for a resident visa and ARC"],u:G+"studying-chinese-in-taiwan-when-it-s-worth-it-and-when-it-s-not/",m:[G+"tocfl-chinese-exam-guide/","The TOCFL exam"]},
+ entre:{t:"Entrepreneur visa",tag:"Funded startup",s:"Residence for founders of innovative startups, based on funding or traction.",f:["NT$2 million or more from VC, the government angel fund or an approved crowdfunding platform","Or your own Taiwanese company with at least NT$1 million invested, among other criteria such as patents or awards","Renewal depends on how the business does: revenue, spending and local hires"],u:G+"starting-a-company-in-taiwan-as-a-foreigner/"},
+ ownco:{t:"Sponsor yourself through your own company",tag:"Founder",s:"Set up a Taiwanese company that applies for your own work permit.",f:["Usually a limited company with at least NT$500,000 in capital","To keep sponsoring you after the first year, revenue of around NT$3 million","One to two months to register, plus an accountant for the bi-monthly tax filings"],u:G+"starting-a-company-in-taiwan-as-a-foreigner/"},
+ family:{t:"Residence as a dependant",tag:"Family",s:"Your spouse and minor children can live here based on your ARC or Gold Card.",f:["They get their own ARCs, tied to yours","Spouses of Gold Card holders can get their own open work permit since 2026","Public schools are free; international schools cost about NT$400,000 to NT$1,100,000 a year"],u:G+"bringing-your-family-to-taiwan/"},
+ spouse:{t:"Resident visa to join your Taiwanese spouse",tag:"Family",s:"Register your marriage, then apply for a resident visa and an ARC.",f:["You can't apply on this basis after entering visa-free: apply from abroad or on a visitor visa","With this ARC you can work without a work permit","Naturalisation becomes possible after three years of residence"],u:"https://www.boca.gov.tw/np-166-2.html",c:"See the official requirements",m:["/faq/#i-m-married-to-a-taiwanese-citizen-how-do-i-get-residence","Our quick answer"]},
+ aprc:{t:"Permanent residency (APRC)",tag:"Stay for good",s:"Live and work here with no employer, no renewals and an open work permit.",f:["5 years on a work permit, 3 with a Gold Card; less with a Taiwanese degree, 1 year for top earners","At least 183 days a year in Taiwan on average, and income over twice the minimum wage","Application fee NT$10,000"],u:G+"taiwan-permanent-residency-aprc/"},
+ citizen:{t:"Naturalisation",tag:"Citizenship",s:"Becoming Taiwanese is possible, but usually means giving up your nationality.",f:["Usually five years with 183+ days a year in Taiwan, or three if married to a Taiwanese citizen","Basic Mandarin and a test on citizens' rights and duties","Recognised high-level professionals can keep their nationality, after two years"],u:"/faq/#citizenship",c:"Read the quick answers",m:["https://www.ris.gov.tw/documents/html/en/5/763.html","High-level professional route"]},
+ hk:{t:"Rules for Hong Kong and Macau residents",tag:"HK and Macau",s:"You're not covered by the rules for foreigners: entry, residence and settlement follow their own regulations.",f:["You enter on an entry permit rather than a visa","You can apply for the Gold Card, with extra identity forms","Settlement follows separate conditions; the Taiwan-Hong Kong Services and Exchanges Office can advise"],u:"/faq/#hong-kong-and-macau",c:"Read the quick answers"},
+ pet:{t:"Bringing your dog or cat",tag:"Pets",s:"Possible, but start four to six months before you move.",f:["Microchip, rabies vaccine and, from most countries, an antibody test 90 days before travel","Import permit at least 20 days before arrival","Usually 7 days of quarantine"],u:G+"bringing-a-pet-to-taiwan/"},
+ contact:{t:"Talk it through with us",tag:"Help",s:"Your case doesn't fit a box? Tell us about it and we'll point you to the right route.",f:["We've lived and worked here for years, in Mandarin","We'll tell you which routes are realistic, and what to prepare","For formal legal advice, we'll point you to a licensed immigration lawyer"],u:"/contact/?topic=move",c:"Send us a message"}
+};
+var P={
+ visit:{n:"Visit",q:[
+  {k:"pass",q:"Is your passport on Taiwan's visa-free list?",h:"Not sure? Most European, North American and Oceanian passports are.",o:[["90","Yes, for 90 days","Most of Europe, the US, the UK, Canada, Australia, New Zealand, Japan, Korea"],["30","Yes, for 30 days or less","For example Singapore or Malaysia"],["no","No, or I'm not sure"]]},
+  {k:"len",q:"How long do you want to stay?",o:[["short","A few weeks"],["mid","Up to three months"],["long","Longer, and I work remotely"]]}],
+  r:function(a){if(a.pass=="no")return{ids:["visa","contact"],note:a.len=="long"?"The digital nomad visa is only open to visa-exempt nationalities, so a longer stay means another route: a job, study or family. The work and study paths in this finder show them.":""};
+   if(a.len=="long")return{ids:["nomad","visafree","whv"]};
+   if(a.pass=="30"&&a.len!="short")return{ids:["visa","visafree"],note:"A 30-day visa-free stay is too short for this trip, so apply for a visitor visa before you travel."};
+   return{ids:["visafree"],note:"Fill in the online arrival card a few days before you land."}}},
+ work:{n:"Work",q:[
+  {k:"src",q:"Where will your income come from?",o:[["offer","A Taiwanese employer: I have an offer"],["look","A Taiwanese employer: I'm still looking"],["remote","An employer or clients outside Taiwan"],["self","My own business in Taiwan"]]},
+  {k:"exp",q:"Which describes you best?",h:"Be honest: a well-documented case under one route beats a stretch under another.",when:function(a){return a.src=="offer"||a.src=="look"},o:[["senior","Senior in my field","A high salary, awards, or a recognised role"],["pro","A few years' experience, or a degree from a well-ranked university"],["tw","I'm graduating, or recently graduated, from a Taiwanese university"],["early","Early in my career"]]},
+  {k:"young",q:"Are you under 31, with a passport from a working holiday country?",h:"Australia, Austria, Belgium, Canada, the Czech Republic, France, Germany, Hungary, Ireland, Japan, Korea, Luxembourg, the Netherlands, New Zealand, Poland, Slovakia or the UK.",when:function(a){return a.src!="self"&&a.exp!="tw"&&a.exp!="senior"},o:[["yes","Yes"],["no","No"]]}],
+  r:function(a){var y=a.young=="yes";
+   if(a.src=="self")return{ids:["gold","entre","ownco"],note:"Running your own business here works best with a Gold Card, whose open permit covers it. Otherwise, it's the entrepreneur visa or a company that sponsors you."};
+   if(a.src=="remote")return{ids:["nomad"].concat(y?["whv"]:[],["gold"]),note:"Only nationals of visa-exempt countries can apply for the digital nomad visa."};
+   if(a.exp=="tw")return{ids:a.src=="offer"?["grad","permit"]:["grad","esv"]};
+   if(a.src=="offer"){if(a.exp=="senior")return{ids:["gold","permit"],note:"If you meet a Gold Card criterion, it's usually better than an employer permit: you can change jobs freely and reach permanent residency faster."};
+    return{ids:["permit"].concat(a.exp=="pro"?["top200"]:[],y?["whv"]:[]),note:a.exp=="early"?"Most professional permits need two years of experience or a degree from a top-1,500 university. If you have neither, check with the employer before you resign from anything.":""}}
+   if(a.exp=="senior")return{ids:["gold","esv"]};
+   if(a.exp=="pro")return{ids:["esv","top200"].concat(y?["whv"]:[])};
+   return{ids:(y?["whv","esv"]:["esv","contact"])}}},
+ move:{n:"Move",q:[
+  {k:"sit",q:"What's your situation?",o:[["here","I already live here and want to stay for good"],["spouse","I'm married to a Taiwanese citizen"],["fam","My spouse or parent works here, or has a Gold Card"],["new","I want to move here, but I don't have a route yet"]]},
+  {k:"yrs",q:"How long have you lived here legally?",h:"Count years with at least 183 days a year in Taiwan.",when:function(a){return a.sit=="here"},o:[["1","Less than 3 years"],["3","3 to 5 years"],["5","More than 5 years"]]},
+  {k:"gc",q:"Do you hold a Gold Card, or a degree from a Taiwanese university?",when:function(a){return a.sit=="here"},o:[["gold","A Gold Card"],["deg","A Taiwanese degree"],["no","Neither"]]}],
+  r:function(a){
+   if(a.sit=="spouse")return{ids:["spouse","citizen"]};
+   if(a.sit=="fam")return{ids:["family"]};
+   if(a.sit=="new")return{ids:["gold","nomad","whv","esv"],note:"These four don't need a job offer first. For a tailored answer, go back and pick Work."};
+   var now=a.yrs=="5"||(a.yrs=="3"&&a.gc!="no");
+   return{ids:["aprc","citizen"].concat(a.gc=="gold"?[]:["gold"]),note:now?"From what you've told us, you may already be able to apply for permanent residency. Check your days in Taiwan for each year before you do.":"Not yet, most likely. Keep counting your days: an average of 183 a year. A Gold Card or a Taiwanese degree would shorten the wait."}}},
+ study:{n:"Study",q:[
+  {k:"what",q:"What do you want to study?",o:[["deg","A full degree","Bachelor's, master's or PhD"],["zh","Mandarin at a university language centre"],["short","A short course, a summer school or an exchange"]]},
+  {k:"dur",q:"For how long?",when:function(a){return a.what=="zh"},o:[["lt","Up to three months"],["ge","Four months or more"]]}],
+  r:function(a){if(a.what=="deg")return{ids:["student","grad"]};
+   if(a.what=="zh")return{ids:a.dur=="ge"?["mandarin","visafree"]:["visafree","mandarin"],note:a.dur=="ge"?"":"A short course fits in a visa-free stay if your passport allows 90 days. Otherwise, apply for a visitor visa for study."};
+   return{ids:["visafree","student"],note:"Short courses usually fit in a visa-free stay. For a semester exchange, your host university will tell you which visa to request."}}},
+ startup:{n:"Startup",q:[
+  {k:"st",q:"Where is your business at?",o:[["fund","I've raised NT$2 million or more","From VC, angels or crowdfunding"],["co","I have a Taiwanese company with NT$1 million or more invested"],["idea","An idea, or self-funded so far"],["abroad","My company and clients are outside Taiwan"]]},
+  {k:"sr",q:"Do you have a strong track record in your field?",h:"For example a high salary, awards, or a recognised role. This is what the Gold Card looks at.",o:[["yes","Yes"],["no","Not really"]]}],
+  r:function(a){var m={fund:["entre"],co:["entre","ownco"],idea:["ownco","entre"],abroad:["nomad"]}[a.st];
+   return{ids:a.sr=="yes"?["gold"].concat(m):m.concat(a.st=="abroad"?["contact"]:[]),note:a.sr=="yes"?"With a Gold Card you can run your own company without the capital rules for sponsoring your own permit.":""}}},
+ other:{n:"Other",q:[
+  {k:"x",q:"Which of these describes you?",o:[["hk","I'm a Hong Kong or Macau resident"],["cit","I want Taiwanese citizenship"],["pet","I'm bringing a dog or cat"],["else","Something else"]]}],
+  r:function(a){return{ids:{hk:["hk","gold"],cit:["citizen","aprc"],pet:["pet"],else:["contact"]}[a.x]}}}
+};
+var box=document.getElementById("vbox"),home=box.innerHTML;
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function parse(){var a={};location.hash.slice(1).split("&").forEach(function(kv){var p=kv.split("=");if(p[0]&&p[1])a[decodeURIComponent(p[0])]=decodeURIComponent(p[1])});return a}
+function hashOf(a){return"#"+Object.keys(a).map(function(k){return k+"="+encodeURIComponent(a[k])}).join("&")}
+function qs(p,a){return P[p].q.filter(function(q){return!q.when||q.when(a)})}
+function track(n,p){try{if(window.gtag)gtag("event",n,p)}catch(e){}}
+function render(){
+ var a=parse(),p=a.p;
+ if(!p||!P[p]){box.innerHTML=home;return}
+ var list=qs(p,a),next=null,i;
+ for(i=0;i<list.length;i++){if(!a[list[i].k]){next=list[i];break}}
+ var dots='<span class="dots" aria-hidden="true">'+list.map(function(q,j){return'<i class="'+(j<=i?"on":"")+'"></i>'}).join("")+"</span>";
+ var top='<div class="vtop"><button type="button" class="back" data-back>&larr; Back</button><span class="crumb">'+esc(P[p].n)+"</span>"+(next?dots:"")+"</div>";
+ if(next){
+  box.innerHTML=top+'<div class="vstep vq"><h2 tabindex="-1">'+esc(next.q)+"</h2>"+(next.h?'<p class="help">'+esc(next.h)+"</p>":"")+'<div class="opts">'+next.o.map(function(o){return'<button type="button" class="opt" data-k="'+next.k+'" data-v="'+o[0]+'"><span>'+esc(o[1])+(o[2]?"<small>"+esc(o[2])+"</small>":"")+"</span></button>"}).join("")+"</div></div>";
+ }else{
+  var res=P[p].r(a),ids=res.ids;
+  track("visa_finder_result",{purpose:p,best:ids[0]});
+  var card=function(id,j){var r=R[id];var ext=/^https?:/.test(r.u);
+   return'<article class="rcard'+(j==0?" best":"")+'"><span class="tag">'+(j==0?"Best fit":esc(r.tag))+"</span><h3>"+esc(r.t)+"</h3><p>"+esc(r.s)+"</p><ul>"+r.f.map(function(x){return"<li>"+esc(x)+"</li>"}).join("")+'</ul><div class="go"><a class="pill'+(j==0?"":" line")+'" href="'+r.u+'"'+(ext?' target="_blank" rel="noopener"':"")+">"+esc(r.c||"Read the guide")+"</a>"+(r.m?'<a class="more" href="'+r.m[0]+'"'+(/^https?:/.test(r.m[0])?' target="_blank" rel="noopener"':"")+">"+esc(r.m[1])+"</a>":"")+"</div></article>"};
+  box.innerHTML=top+'<div class="vstep vres"><p class="lead">Your result</p><h2 tabindex="-1">'+(ids.length>1?"Your best route, and "+(ids.length-1)+" more to compare":"Here's your route")+"</h2>"+(res.note?'<p class="vnote">'+esc(res.note)+"</p>":"")+card(ids[0],0)+(ids.length>1?'<p class="also">Also worth a look</p>'+ids.slice(1).map(function(id){return card(id,1)}).join(""):"")+'<div class="share"><button type="button" data-share>Share this result</button><button type="button" data-restart>Start over</button><span class="ok" role="status"></span></div></div>';
+ }
+ var h=box.querySelector("h2[tabindex]");if(h&&document.activeElement&&box.contains(document.activeElement)===false&&window._vfFocus){h.focus({preventScroll:true})}
+}
+box.addEventListener("click",function(e){
+ var t=e.target.closest("[data-p],[data-k],[data-back],[data-restart],[data-share]");if(!t)return;
+ var a=parse();window._vfFocus=true;
+ if(t.dataset.p){e.preventDefault();a={p:t.dataset.p};track("visa_finder_start",{purpose:t.dataset.p})}
+ else if(t.dataset.k){a[t.dataset.k]=t.dataset.v}
+ else if(t.hasAttribute("data-back")){var l=qs(a.p,a).filter(function(q){return a[q.k]});if(l.length){var last=l[l.length-1].k;delete a[last]}else a={}}
+ else if(t.hasAttribute("data-restart")){a={}}
+ else if(t.hasAttribute("data-share")){var url=location.href,ok=box.querySelector(".ok");
+  if(navigator.share){navigator.share({title:"Which Taiwan visa fits you?",url:url}).catch(function(){})}
+  else if(navigator.clipboard){navigator.clipboard.writeText(url).then(function(){ok.textContent="Link copied."})}
+  else{ok.textContent=url}
+  track("visa_finder_share",{purpose:a.p});return}
+ var h=Object.keys(a).length?hashOf(a):"";
+ history.pushState(null,"",h||location.pathname);render();
+ var top=box.getBoundingClientRect().top;if(top<70||top>window.innerHeight*.5)window.scrollTo({top:window.scrollY+top-90,behavior:"smooth"});
+});
+window.addEventListener("popstate",render);
+render();
+})();
+</script>
+
+</main>
+<footer>
+  <div class="wrap fnl" id="join">
+    <div><h3>Get the Bubble Tea Island newsletter</h3><p>Events in Taipei, who's hiring and what changed for foreigners in Taiwan. Twice a month, free.</p></div>
+    <form data-subscribe>
+      <label for="fnl-email" class="sr">Your email</label>
+      <input id="fnl-email" name="email" type="email" placeholder="you@example.com" required autocomplete="email"><input type="text" name="website" tabindex="-1" autocomplete="off" class="hp" aria-hidden="true">
+      <button class="pill" type="submit">Subscribe</button>
+      <div class="nlmsg" role="status"></div>
+    </form>
+  </div>
+  <div class="wrap cols">
+    <div class="fbrand">
+      <img class="flogo" src="/img/logo-white.png" alt="Bubble Tea Island" width="113" height="48">
+      <p style="margin:14px 0 0;max-width:24em">Events, jobs and honest guides for internationals building a life in Taipei.</p>
+      <div class="fsoc">
+        <a href="https://www.instagram.com/thebubbleteaisland/" aria-label="Instagram" target="_blank" rel="noopener"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1.1" fill="currentColor" stroke="none"/></svg></a>
+        <a href="https://www.linkedin.com/company/bubble-tea-island/" aria-label="LinkedIn" target="_blank" rel="noopener"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.75h4V21H3zM9.5 9.75h3.8v1.6h.05c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.78 2.6 4.78 6V21h-4v-5c0-1.2-.02-2.73-1.7-2.73-1.7 0-1.95 1.3-1.95 2.65V21h-4z"/></svg></a>
+      </div>
+    </div>
+    <details class="fcol" open><summary><h3>Explore</h3></summary><ul><li><a href="/our-events/">Our events</a></li><li><a href="/events/">More events in Taipei</a></li><li><a href="/jobs/">Jobs</a></li><li><a href="/guides/">Guides</a></li><li><a href="/moving-to-taipei/">Moving to Taipei</a></li><li><a href="/visa-finder/">Visa finder</a></li><li><a href="/taiwan-organisations-directory/">Organisations directory</a></li><li><a href="https://www.mandarinzest.com" target="_blank" rel="noopener">Learn Mandarin</a></li></ul></details>
+    <details class="fcol" open><summary><h3>About</h3></summary><ul><li><a href="/about/">About</a></li><li><a href="/contact/">Contact</a></li><li><a href="/faq/">FAQ</a></li><li><a href="/privacy/">Privacy</a></li><li><a href="/event-terms/">Event terms</a></li><li><a href="https://polylocal.eu" target="_blank" rel="noopener">Polylocal</a></li></ul></details>
+  </div>
+  <div class="wrap base">© 2026 Bubble Tea Island</div>
+  <script>if(matchMedia('(max-width:640px)').matches)document.querySelectorAll('footer details.fcol').forEach(d=>d.open=false)</script>
+</footer>
+
+<div class="nlpop" id="nlpop" role="dialog" aria-modal="true" aria-labelledby="nlpop-h" hidden>
+  <div class="nlpop-card">
+    <button class="nlpop-x" type="button" aria-label="Close" data-nlpop-close>×</button>
+    <div class="nlpop-top"><img src="/img/logo.webp" alt="Bubble Tea Island" width="120" height="51" loading="lazy"></div>
+    <div class="nlpop-body">
+      <h2 id="nlpop-h">Taipei, in your inbox <span aria-hidden="true">🧋</span></h2>
+      <p>The best upcoming events, who's hiring internationals, and what changed for foreigners in Taiwan. Twice a month, free.</p>
+      <form data-subscribe data-pop><label for="pop-email" class="sr">Your email</label><input id="pop-email" name="email" type="email" placeholder="you@example.com" required autocomplete="email"><input type="text" name="website" tabindex="-1" autocomplete="off" class="hp" aria-hidden="true"><button class="pill" type="submit">Subscribe</button><div class="nlmsg" role="status"></div></form>
+      <button class="nlpop-no" type="button" data-nlpop-close>No thanks</button>
+    </div>
+  </div>
+</div>
+<script>
+{
+const navw=document.querySelector('.nav'),mb=document.querySelector('.menu');
+if(mb)mb.addEventListener('click',()=>{const o=navw.classList.toggle('open');mb.setAttribute('aria-expanded',o);mb.setAttribute('aria-label',o?'Close menu':'Open menu')});
+if(navw)navw.querySelectorAll('nav a').forEach(a=>{if(a.dataset.k===document.body.dataset.page)a.setAttribute('aria-current','page');a.addEventListener('click',()=>{navw.classList.remove('open');mb.setAttribute('aria-expanded','false')})});
+}
+{
+// Newsletter sign-up forms (any form with data-subscribe): subscribes straight away (no confirmation email)
+document.querySelectorAll('form[data-subscribe]').forEach(f=>f.addEventListener('submit',async e=>{e.preventDefault();const b=f.querySelector('button'),m=f.querySelector('.nlmsg');const d=Object.fromEntries(new FormData(f));b.disabled=true;
+try{const r=await fetch('/api/subscribe',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(d)});const j=await r.json();
+if(m)m.textContent=j.ok?(j.already?"You're already subscribed. Thanks!":"You're subscribed. Thanks! The next newsletter will land in your inbox."):(j.error||'Something went wrong.');if(j.ok){try{localStorage.setItem('bti_nl','sub')}catch(_){};if(f.hasAttribute('data-pop'))setTimeout(()=>window.btiPopClose&&btiPopClose(),2200)}if(j.ok&&!j.already)f.reset();if(j.ok&&window.gtag)gtag('event','generate_lead',{form:'newsletter'})}
+catch(x){if(m)m.textContent='Something went wrong. Please try again.'}b.disabled=false}));
+// Newsletter pop-up: after 20 s, once; hidden 30 days after closing, never after subscribing
+{const P=document.getElementById('nlpop');
+ const seen=()=>{try{const v=localStorage.getItem('bti_nl');return v==='sub'||(v&&Date.now()-+v<30*864e5)}catch(_){return true}};
+ let last=null;
+ window.btiPopClose=()=>{if(P.hidden)return;P.hidden=true;document.removeEventListener('keydown',key);try{if(localStorage.getItem('bti_nl')!=='sub')localStorage.setItem('bti_nl',String(Date.now()))}catch(_){};if(last&&last.focus)last.focus()};
+ const key=e=>{if(e.key==='Escape')btiPopClose();if(e.key==='Tab'){const f=[...P.querySelectorAll('button,input:not(.hp)')];const i=f.indexOf(document.activeElement);if(e.shiftKey&&i<=0){e.preventDefault();f[f.length-1].focus()}else if(!e.shiftKey&&i===f.length-1){e.preventDefault();f[0].focus()}}};
+ P.addEventListener('click',e=>{if(e.target===P||e.target.closest('[data-nlpop-close]'))btiPopClose()});
+ const busy=()=>[...document.querySelectorAll('[aria-modal="true"],dialog[open]')].some(d=>d!==P&&d.offsetParent!==null)||(document.activeElement&&document.activeElement.matches('input,textarea,select')&&!P.contains(document.activeElement));
+ const show=()=>{if(seen())return;if(busy()){setTimeout(show,10000);return}last=document.activeElement;P.hidden=false;document.addEventListener('keydown',key);setTimeout(()=>P.querySelector('input[type=email]').focus({preventScroll:true}),50)};
+ if(!/^\/(links|admin)\b/.test(location.pathname)&&!seen())setTimeout(show,20000);}
+
+// While one of our own events is coming up, the bubble tea in the menu dances;
+// while one is selling tickets, the header button points to it
+const b=document.querySelector('.nav .bar>.pill'),tea=document.querySelector('.nav .ntag');
+fetch('/api/our-events').then(r=>r.json()).then(l=>{
+  if(l.length&&tea)tea.classList.add('dance');
+  const e=l.find(x=>x.on_sale);if(!b||!e||/^(contact|ours)$/.test(document.body.dataset.page))return;
+  b.href=e.url;b.textContent=e.short+' · Tickets';b.title=e.title;b.classList.add('tix')}).catch(()=>{});
+}
+</script>
+</body>
+</html>

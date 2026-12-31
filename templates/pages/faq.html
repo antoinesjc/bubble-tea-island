@@ -1,0 +1,85 @@
+title: Living in Taiwan as a foreigner: FAQ · Bubble Tea Island
+desc: Short answers to the questions foreigners ask most about Taiwan: visas, jobs, family, health insurance, tax, residence, permanent residency, citizenship and the digital nomad visa.
+key: moving
+---
+<script type="application/ld+json">{{FAQ_LD}}</script>
+<style>
+.fqhead{background:var(--tint);padding:64px 0 40px}
+.fqhead h1{font-size:clamp(32px,4vw,48px);max-width:15em}
+.fqhead p{max-width:38em;font-size:18px;font-weight:400;margin:16px 0 0}
+.fqsearch{display:block;margin-top:28px;max-width:560px;position:relative}
+.fqsearch input{width:100%;font:400 17px Poppins,sans-serif;padding:15px 18px 15px 48px;border-radius:999px;border:1px solid #e0d3c4;background:#fff}
+.fqsearch input:focus{outline:3px solid var(--mint);border-color:var(--green)}
+.fqsearch svg{position:absolute;left:18px;top:50%;transform:translateY(-50%);color:#8a7b6c}
+.fqwrap{display:grid;grid-template-columns:230px minmax(0,1fr);gap:56px;align-items:start;padding:48px 0 72px}
+.fqnav{position:sticky;top:96px;display:flex;flex-direction:column;gap:2px}
+.fqnav a{display:flex;justify-content:space-between;gap:8px;padding:8px 12px;border-radius:8px;text-decoration:none;color:var(--ink);font:500 15px Poppins,sans-serif}
+.fqnav a span{color:#8a8f94;font-weight:400}
+.fqnav a:hover,.fqnav a.on{background:#eef4ef;color:var(--green)}
+.fqnav .vf{margin-top:18px;padding:16px;border-radius:12px;background:var(--green);color:#fff;font:500 15px/1.4 Poppins,sans-serif;display:block}
+.fqnav .vf b{display:block;font-size:17px;margin-bottom:2px}
+.fqnav .vf:hover{background:#365f40;color:#fff}
+.fqt{scroll-margin-top:96px;margin-bottom:44px}
+.fqt h2{font-size:26px;margin-bottom:6px}
+.fqt details{border-bottom:1px solid #e8e2db}
+.fqt summary{list-style:none;cursor:pointer;padding:18px 44px 18px 0;font:600 18px/1.45 Poppins,sans-serif;position:relative}
+.fqt summary::-webkit-details-marker{display:none}
+.fqt summary::after{content:"+";position:absolute;right:8px;top:13px;font:400 27px Poppins,sans-serif;color:var(--green)}
+.fqt details[open] summary::after{content:"–"}
+.fqt summary:hover{color:var(--green)}
+.fqt details p{margin:0 0 20px;font-weight:400;max-width:44em;line-height:1.7}
+.fqt details{scroll-margin-top:96px}
+.fqt details:target summary{color:var(--green)}
+.fqnone{display:none;padding:24px;border-radius:12px;background:#fff;border:1px solid #eee}
+.fqend{background:var(--tint);border-radius:16px;padding:28px;display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+.fqend h2{font-size:22px;margin-bottom:4px}
+.fqend p{margin:0;font-weight:400}
+.fqnote{font-size:14px;color:#6b6f73;margin-top:24px;font-weight:400}
+mark{background:#fbe3c6;color:inherit;border-radius:3px;padding:0 2px}
+@media(max-width:900px){
+  .fqwrap{grid-template-columns:1fr;gap:20px;padding-top:24px}
+  .fqnav{position:static;flex-direction:row;overflow-x:auto;gap:8px;padding-bottom:6px;scrollbar-width:none}
+  .fqnav a{flex:none;background:#fff;border:1px solid #e6dfd7;border-radius:999px;padding:7px 14px;font-size:14px}
+  .fqnav a span{display:none}
+  .fqnav .vf{display:none}
+}
+</style>
+<section class="fqhead">
+  <div class="wrap">
+    <h1>Questions about living in Taiwan, answered in a paragraph</h1>
+    <p>{{FAQ_COUNT}} quick answers on visas, work, family, tax and residence. Each one links to the full guide when you need the detail.</p>
+    <label class="fqsearch"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><span class="sr">Search the questions</span><input id="fqq" type="search" placeholder="Search, e.g. work after graduating" autocomplete="off"></label>
+  </div>
+</section>
+<div class="wrap fqwrap">
+  <nav class="fqnav" aria-label="Topics">{{FAQ_NAV}}<a class="vf" href="/visa-finder/"><b>Not sure which visa?</b>Answer a few questions and see the routes that fit you.</a></nav>
+  <div>
+    <div id="fqnone" class="fqnone" role="status">No question matches that. Try another word, or <a href="/contact/?topic=move">ask us directly</a>.</div>
+    {{FAQ_BODY}}
+    <div class="fqend"><div><h2>Didn't find your question?</h2><p>Send it to us. We answer, and the good ones end up on this page.</p></div><span style="display:flex;gap:12px;flex-wrap:wrap"><a class="pill big" href="/contact/?topic=move">Ask a question</a><a class="pill big line" href="/visa-finder/">Try the visa finder</a></span></div>
+    <p class="fqnote">These answers are a general overview, checked in December 2026, not legal advice. Rules change, so confirm the details with the agency concerned before you apply.</p>
+  </div>
+</div>
+<script>
+(function(){
+  var q=document.getElementById("fqq"),all=[].slice.call(document.querySelectorAll(".fqt details")),secs=[].slice.call(document.querySelectorAll(".fqt")),none=document.getElementById("fqnone");
+  all.forEach(function(d){d._q=d.querySelector("summary").innerHTML;d._t=d.textContent.toLowerCase()});
+  q.addEventListener("input",function(){
+    var v=q.value.trim().toLowerCase(),words=v.split(/\s+/).filter(Boolean),n=0;
+    all.forEach(function(d){
+      var hit=!words.length||words.every(function(w){return d._t.indexOf(w)>-1});
+      d.hidden=!hit;if(hit)n++;
+      d.open=!!(words.length&&hit&&n<=3);
+      var s=d.querySelector("summary");s.innerHTML=d._q;
+      if(words.length&&hit){words.forEach(function(w){if(w.length>2)s.innerHTML=s.innerHTML.replace(new RegExp("("+w.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")+")","ig"),"<mark>$1</mark>")})}
+    });
+    secs.forEach(function(s){s.hidden=!s.querySelector("details:not([hidden])")});
+    none.style.display=n?"none":"block";
+  });
+  var h=location.hash&&document.getElementById(location.hash.slice(1));
+  if(h&&h.tagName==="DETAILS")h.open=true;
+  window.addEventListener("hashchange",function(){var e=document.getElementById(location.hash.slice(1));if(e&&e.tagName==="DETAILS")e.open=true});
+  var links=[].slice.call(document.querySelectorAll(".fqnav a[href^='#']"));
+  if("IntersectionObserver" in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)links.forEach(function(a){a.classList.toggle("on",a.getAttribute("href")==="#"+e.target.id)})})},{rootMargin:"-30% 0px -60% 0px"});secs.forEach(function(s){io.observe(s)})}
+})();
+</script>

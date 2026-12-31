@@ -49,6 +49,25 @@ key: home
 </section>
 
 <style>
+.vfb{padding:8px 0 56px}
+.vfb .in{background:var(--green);border-radius:20px;padding:34px 36px;color:#fff;display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.6fr);gap:32px;align-items:center}
+.vfb h2{color:#fff;font-size:clamp(26px,2.6vw,34px)}
+.vfb p{margin:10px 0 0;color:#dfeae2;font-weight:400}
+.vfb .ch{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.vfb .ch a{display:flex;align-items:center;justify-content:space-between;gap:8px;background:#fff;color:var(--ink);text-decoration:none;border-radius:12px;padding:14px 16px;font:600 17px Poppins,sans-serif}
+.vfb .ch a::after{content:"";width:8px;height:8px;border-right:2px solid var(--green);border-top:2px solid var(--green);transform:rotate(45deg)}
+.vfb .ch a:hover{background:var(--tint)}
+@media(max-width:900px){.vfb .in{grid-template-columns:1fr;padding:26px 22px;gap:20px}}
+@media(max-width:480px){.vfb .ch{grid-template-columns:1fr 1fr}}
+</style>
+<section class="vfb" aria-labelledby="vfbh">
+  <div class="wrap"><div class="in">
+    <div><h2 id="vfbh">Which visa fits you?</h2><p>Pick why you're coming, answer two or three questions, and see your routes.</p></div>
+    <div class="ch"><a href="/visa-finder/#p=visit">Visit</a><a href="/visa-finder/#p=work">Work</a><a href="/visa-finder/#p=move">Move</a><a href="/visa-finder/#p=study">Study</a><a href="/visa-finder/#p=startup">Startup</a><a href="/visa-finder/#p=other">Other</a></div>
+  </div></div>
+</section>
+
+<style>
 #week{background:var(--tint);padding:64px 0 72px}
 .head{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:10px}
 .head a{font:400 16px Poppins,sans-serif;text-decoration:none}
@@ -197,14 +216,14 @@ key: home
   <div class="wrap">
     <div>
       <h2><span class="g">Questions</span> people ask</h2>
-      <p class="lede" style="margin-top:12px">Can't find your answer? <a href="/contact/">Send us a message</a>.</p>
+      <p class="lede" style="margin-top:12px">More about visas, jobs, tax and residence in <a href="/faq/">the full FAQ</a>. Still stuck? <a href="/contact/">Send us a message</a>.</p>
     </div>
     <div>
       <details open><summary>Is the events calendar free?</summary><p>Yes. Browse it here or add it to your Google Calendar, no sign-up needed. Each event links to the organiser, so you register and pay (if anything) directly with them.</p></details>
       <details><summary>How are the events chosen?</summary><p>We check them by hand every week: chamber of commerce events, startup and tech meetups, mixers and cultural events that work for people who don't speak Mandarin, or who are still learning.</p></details>
       <details><summary>We organise events in Taipei. Can we add ours?</summary><p>Yes. <a href="/contact/?topic=event">Send it to us</a>. Featured spots, pinned at the top of the calendar and included in the newsletter, are also available.</p></details>
       <details><summary>Do I need to speak Mandarin to live in Taipei?</summary><p>No, many people get by in English, especially in central Taipei. Basic Mandarin makes daily life much easier, though. If you want to start, <a href="https://www.mandarinzest.com">Mandarin Zest</a> is a good place.</p></details>
-      <details><summary>Can you help with my visa or work permit?</summary><p>Our <a href="/guides/">guides</a> walk you through the main routes, like the Gold Card, an employer-sponsored work permit or the digital nomad visa, and what each needs from you. If something is unclear, <a href="/contact/?topic=move">send us a message</a>. For formal legal advice on your case, use a licensed immigration lawyer.</p></details>
+      <details><summary>Can you help with my visa or work permit?</summary><p>Start with the <a href="/visa-finder/">visa finder</a>: answer a few questions and it shows the routes that fit you. Our <a href="/guides/">guides</a> walk you through the main routes, like the Gold Card, an employer-sponsored work permit or the digital nomad visa, and what each needs from you. If something is unclear, <a href="/contact/?topic=move">send us a message</a>. For formal legal advice on your case, use a licensed immigration lawyer.</p></details>
       <details><summary>Where can I find jobs open to foreigners?</summary><p>Our <a href="/jobs/">jobs page</a> lists the job boards that work for foreigners in Taiwan, with tips on filtering them. Employers hiring foreign candidates can <a href="/contact/?topic=job">ask us to promote an opening</a>.</p></details>
     </div>
   </div>
