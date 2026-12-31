@@ -19,12 +19,22 @@ function table(name, dim, metric, limit, extra = {}) {
 
 // Leave out views of the "page not found" page (old addresses that no longer exist) from every report
 const NOT_404 = { notExpression: { filter: { fieldName: "pageTitle", stringFilter: { matchType: "BEGINS_WITH", value: "Page not found" } } } };
-const clean = reqs => reqs.map(r => ({ ...r, dimensionFilter: r.dimensionFilter ? { andGroup: { expressions: [r.dimensionFilter, NOT_404] } } : NOT_404 }));
-async function batch(env, property, reqs) {
-  try { return await gaBatch(env, property, clean(reqs)); } catch { return await gaBatch(env, property, reqs); }
+// Automated traffic: desktop visits with no source ("Direct") from outside Taiwan. In Dec 2026 these were
+// 725 visits with only 10 engaged (Singapore data centres alone sent 542 with zero seconds on the site).
+const eq = (f, v) => ({ filter: { fieldName: f, stringFilter: { matchType: "EXACT", value: v } } });
+const BOTS = { andGroup: { expressions: [eq("deviceCategory", "desktop"), eq("sessionDefaultChannelGroup", "Direct"), { notExpression: eq("country", "Taiwan") }] } };
+const NOT_BOTS = { notExpression: BOTS };
+const clean = (reqs, real) => reqs.map(r => {
+  const ex = [NOT_404].concat(real ? [NOT_BOTS] : []).concat(r.dimensionFilter ? [r.dimensionFilter] : []);
+  return { ...r, dimensionFilter: ex.length > 1 ? { andGroup: { expressions: ex } } : ex[0] };
+});
+async function batch(env, property, reqs, real) {
+  try { return await gaBatch(env, property, clean(reqs, real)); }
+  catch { try { return await gaBatch(env, property, clean(reqs, false)); } catch { return await gaBatch(env, property, reqs); } }
 }
 
-export async function websiteStats(env, days) {
+export async function websiteStats(env, days, all) {
+  const real = !all;
   days = [7, 28, 90].includes(+days) ? +days : 28;
   const property = (await getSetting(env, "ga_property_id")) || env.GA_PROPERTY_ID || "";
   const base = { property, measurementId: env.GA_MEASUREMENT_ID || "", days };
@@ -47,14 +57,14 @@ export async function websiteStats(env, days) {
         orderBys: [{ metric: { metricName: "screenPageViews" }, desc: true }], limit: 15 },
       table("channels", "sessionDefaultChannelGroup", ["sessions", "engagedSessions"], 10, d),
       table("countries", "country", "activeUsers", 10, d),
-    ]),
+    ], real),
     batch(env, property, [
       table("sources", "sessionSource", "sessions", 10, d),
       table("devices", "deviceCategory", "sessions", 5, d),
       table("events", "eventName", "eventCount", 10, { ...d,
         filter: { filter: { fieldName: "eventName", inListFilter: { values: ["generate_lead", "contact_form", "click", "file_download", "form_submit"] } } } }),
       table("landing", "landingPagePlusQueryString", "sessions", 10, d),
-    ]),
+    ], real),
   ]);
 
   // KPI totals: one row per date range (the API adds a dateRange dimension)
@@ -63,6 +73,8 @@ export async function websiteStats(env, days) {
     const which = r.dimensionValues?.[0]?.value || "cur";
     tot[which] = Object.fromEntries(KPI.map((k, i) => [k, +r.metricValues[i].value]));
   }
+  let botVisits = null;
+  if (real) { try { const [bv] = await gaBatch(env, property, [{ dateRanges: [cur], metrics: [{ name: "sessions" }], dimensionFilter: BOTS }]); botVisits = +(bv.rows?.[0]?.metricValues?.[0]?.value || 0); } catch {} }
   let active = null;
   try { active = await gaRealtime(env, property); } catch {}
 
@@ -83,7 +95,7 @@ export async function websiteStats(env, days) {
             (SELECT COUNT(*) FROM messages WHERE date(created_at) >= ?1) AS messages`).bind(since).first();
 
   return {
-    ...base, state: "ok", active,
+    ...base, state: "ok", active, real, botVisits,
     totals: tot.cur || Object.fromEntries(KPI.map(k => [k, 0])),
     previous: tot.prev || null,
     daily,

@@ -220,7 +220,7 @@ main{padding:22px 0 80px}
 <script>
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-let S=null, tab=(location.hash==="#messages"?"messages":"requests"), mbox="inbox", openMsg=null, replying=false, section=(location.hash==="#stats"?"stats":location.hash==="#events"?"events":location.hash==="#newsletter"?"newsletter":"bookings"), statDays=28, ST=null;
+let S=null, tab=(location.hash==="#messages"?"messages":"requests"), mbox="inbox", openMsg=null, replying=false, section=(location.hash==="#stats"?"stats":location.hash==="#events"?"events":location.hash==="#newsletter"?"newsletter":"bookings"), statDays=28, statAll=false, ST=null;
 const DAYS=["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
 const EVENTS_CAL="2651694a5e293f57447e57f35500e8fbdd09bcbf3fa93510d223e63c0d799bd9@group.calendar.google.com";
 function toast(t){const e=$("#toast");e.textContent=t;e.style.display="block";clearTimeout(e._t);e._t=setTimeout(()=>e.style.display="none",3500)}
@@ -345,11 +345,12 @@ function delta(cur,prev){
 }
 async function loadStats(){
   ST={loading:true};render();
-  try{ST=await api("/admin/api/stats?days="+statDays)}catch(e){ST={state:"error",error:e.message}}
+  try{ST=await api("/admin/api/stats?days="+statDays+(statAll?"&all=1":""))}catch(e){ST={state:"error",error:e.message}}
   render();
 }
 function statsBar(){
   return `<div class="stbar"><div class="seg">${[7,28,90].map(d=>`<button type="button" data-days="${d}" aria-pressed="${d===statDays}">Last ${d} days</button>`).join("")}</div>
+  <div class="seg" role="group" aria-label="Which traffic"><button type="button" data-real="1" aria-pressed="${!statAll}">Real visitors</button><button type="button" data-real="0" aria-pressed="${statAll}">All traffic</button></div>
   ${ST&&ST.active!=null?`<span class="live"><i></i>${ST.active} on the site now</span>`:""}
   ${ST&&ST.property?`<a class="ga" href="https://analytics.google.com/analytics/web/#/p${esc(ST.property)}/reports/intelligenthome" target="_blank" rel="noopener">Open Google Analytics ↗</a>`:""}</div>`;
 }
@@ -380,6 +381,7 @@ function renderStats(){
   const ev=ST.events||{};
   h+=statsBar();
   h+=`<div class="kpis">${k("Visitors","activeUsers",nf)}${k("New visitors","newUsers",nf)}${k("Visits","sessions",nf)}${k("Page views","screenPageViews",nf)}${k("Avg. visit length","averageSessionDuration",dur)}${k("Engaged visits","engagementRate",pct)}</div>`;
+  if(ST.real&&ST.botVisits)h+=`<p class="note" style="margin:-4px 0 14px">Leaving out ${nf(ST.botVisits)} automated visits (desktop visits with no source from outside Taiwan, almost none of which stay on the page). Switch to "All traffic" to include them.</p>`;
   h+=`<div class="card"><h3 class="t">Visitors per day <small>hover a day for details</small></h3>${chart(ST.daily)}</div>`;
   h+=`<div class="card"><h3 class="t">Leads <small>last ${statDays} days</small></h3><div class="conv">
     <div><b>${nf(ST.own.bookings)}</b><span>Consultation requests</span></div>
@@ -426,6 +428,7 @@ document.addEventListener("click",async e=>{
   if(t.dataset.empty){if(!confirm(`Delete everything in ${t.dataset.empty} for good? This can't be undone.`))return;t.disabled=true;try{await api("/admin/api/empty",{box:t.dataset.empty});toast("Emptied.");await load()}catch(err){toast(err.message);t.disabled=false}return}
   if(t.dataset.section){section=t.dataset.section;history.replaceState(null,"",section==="stats"?"#stats":section==="events"?"#events":section==="newsletter"?"#newsletter":location.pathname+location.search);if(section==="stats"&&!ST)loadStats();else render();return}
   if(t.dataset.days){statDays=+t.dataset.days;loadStats();return}
+  if(t.dataset.real){statAll=t.dataset.real==="0";loadStats();return}
   const run=async(fn,msg)=>{t.disabled=true;try{await fn();toast(msg);await load()}catch(err){toast(err.message);t.disabled=false}};
   if(t.dataset.accept) return run(()=>api("/admin/api/accept",{id:t.dataset.accept}),"Accepted. The invite with the Meet link is on its way.");
   if(t.dataset.decline){const reason=prompt("Optional message to include in the decline email:","");if(reason===null)return;return run(()=>api("/admin/api/decline",{id:t.dataset.decline,reason}),"Declined. They've been emailed.")}

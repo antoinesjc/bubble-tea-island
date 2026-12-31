@@ -68,7 +68,7 @@ async function admin(request, env, url) {
       return json({ me: who, connected: isOn, googleEmail: s.google_email || "", settings: c, calendars, calError, bookings, messages, now: new Date().toISOString() });
     }
     if (p === "/admin/api/slots") return json(await openSlots(env, { fresh: true }));
-    if (p === "/admin/api/stats") return json(await websiteStats(env, url.searchParams.get("days")));
+    if (p === "/admin/api/stats") return json(await websiteStats(env, url.searchParams.get("days"), url.searchParams.get("all") === "1"));
     if (p === "/admin/api/stats-segments") { try { return json(await trafficSegments(env, url.searchParams.get("days"))); } catch (e) { return json({ ok: false, error: e.message }); } }
     if (p === "/admin/api/odoo") return odooPage(url.searchParams.get("path") || "");
     if (p === "/admin/api/legacy-list") {
