@@ -14,6 +14,7 @@ import { recordHit, eventStats } from "./evstats.js";
 import { stripeWebhook, sendTicket, ticketMailStatus } from "./tickets.js";
 import { listHosted, saveHosted, deleteHosted, savePoster, hostedApi, hostedList, hostedPage, servePoster } from "./hosted.js";
 import { listVibes, saveVibe, deleteVibe } from "./vibes.js";
+import { listEventLog, saveEventLog, deleteEventLog, setTicketGoal } from "./eventlog.js";
 import { listSubscribers, removeSubscriber } from "./subscribers.js";
 import { startCheckout } from "./checkout.js";
 import { reserveSeat, listReservations, deleteReservation } from "./reserve.js";
@@ -101,6 +102,7 @@ async function admin(request, env, url) {
     }
     if (p === "/admin/api/subscribers") return json(await listSubscribers(env));
     if (p === "/admin/api/vibes") return json(await listVibes(env));
+    if (p === "/admin/api/event-log") return json(await listEventLog(env, url.searchParams.get("event")));
     if (p === "/admin/api/reservations") return json(await listReservations(env, url.searchParams.get("event")));
     if (p === "/admin/api/hosted-poster" && request.method === "POST") {
       try { return json({ ok: true, ...(await savePoster(env, request)) }); }
@@ -120,6 +122,9 @@ async function admin(request, env, url) {
       if (p === "/admin/api/subscriber-remove") { await removeSubscriber(env, d.id); return json({ ok: true }); }
       if (p === "/admin/api/vibe-save") return json({ ok: true, ...(await saveVibe(env, d)) });
       if (p === "/admin/api/vibe-delete") { await deleteVibe(env, d.id); return json({ ok: true }); }
+      if (p === "/admin/api/event-log-save") { try { return json({ ok: true, ...(await saveEventLog(env, d)) }); } catch (e) { return json({ ok: false, error: e.message }); } }
+      if (p === "/admin/api/event-log-delete") { await deleteEventLog(env, d.id); return json({ ok: true }); }
+      if (p === "/admin/api/event-goal") { await setTicketGoal(env, d.id, d.goal); return json({ ok: true }); }
       if (p === "/admin/api/reservation-delete") { await deleteReservation(env, d.id); return json({ ok: true }); }
       if (p === "/admin/api/media") return json(await importMedia(env, d.paths || []));
       if (p === "/admin/api/media-recover") return json(await recoverMedia(env, d.pages || []));

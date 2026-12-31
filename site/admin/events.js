@@ -4,6 +4,8 @@ const SITE = "https://www.bubbleteaisland.com";
 const q = s => document.querySelector(s);
 const h = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const today = new Date(Date.now() + 8 * 3600e3).toISOString().slice(0, 10);
+let RES = {};
+let viewing = +((location.hash.match(/^#events\/(\d+)/) || [])[1] || 0) || null, LOG = {};
 let EVS = null, editing = null, busy = false, VIBES = [], vedit = null, SUBS = null, SALES = null, openBuyers = null, EST = null;
 
 const REG = [
@@ -47,9 +49,9 @@ function eventSales(e) {
   const seats = s.limit ? ` · ${s.orders}/${s.limit} orders` : "";
   return `<span class="evsale"><b>${s.tickets} ticket${s.tickets === 1 ? "" : "s"}</b> · ${money(s.gross, s.currency)}${s.refunded ? " · " + money(s.refunded, s.currency) + " refunded" : ""}${s.payout_currency ? " · net " + money(s.net, s.payout_currency) : ""}${seats}${s.buyers.length ? ` · <button class="lnk" type="button" data-ev-buyers="${e.id}">${openBuyers === e.id ? "Hide" : "See"} buyers</button>` : ""}</span>`;
 }
-function buyersList(e) {
+function buyersList(e, force) {
   const s = SALES && SALES.events && SALES.events.find(x => x.id === e.id);
-  if (!s || openBuyers !== e.id || !s.buyers.length) return "";
+  if (!s || (!force && openBuyers !== e.id) || !s.buyers.length) return "";
   return `<div class="card evbuyers"><table><thead><tr><th>Name</th><th>Email</th><th>Tickets</th><th>Paid</th><th>Notes</th><th>Date</th><th>Ticket email</th></tr></thead><tbody>${s.buyers.map(b => `<tr${b.refunded ? ' class="ref"' : ""}><td>${h(b.name)}</td><td>${h(b.email)}</td><td>${b.qty}</td><td>${money(b.amount, s.currency)}${b.refunded ? "<br><small>" + money(b.refunded, s.currency) + " refunded</small>" : ""}</td><td>${b.fields.map(f => `<small>${h(f[0])}: ${h(f[1])}</small>`).join("<br>")}</td><td>${new Date(b.at * 1000).toLocaleDateString("en-GB", { day: "numeric", month: "short" })}</td><td>${b.mail && !b.mail.error ? "<small>Sent " + h(b.mail.at.slice(5, 16).replace("-", "/")) + "</small><br>" : b.mail && b.mail.error ? "<small class=\"err\">Not sent: " + h(b.mail.error) + "</small><br>" : "<small>Not sent</small><br>"}<button class="lnk" type="button" data-ev-resend="${h(b.sid)}">${b.mail && !b.mail.error ? "Send again" : "Send now"}</button></td></tr>`).join("")}</tbody></table>
     <button class="btn s" type="button" data-ev-csv="${e.id}">Download list (CSV)</button></div>`;
 }
@@ -98,10 +100,10 @@ function listView() {
     const reg = { stripe: "Stripe tickets", external: "Other website", free: "Free", soon: "Coming soon" }[e.reg_type] || "";
     return `<div class="card evrow">
       <div class="evth" style="${e.poster ? `background-image:url('/media/poster/${h(e.poster)}')` : ""}"></div>
-      <div><b>${h(e.title)}</b><span>${h(fdate(e.date))}${e.start_time ? " · " + h(e.start_time) : ""}${e.venue ? " · " + h(e.venue) : ""}</span>
+      <div><b><button class="lnk evt" type="button" data-ev-open="${e.id}">${h(e.title)}</button></b><span>${h(fdate(e.date))}${e.start_time ? " · " + h(e.start_time) : ""}${e.venue ? " · " + h(e.venue) : ""}</span>
         ${eventSales(e)}${eventTraffic(e)}
         <span class="evbadges"><i class="${e.status === "published" ? "pub" : "dr"}">${e.status === "published" ? "Published" : "Draft"}</i><i>${reg}</i>${e.sold_out ? "<i class=so>Sold out</i>" : ""}</span></div>
-      <div class="acts"><button class="btn g" type="button" data-ev-edit="${e.id}">Edit</button>
+      <div class="acts"><button class="btn g" type="button" data-ev-open="${e.id}">Dashboard</button><button class="btn s" type="button" data-ev-edit="${e.id}">Edit</button>
         <a class="btn s" style="display:inline-flex;align-items:center;text-decoration:none;color:var(--ink)" href="/our-events/${h(e.slug)}/${e.status === "published" ? "" : "?preview"}" target="_blank" rel="noopener">${e.status === "published" ? "View" : "Preview"}</a></div>
     </div>${buyersList(e)}`;
   };
@@ -156,7 +158,7 @@ function vibePreview() {
 function formView() {
   const e = editing;
   const thanks = `${SITE}/our-events/${e.slug || "your-event"}/?paid=1`;
-  return `<div class="evtop"><div><button class="btn s" type="button" data-ev-back>← All events</button></div></div>
+  return `<div class="evtop"><div><button class="btn s" type="button" data-ev-back>${viewing ? "← Event dashboard" : "← All events"}</button></div></div>
   <form id="evform" class="card evform" novalidate>
     <h2>${e.id ? "Edit event" : "New event"}</h2>
     <div class="evcols">
@@ -218,9 +220,11 @@ function readForm() {
 }
 
 function draw() {
-  q("#app").innerHTML = editing ? formView() : listView();
+  q("#app").innerHTML = editing ? formView() : viewing && EVS ? dashView() : listView();
+  sideList();
+  if (!editing && viewing && EVS) { if (!LOG[viewing]) loadLog(viewing); drawChartTip(); loadRes(viewing); }
   if (!editing && EVS && !SUBS) loadSubs();
-  if (editing) { updateRegUrl(); loadRes(); vibePreview(); }
+  if (editing) { updateRegUrl(); loadRes(editing.id); vibePreview(); }
 }
 function updateRegUrl() {
   const t = (document.querySelector("[name=ev_reg]:checked") || {}).value;
@@ -228,11 +232,12 @@ function updateRegUrl() {
   box.querySelector("label").style.display = t === "stripe" || t === "external" ? "" : "none";
 }
 
-async function loadRes() {
-  const box = q("#evres"); if (!box) return;
+async function loadRes(id) {
+  const box = q("#evres"); if (!box || !id) return;
   try {
-    const r = await call("/admin/api/reservations?event=" + editing.id);
-    box.innerHTML = `<h2>Paying at the door (${r.length})</h2>` + (r.length ? r.map(x => `<p><b>${h(x.name)}</b> · ${h(x.email)}${x.diet ? " · " + h(x.diet) : ""} <button class="btn s" type="button" data-res-del="${x.id}">Remove</button></p>`).join("") : "<p>No reservations yet.</p>");
+    const r = await call("/admin/api/reservations?event=" + id);
+    const first = RES[id] === undefined; RES[id] = r.length; if (first && viewing === id && !editing) setTimeout(draw, 0);
+    box.innerHTML = `<h2 class="dh">Paying at the door (${r.length})</h2>` + (r.length ? r.map(x => `<p><b>${h(x.name)}</b> · ${h(x.email)}${x.diet ? " · " + h(x.diet) : ""} <button class="btn s" type="button" data-res-del="${x.id}">Remove</button></p>`).join("") : "<p>No reservations yet.</p>");
   } catch (err) { box.lastElementChild.textContent = err.message; }
 }
 async function load() { const r = await call("/admin/api/hosted"); EVS = Array.isArray(r) ? r : []; VIBES = await call("/admin/api/vibes"); }
@@ -311,7 +316,7 @@ document.addEventListener("click", async ev => {
   if (t.id === "evdrop") { q("#evfile").click(); return; }
   if (t.dataset.evNew !== undefined) { editing = { reg_type: "stripe", status: "draft", hosts: "" }; draw(); window.scrollTo({ top: 0 }); return; }
   if (t.dataset.evEdit) { editing = Object.assign({}, EVS.find(e => e.id === +t.dataset.evEdit)); draw(); window.scrollTo({ top: 0 }); return; }
-  if (t.dataset.evBack !== undefined) { editing = null; vedit = null; draw(); return; }
+  if (t.dataset.evBack !== undefined) { editing = null; vedit = null; draw(); window.scrollTo({ top: 0 }); return; }
   if (t.dataset.evCopy !== undefined) { navigator.clipboard.writeText(q("#ev_thanks").textContent).then(() => toast("Copied.")); return; }
   if (t.dataset.evRmposter !== undefined) { editing = readForm(); editing.poster = ""; draw(); return; }
   if (t.dataset.evDel) {
@@ -321,7 +326,7 @@ document.addEventListener("click", async ev => {
 });
 document.addEventListener("click", async ev => {
   const b = ev.target.closest("[data-res-del]"); if (!b || !confirm("Remove this reservation? The guest isn't told automatically.")) return;
-  try { await call("/admin/api/reservation-delete", { id: +b.dataset.resDel }); loadRes(); } catch (err) { toast(err.message); }
+  try { await call("/admin/api/reservation-delete", { id: +b.dataset.resDel }); loadRes(editing ? editing.id : viewing); } catch (err) { toast(err.message); }
 });
 document.addEventListener("change", async ev => {
   if (ev.target.name === "ev_reg") { editing = readForm(); draw(); return; }
@@ -379,4 +384,253 @@ document.addEventListener("submit", async ev => {
   } catch (err) { toast(err.message); }
   busy = false;
 });
+// ---- Event dashboard: sales over time, goal, where it's promoted, to-dos, notes, costs ----
+const CHANNELS = ["Instagram", "Facebook group", "Facebook page", "LinkedIn", "Threads", "LINE group", "WhatsApp group", "Newsletter", "Meetup", "Luma / Accupass", "Partner organisation", "Discord", "Reddit", "Email", "Flyer or poster", "Word of mouth", "Other"];
+const tpeDay = sec => new Date((sec + 8 * 3600) * 1000).toISOString().slice(0, 10);
+const addDays = (d, n) => new Date(Date.parse(d + "T00:00:00Z") + n * 864e5).toISOString().slice(0, 10);
+const dayDiff = (a, b) => Math.round((Date.parse(b + "T00:00:00Z") - Date.parse(a + "T00:00:00Z")) / 864e5);
+const short = d => new Date(d + "T12:00:00Z").toLocaleDateString("en-GB", { timeZone: "UTC", day: "numeric", month: "short" });
+const nt = n => (n < 0 ? "−" : "") + "NT$" + Math.abs(Math.round(n)).toLocaleString("en-GB");
+const drawChartTip = () => {};
+let promoDraft = null;
+
+async function loadLog(id) {
+  try { LOG[id] = await call("/admin/api/event-log?event=" + id); } catch (err) { LOG[id] = { error: err.message }; }
+  if (viewing === id && !editing) draw();
+}
+function sideList() {
+  const box = q("#sideev"); if (!box) return;
+  if (!EVS) { box.innerHTML = ""; return; }
+  const list = EVS.filter(e => (e.end_date || e.date) >= addDays(today, -14)).slice().reverse();
+  box.innerHTML = list.map(e => `<button type="button" data-ev-open="${e.id}" aria-current="${viewing === e.id && !editing && document.querySelector('[data-section="events"][aria-current="true"]') ? "true" : "false"}">${h(e.short_title || e.title)}<small>${h(short(e.date))}</small></button>`).join("");
+}
+function items(id, kind) { const l = LOG[id]; return Array.isArray(l) ? l.filter(x => x.kind === kind) : []; }
+function saleOf(e) { return SALES && SALES.events ? SALES.events.find(x => x.id === e.id && x.linked) : null; }
+
+function chart(e, s, t, promos, goal) {
+  const sales = {};
+  if (s) for (const b of s.buyers) { if (b.refunded && b.refunded >= b.amount) continue; const d = tpeDay(b.at); sales[d] = (sales[d] || 0) + b.qty; }
+  const visits = Object.fromEntries((t && t.days) || []);
+  const known = [...Object.keys(sales), ...Object.keys(visits), ...promos.map(p => p.day).filter(Boolean)].sort();
+  let start = known[0] && known[0] < addDays(today, -21) ? known[0] : addDays(today, -21);
+  if (e.created_at && e.created_at.slice(0, 10) > start && !known.length) start = e.created_at.slice(0, 10);
+  const end = e.date > today ? e.date : (known[known.length - 1] > e.date ? known[known.length - 1] : e.date);
+  const n = Math.max(1, dayDiff(start, end));
+  const W = 760, H = 230, L = 34, R = 34, T = 16, B = 46, pw = W - L - R, ph = H - T - B;
+  const days = Array.from({ length: n + 1 }, (_, i) => addDays(start, i));
+  let cum = 0; const cumv = days.map(d => d > today ? null : (cum += sales[d] || 0));
+  const top = Math.max(goal || 0, cum, 4) * 1.12, vmax = Math.max(1, ...days.map(d => visits[d] || 0));
+  const x = i => L + i / n * pw, y = v => T + ph - v / top * ph, bw = Math.max(2, pw / (n + 1) * .6);
+  const pts = cumv.map((v, i) => v === null ? null : [x(i), y(v)]).filter(Boolean);
+  const ti = dayDiff(start, today);
+  const ticks = days.map((d, i) => [d, i]).filter(([, i]) => i % Math.ceil(n / 7) === 0 || i === n);
+  const pm = promos.filter(p => p.day && p.day >= start && p.day <= end);
+  return `<svg class="dchart" viewBox="0 0 ${W} ${H}" role="img" aria-label="Tickets sold over time, with page visitors and promotion dates">
+    ${[0, .5, 1].map(f => `<line x1="${L}" x2="${W - R}" y1="${T + ph * (1 - f)}" y2="${T + ph * (1 - f)}" class="gl"/><text x="${L - 6}" y="${T + ph * (1 - f) + 4}" class="ax" text-anchor="end">${Math.round(top * f)}</text>`).join("")}
+    ${days.map((d, i) => visits[d] ? `<rect x="${x(i) - bw / 2}" y="${T + ph - visits[d] / vmax * ph * .35}" width="${bw}" height="${visits[d] / vmax * ph * .35}" class="vb"><title>${short(d)}: ${visits[d]} visitor${visits[d] === 1 ? "" : "s"} on the event page</title></rect>` : "").join("")}
+    ${goal ? `<line x1="${L}" x2="${W - R}" y1="${y(goal)}" y2="${y(goal)}" class="goal"/><text x="${W - R}" y="${y(goal) - 6}" class="ax gt" text-anchor="end">Goal ${goal}</text>` : ""}
+    ${pts.length ? `<path d="M${pts[0][0]},${T + ph} ${pts.map(p => "L" + p.join(",")).join(" ")} L${pts[pts.length - 1][0]},${T + ph}Z" class="ar"/><path d="M${pts.map(p => p.join(",")).join(" L")}" class="ln"/>` : ""}
+    ${days.map((d, i) => sales[d] ? `<circle cx="${x(i)}" cy="${y(cumv[i])}" r="3.5" class="dot"><title>${short(d)}: ${sales[d]} ticket${sales[d] === 1 ? "" : "s"} (total ${cumv[i]})</title></circle>` : "").join("")}
+    ${ti >= 0 && ti <= n ? `<line x1="${x(ti)}" x2="${x(ti)}" y1="${T}" y2="${T + ph}" class="today"/><text x="${x(ti)}" y="${T + 10}" class="ax" text-anchor="${ti > n * .85 ? "end" : "start"}" dx="${ti > n * .85 ? -4 : 4}">Today</text>` : ""}
+    ${pm.map((p, k) => { const i = dayDiff(start, p.day); return `<g class="pm ${p.status === "posted" ? "" : "pl"}"><line x1="${x(i)}" x2="${x(i)}" y1="${T}" y2="${T + ph + 8}"/><circle cx="${x(i)}" cy="${T + ph + 14}" r="7"/><text x="${x(i)}" y="${T + ph + 17.5}" text-anchor="middle">${k + 1}</text><title>${short(p.day)} · ${h(p.channel)}${p.place ? ": " + h(p.place) : ""}${p.status === "posted" ? "" : " (planned)"}</title></g>`; }).join("")}
+    ${ticks.map(([d, i]) => `<text x="${x(i)}" y="${H - 6}" class="ax" text-anchor="middle">${short(d)}</text>`).join("")}
+  </svg>`;
+}
+
+function dashView() {
+  const e = EVS.find(x => x.id === viewing);
+  if (!e) { viewing = null; return listView(); }
+  const s = saleOf(e), t = EST && EST[e.slug], log = LOG[e.id];
+  const promos = items(e.id, "promo"), tasks = items(e.id, "task"), notes = items(e.id, "note").slice().reverse(), costs = items(e.id, "cost");
+  const goal = e.ticket_goal || (s && s.limit) || 0, sold = s ? s.tickets : 0;
+  const left = dayDiff(today, e.date), costSum = costs.reduce((n, c) => n + c.amount, 0);
+  const when = left > 1 ? `In ${left} days` : left === 1 ? "Tomorrow" : left === 0 ? "Today" : `Ended ${-left} day${left === -1 ? "" : "s"} ago`;
+  const pc = s && s.payout_currency, net = s && pc ? (ZERO.includes(pc) ? s.net : s.net / 100) : null;
+  const door = RES[e.id];
+  const tile = (k, v, sub) => `<div><span>${k}</span><b>${v}</b>${sub ? `<small>${sub}</small>` : ""}</div>`;
+  const tiles = [
+    tile("Tickets sold", SALES ? String(sold) : "…", goal ? `of ${goal} · ${Math.round(sold / goal * 100)}%` : (s ? `${s.orders} order${s.orders === 1 ? "" : "s"}` : "")),
+    tile("Ticket revenue", s ? money(s.gross, s.currency) : SALES ? "–" : "…", s && s.refunded ? money(s.refunded, s.currency) + " refunded" : ""),
+    tile("Net payout", s && pc ? money(s.net, pc) : SALES ? "–" : "…", "after Stripe fees"),
+    tile("Costs", nt(costSum), `${costs.length} item${costs.length === 1 ? "" : "s"}`),
+    tile("Profit", net !== null && pc === "twd" ? nt(net - costSum) : "–", net !== null && pc === "twd" ? "net payout minus costs" : "needs Stripe payouts in NT$"),
+    tile("Page visitors", t ? String(t.visitors) : EST ? "0" : "…", t && t.visitors && s ? `${Math.round(s.orders / t.visitors * 100)}% bought` : t ? `${t.clickers} clicked tickets` : ""),
+  ];
+  if (e.door_price) tiles.push(tile("Pay at the door", door === undefined ? "…" : String(door), "reservations"));
+  const perDay = goal && left > 0 && sold < goal ? Math.ceil((goal - sold) / left * 10) / 10 : 0;
+  const used = new Set(promos.map(p => p.channel)), ideas = CHANNELS.filter(c => !used.has(c) && c !== "Other").slice(0, 8);
+  const pd = promoDraft && promoDraft.event_id === e.id ? promoDraft : { event_id: e.id, channel: "", place: "", day: today, url: "", status: "posted", body: "" };
+  const err = log && log.error ? `<p class="err">${h(log.error)}</p>` : "";
+  const loading = !Array.isArray(log) && !err ? `<p class="muted">Loading…</p>` : "";
+  return `<div class="evtop"><div><button class="btn s" type="button" data-ev-home>← All events</button></div></div>
+  <div class="card dhead">
+    <div class="evth" style="${e.poster ? `background-image:url('/media/poster/${h(e.poster)}')` : ""}"></div>
+    <div><h2>${h(e.title)}</h2><p>${h(fdate(e.date))}${e.start_time ? " · " + h(e.start_time) : ""}${e.venue ? " · " + h(e.venue) : ""}</p>
+      <span class="evbadges"><i class="when ${left < 0 ? "" : left <= 7 ? "soon" : ""}">${when}</i><i class="${e.status === "published" ? "pub" : "dr"}">${e.status === "published" ? "Published" : "Draft"}</i>${e.sold_out ? "<i class=so>Sold out</i>" : ""}</span></div>
+    <div class="acts"><button class="btn g" type="button" data-ev-edit="${e.id}">Edit event</button><a class="btn s" style="display:inline-flex;align-items:center;text-decoration:none;color:var(--ink)" href="/our-events/${h(e.slug)}/${e.status === "published" ? "" : "?preview"}" target="_blank" rel="noopener">${e.status === "published" ? "View page" : "Preview"}</a><button class="lnk" type="button" data-ev-refresh>Refresh</button></div>
+  </div>
+  <div class="dtiles">${tiles.join("")}</div>
+  <div class="dgrid">
+    <div class="dcol">
+      <section class="card"><div class="dhrow"><h3 class="dh">Sales over time</h3><span class="dleg"><i class="l1"></i>Tickets (total) <i class="l2"></i>Page visitors <i class="l3"></i>Promotion</span></div>
+        ${SALES ? chart(e, s, t, promos, goal) : `<p class="muted">Loading sales from Stripe…</p>`}
+        <div class="goalrow">${goal ? `<div class="gbar"><i style="width:${Math.min(100, sold / goal * 100)}%"></i></div><span>${sold >= goal ? "Goal reached 🎉" : left > 0 ? `${goal - sold} to go · about ${perDay} a day until the event` : `${goal - sold} short of the goal`}</span>` : `<span class="muted">Set a ticket goal to track progress.</span>`}
+          <label class="gset">Goal <input id="d_goal" type="number" min="0" value="${e.ticket_goal || ""}" placeholder="${s && s.limit ? s.limit : "25"}"></label><button class="btn s" type="button" data-d-goal="${e.id}">Save</button></div>
+      </section>
+      <section class="card"><div class="dhrow"><h3 class="dh">Where it's promoted</h3><span class="muted">${promos.filter(p => p.status === "posted").length} posted · ${promos.filter(p => p.status !== "posted").length} planned</span></div>
+        ${err}${loading}
+        ${promos.length ? `<div class="plist">${promos.map((p, k) => `<div class="prow ${p.status === "posted" ? "" : "pl"}"><span class="pn">${p.day ? k + 1 : ""}</span><span class="pd">${p.day ? h(short(p.day)) : "No date"}</span><span class="pc">${h(p.channel)}</span><span class="pp">${p.url ? `<a href="${h(p.url)}" target="_blank" rel="noopener">${h(p.place || "Link")}</a>` : h(p.place)}${p.body ? `<small>${h(p.body)}</small>` : ""}</span><button type="button" class="pst" data-d-toggle="${p.id}" title="Switch between planned and posted">${p.status === "posted" ? "Posted" : "Planned"}</button><button type="button" class="px" data-d-del="${p.id}" aria-label="Delete">×</button></div>`).join("")}</div>` : Array.isArray(log) ? `<p class="muted">Nothing logged yet. Add each post, group or partner below, so you can see what brought sales.</p>` : ""}
+        <div class="padd">
+          <select id="p_ch"><option value="">Channel…</option>${CHANNELS.map(c => `<option ${pd.channel === c ? "selected" : ""}>${c}</option>`).join("")}</select>
+          <input id="p_place" placeholder="Where: group, page or partner name" value="${h(pd.place)}">
+          <input id="p_day" type="date" value="${h(pd.day)}">
+          <input id="p_url" placeholder="Link to the post (optional)" value="${h(pd.url)}">
+          <input id="p_body" placeholder="Remarks: reach, who shared it… (optional)" value="${h(pd.body)}">
+          <select id="p_st"><option value="posted" ${pd.status === "posted" ? "selected" : ""}>Posted</option><option value="planned" ${pd.status === "planned" ? "selected" : ""}>Planned</option></select>
+          <button class="btn g" type="button" data-d-addpromo="${e.id}">Add</button>
+        </div>
+        ${ideas.length ? `<p class="ideas"><span>Not used yet:</span>${ideas.map(c => `<button type="button" data-d-idea="${h(c)}">${h(c)}</button>`).join("")}</p>` : ""}
+        ${t && t.sources && t.sources.length ? `<p class="srcs"><span>Visitors from other websites:</span> ${t.sources.map(([r, n]) => `<b>${h(r)}</b> ${n}`).join(" · ")}</p>` : ""}
+      </section>
+      ${s && s.buyers.length ? `<section><h3 class="dh" style="margin:6px 0 10px">Buyers (${s.buyers.length})</h3>${buyersList(e, true)}</section>` : ""}
+      ${e.door_price ? `<div class="card" id="evres"><h3 class="dh">Paying at the door</h3><div>Loading…</div></div>` : ""}
+    </div>
+    <div class="dcol">
+      <section class="card"><h3 class="dh">To-dos</h3>
+        ${tasks.length ? `<div class="tlist">${tasks.map(x => `<label class="trow ${x.done ? "done" : ""}"><input type="checkbox" data-d-done="${x.id}" ${x.done ? "checked" : ""}><span>${h(x.body)}${x.day ? `<small>${h(short(x.day))}</small>` : ""}</span><button type="button" class="px" data-d-del="${x.id}" aria-label="Delete">×</button></label>`).join("")}</div>` : `<p class="muted">${Array.isArray(log) ? "Nothing to do yet." : ""}</p>`}
+        <div class="tadd"><input id="t_body" placeholder="Add a to-do, e.g. confirm the menu"><input id="t_day" type="date" title="Due date (optional)"><button class="btn s" type="button" data-d-addtask="${e.id}">Add</button></div>
+      </section>
+      <section class="card"><h3 class="dh">Notes</h3>
+        <textarea id="n_body" rows="3" placeholder="Anything worth remembering: what guests asked, what to change next time…"></textarea>
+        <button class="btn s" type="button" data-d-addnote="${e.id}">Add note</button>
+        ${notes.map(x => `<div class="nrow"><small>${h(new Date(x.created_at.replace(" ", "T") + "Z").toLocaleString("en-GB", { timeZone: "Asia/Taipei", day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }))}<button type="button" class="px" data-d-del="${x.id}" aria-label="Delete">×</button></small><p>${h(x.body).replace(/\n/g, "<br>")}</p></div>`).join("")}
+      </section>
+      <section class="card"><h3 class="dh">Costs</h3>
+        ${costs.map(c => `<div class="crow"><span>${h(c.place)}</span><b>${nt(c.amount)}</b><button type="button" class="px" data-d-del="${c.id}" aria-label="Delete">×</button></div>`).join("")}
+        ${costs.length ? `<div class="crow tot"><span>Total</span><b>${nt(costSum)}</b><i></i></div>` : ""}
+        <div class="tadd"><input id="c_place" placeholder="What for, e.g. venue deposit"><input id="c_amt" type="number" min="0" placeholder="NT$"><button class="btn s" type="button" data-d-addcost="${e.id}">Add</button></div>
+      </section>
+    </div>
+  </div>`;
+}
+
+async function saveItem(d, msg) {
+  try { await call("/admin/api/event-log-save", d); await loadLog(d.event_id); if (msg) toast(msg); return true; } catch (err) { toast(err.message); return false; }
+}
+document.addEventListener("click", async ev => {
+  const t = ev.target.closest("[data-ev-open],[data-ev-home],[data-d-goal],[data-d-addpromo],[data-d-idea],[data-d-toggle],[data-d-del],[data-d-addtask],[data-d-addnote],[data-d-addcost]");
+  if (!t) return;
+  const v = id => (q("#" + id) || {}).value || "";
+  if (t.dataset.evOpen) {
+    viewing = +t.dataset.evOpen; editing = null; vedit = null;
+    history.replaceState(null, "", "#events/" + viewing);
+    if (window.goSection) window.goSection("events"); else draw();
+    window.scrollTo({ top: 0 }); return;
+  }
+  if (t.dataset.evHome !== undefined) { viewing = null; history.replaceState(null, "", "#events"); draw(); window.scrollTo({ top: 0 }); return; }
+  if (t.dataset.dIdea) { promoDraft = { event_id: viewing, channel: t.dataset.dIdea, place: v("p_place"), day: v("p_day") || today, url: v("p_url"), status: v("p_st") || "posted", body: v("p_body") }; draw(); q("#p_place").focus(); return; }
+  if (t.dataset.dGoal) {
+    try { await call("/admin/api/event-goal", { id: +t.dataset.dGoal, goal: +v("d_goal") || 0 }); EVS.find(e => e.id === +t.dataset.dGoal).ticket_goal = +v("d_goal") || 0; draw(); toast("Goal saved."); } catch (err) { toast(err.message); }
+    return;
+  }
+  if (t.dataset.dAddpromo) {
+    const d = { kind: "promo", event_id: +t.dataset.dAddpromo, channel: v("p_ch"), place: v("p_place"), day: v("p_day"), url: v("p_url").trim(), status: v("p_st"), body: v("p_body") };
+    if (d.url && !/^https?:\/\//i.test(d.url)) d.url = "https://" + d.url;
+    promoDraft = d;
+    if (await saveItem(d, d.status === "posted" ? "Logged." : "Added to the plan.")) { promoDraft = null; draw(); }
+    return;
+  }
+  if (t.dataset.dAddtask) { if (await saveItem({ kind: "task", event_id: +t.dataset.dAddtask, body: v("t_body"), day: v("t_day") })) q("#t_body") && q("#t_body").focus(); return; }
+  if (t.dataset.dAddnote) { await saveItem({ kind: "note", event_id: +t.dataset.dAddnote, body: v("n_body") }, "Note added."); return; }
+  if (t.dataset.dAddcost) { await saveItem({ kind: "cost", event_id: +t.dataset.dAddcost, place: v("c_place"), amount: v("c_amt") }); return; }
+  const item = (Array.isArray(LOG[viewing]) ? LOG[viewing] : []).find(x => x.id === +(t.dataset.dToggle || t.dataset.dDel));
+  if (t.dataset.dToggle && item) { await saveItem({ ...item, status: item.status === "posted" ? "planned" : "posted" }); return; }
+  if (t.dataset.dDel && item) {
+    if (!confirm(item.kind === "note" ? "Delete this note?" : "Delete this item?")) return;
+    try { await call("/admin/api/event-log-delete", { id: item.id }); await loadLog(viewing); } catch (err) { toast(err.message); }
+  }
+});
+document.addEventListener("change", async ev => {
+  const id = ev.target.dataset && ev.target.dataset.dDone; if (!id) return;
+  const item = (Array.isArray(LOG[viewing]) ? LOG[viewing] : []).find(x => x.id === +id); if (!item) return;
+  await saveItem({ ...item, done: ev.target.checked ? 1 : 0 });
+});
+document.addEventListener("keydown", ev => {
+  if (ev.key !== "Enter" || !/^(t_body|t_day|c_place|c_amt|p_place|p_url|p_body)$/.test(ev.target.id)) return;
+  ev.preventDefault();
+  const b = { t: "[data-d-addtask]", c: "[data-d-addcost]", p: "[data-d-addpromo]" }[ev.target.id[0]];
+  const btn = q(b); if (btn) btn.click();
+});
+window.evSide = () => sideList();
+window.addEventListener("hashchange", () => { const m = location.hash.match(/^#events\/(\d+)/); if (m && +m[1] !== viewing) { viewing = +m[1]; editing = null; if (window.goSection) window.goSection("events"); } });
+window.evHome = () => { viewing = null; editing = null; vedit = null; };
+document.head.insertAdjacentHTML("beforeend", `<style>
+.lnk.evt{font:inherit;color:inherit;text-decoration:none;padding:0;text-align:left}
+.lnk.evt:hover{color:var(--green);text-decoration:underline}
+.dhead{display:grid;grid-template-columns:76px minmax(0,1fr) auto;gap:20px;align-items:center}
+.dhead .evth{width:76px;height:95px;border-radius:10px;background:#eee center/cover}
+.dhead h2{font-size:26px;margin:0 0 4px}
+.dhead p{margin:0 0 8px;color:#666;font-weight:400}
+.dhead .acts{display:flex;gap:10px;align-items:center;justify-content:flex-end}
+.evbadges i.when{background:#eef4ef;color:var(--green)}.evbadges i.when.soon{background:#fde8d4;color:#9a4b10}
+.dtiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:0 0 14px}
+.dtiles>div{background:#fff;border-radius:14px;box-shadow:0 0 0 1px #ece6df;padding:14px 16px}
+.dtiles span{display:block;font:500 13px Poppins,sans-serif;color:#7d756d}
+.dtiles b{display:block;font:700 24px/1.25 Poppins,sans-serif;margin-top:2px}
+.dtiles small{display:block;font-size:12.5px;color:#8a8178;margin-top:2px}
+.dgrid{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(280px,1fr);gap:14px;align-items:start}
+.dcol>section,.dcol>.card{margin-bottom:14px}
+.dh{font:600 18px Poppins,sans-serif;margin:0 0 12px}
+.dhrow{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+.dleg{font-size:12.5px;color:#7d756d;display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.dleg i{display:inline-block;width:14px;height:8px;border-radius:3px;margin-left:8px}
+.dleg .l1{background:var(--green)}.dleg .l2{background:#ead6bf}.dleg .l3{background:#c0392b;width:8px;height:8px;border-radius:50%}
+.dchart{width:100%;height:auto;display:block;font-family:Roboto,sans-serif}
+.dchart .gl{stroke:#f0ebe5}.dchart .ax{font-size:11px;fill:#9a9088}.dchart .gt{fill:var(--green);font-weight:500}
+.dchart .vb{fill:#efe0cf}.dchart .ar{fill:var(--green);opacity:.1}.dchart .ln{fill:none;stroke:var(--green);stroke-width:2.5;stroke-linejoin:round}
+.dchart .dot{fill:#fff;stroke:var(--green);stroke-width:2}.dchart .goal{stroke:var(--green);stroke-dasharray:5 4;opacity:.6}
+.dchart .today{stroke:#c9bfb4;stroke-dasharray:2 3}
+.dchart .pm line{stroke:#c0392b;stroke-dasharray:2 3;opacity:.45}.dchart .pm circle{fill:#c0392b}.dchart .pm text{fill:#fff;font-size:9.5px;font-weight:700}
+.dchart .pm.pl circle{fill:#fff;stroke:#c0392b;stroke-width:1.5}.dchart .pm.pl text{fill:#c0392b}
+.goalrow{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:12px;font-size:14px}
+.gbar{flex:1 1 160px;height:10px;border-radius:9px;background:#f0ebe5;overflow:hidden}.gbar i{display:block;height:100%;background:var(--green);border-radius:9px}
+.gset{display:flex;align-items:center;gap:6px;font:500 13px Poppins,sans-serif;color:#7d756d;margin-left:auto}
+.gset input{width:72px;height:34px;border:1px solid #ddd5cc;border-radius:8px;padding:0 8px}
+.plist{display:flex;flex-direction:column;margin-bottom:12px}
+.prow{display:grid;grid-template-columns:22px 62px 130px minmax(0,1fr) auto auto;gap:10px;align-items:center;padding:9px 0;border-top:1px solid #f1ece6;font-size:14.5px}
+.prow .pn{width:20px;height:20px;border-radius:50%;background:#c0392b;color:#fff;font:700 11px/20px Roboto,sans-serif;text-align:center}
+.prow .pn:empty{background:none}
+.prow.pl .pn{background:#fff;color:#c0392b;box-shadow:inset 0 0 0 1.5px #c0392b}
+.prow .pd{color:#7d756d;font-size:13.5px}.prow .pc{font:500 14px Poppins,sans-serif}
+.prow .pp small{display:block;color:#8a8178;font-size:12.5px}
+.pst{border:0;border-radius:99px;padding:4px 11px;font:500 12.5px Poppins,sans-serif;cursor:pointer;background:#e7f1ea;color:var(--green)}
+.prow.pl .pst{background:#fdf0e1;color:#9a4b10}
+.px{border:0;background:none;color:#b3a99f;font-size:20px;line-height:1;cursor:pointer;padding:0 4px}.px:hover{color:#b3261e}
+.padd{display:grid;grid-template-columns:150px minmax(0,1fr) 140px;gap:8px;padding-top:12px;border-top:1px solid #f1ece6}
+.padd #p_url,.padd #p_body{grid-column:span 1}.padd #p_url{grid-column:1/3}.padd #p_body{grid-column:1/3}
+.padd #p_st{grid-row:2;grid-column:3}.padd .btn{grid-row:3;grid-column:3}
+.padd input,.padd select,.tadd input,#n_body{height:40px;border:1px solid #ddd5cc;border-radius:9px;padding:0 10px;font:400 14.5px Roboto,sans-serif;background:#fff;min-width:0}
+#n_body{height:auto;width:100%;padding:10px;resize:vertical;margin-bottom:8px}
+.ideas{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:12px 0 0;font-size:13px;color:#7d756d}
+.ideas button{border:1px dashed #d8cfc5;background:#fff;border-radius:99px;padding:4px 11px;font:400 13px Roboto,sans-serif;cursor:pointer;color:#5c554e}
+.ideas button:hover{border-color:var(--green);color:var(--green)}
+.srcs{margin:10px 0 0;font-size:13.5px;color:#5c554e}.srcs span{color:#7d756d}
+.tlist{display:flex;flex-direction:column;margin-bottom:10px}
+.trow{display:grid;grid-template-columns:20px minmax(0,1fr) auto;gap:10px;align-items:start;padding:8px 0;border-top:1px solid #f1ece6;font-size:14.5px;cursor:pointer}
+.trow input{accent-color:var(--green);width:17px;height:17px;margin-top:2px}
+.trow small{display:block;color:#8a8178;font-size:12.5px}
+.trow.done span{text-decoration:line-through;color:#a39a91}
+.tadd{display:grid;grid-template-columns:minmax(0,1fr) 120px auto;gap:8px;margin-top:6px}
+.nrow{border-top:1px solid #f1ece6;padding:10px 0 2px;margin-top:10px}
+.nrow small{display:flex;justify-content:space-between;color:#8a8178;font-size:12.5px}
+.nrow p{margin:4px 0 6px;font-size:14.5px;font-weight:400;line-height:1.55}
+.crow{display:grid;grid-template-columns:minmax(0,1fr) auto 24px;gap:10px;align-items:center;padding:7px 0;border-top:1px solid #f1ece6;font-size:14.5px}
+.crow.tot{font-weight:600}
+@media(max-width:1100px){.dgrid{grid-template-columns:1fr}}
+@media(max-width:640px){.dhead{grid-template-columns:60px minmax(0,1fr)}.dhead .evth{width:60px;height:75px}.dhead .acts{grid-column:1/-1;justify-content:flex-start}.dhead h2{font-size:21px}
+  .prow{grid-template-columns:22px 54px minmax(0,1fr) auto;}.prow .pc{grid-column:3}.prow .pp{grid-column:2/4}.prow .pst{grid-row:1;grid-column:4}.prow .px{grid-row:2;grid-column:4}
+  .padd{grid-template-columns:1fr 1fr}.padd #p_place,.padd #p_url,.padd #p_body{grid-column:1/-1}.padd #p_st,.padd .btn{grid-row:auto;grid-column:auto}
+  .tadd{grid-template-columns:1fr 110px}.tadd .btn{grid-column:1/-1}.dtiles b{font-size:20px}}
+</style>`);
+load().then(() => sideList()).catch(() => {});
 })();
