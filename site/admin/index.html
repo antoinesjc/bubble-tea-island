@@ -266,9 +266,9 @@ function render(){
   if(window.evSide)window.evSide();
   if(S&&S.bookings){const np=S.bookings.filter(b=>b.status==="pending").length;$("#sidepend").textContent=np||""}
   if(section==="stats"){renderStats();return}
-  if(section==="events"){renderEvents();return}
+  if(section==="events"){if(window.renderEvents)renderEvents();else window.addEventListener("load",()=>render(),{once:true});return}
   if(section==="newsletter"){renderNewsletter();return}
-  if(section==="advisor"){renderAdvisor();return}
+  if(section==="advisor"){if(window.renderAdvisor)renderAdvisor();else{$("#app").innerHTML=`<div class="card empty">Loading…</div>`;window.addEventListener("load",()=>render(),{once:true})}return}
   document.querySelectorAll("[data-tab]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.tab===tab));
   {const a=document.querySelector(`[data-tab="${tab}"]`),bar=$("#subtabs");if(a&&bar.scrollWidth>bar.clientWidth)bar.scrollLeft=a.offsetLeft-bar.offsetLeft-16}
   const pend=S.bookings.filter(b=>b.status==="pending"), up=S.bookings.filter(b=>b.status==="accepted"&&b.end_utc>S.now);
