@@ -222,7 +222,7 @@ function readForm() {
 function draw() {
   q("#app").innerHTML = editing ? formView() : viewing && EVS ? dashView() : listView();
   sideList();
-  if (!editing && viewing && EVS) { if (!LOG[viewing]) loadLog(viewing); drawChartTip(); loadRes(viewing); }
+  if (!editing && viewing && EVS) { if (!LOG[viewing]) loadLog(viewing); drawChartTip(); loadRes(viewing); if (window.advisorMount) window.advisorMount(q("#evadv"), "event:" + viewing); }
   if (!editing && EVS && !SUBS) loadSubs();
   if (editing) { updateRegUrl(); loadRes(editing.id); vibePreview(); }
 }
@@ -496,6 +496,7 @@ function dashView() {
       ${e.door_price ? `<div class="card" id="evres"><h3 class="dh">Paying at the door</h3><div>Loading…</div></div>` : ""}
     </div>
     <div class="dcol">
+      <section class="card adv" id="evadv"></section>
       <section class="card"><h3 class="dh">To-dos</h3>
         ${tasks.length ? `<div class="tlist">${tasks.map(x => `<label class="trow ${x.done ? "done" : ""}"><input type="checkbox" data-d-done="${x.id}" ${x.done ? "checked" : ""}><span>${h(x.body)}${x.day ? `<small>${h(short(x.day))}</small>` : ""}</span><button type="button" class="px" data-d-del="${x.id}" aria-label="Delete">×</button></label>`).join("")}</div>` : `<p class="muted">${Array.isArray(log) ? "Nothing to do yet." : ""}</p>`}
         <div class="tadd"><input id="t_body" placeholder="Add a to-do, e.g. confirm the menu"><input id="t_day" type="date" title="Due date (optional)"><button class="btn s" type="button" data-d-addtask="${e.id}">Add</button></div>
@@ -562,6 +563,7 @@ document.addEventListener("keydown", ev => {
   const btn = q(b); if (btn) btn.click();
 });
 window.evSide = () => sideList();
+window.evRefreshLog = id => { delete LOG[id]; if (viewing === id && !editing && q("#evadv")) loadLog(id); };
 window.addEventListener("hashchange", () => { const m = location.hash.match(/^#events\/(\d+)/); if (m && +m[1] !== viewing) { viewing = +m[1]; editing = null; if (window.goSection) window.goSection("events"); } });
 window.evHome = () => { viewing = null; editing = null; vedit = null; };
 document.head.insertAdjacentHTML("beforeend", `<style>

@@ -14,6 +14,7 @@ import { recordHit, eventStats } from "./evstats.js";
 import { stripeWebhook, sendTicket, ticketMailStatus } from "./tickets.js";
 import { listHosted, saveHosted, deleteHosted, savePoster, hostedApi, hostedList, hostedPage, servePoster } from "./hosted.js";
 import { listVibes, saveVibe, deleteVibe } from "./vibes.js";
+import { advisorState, advisorChat, advisorReset, queueSave, queueSend, queueDismiss, queueRecipients, autoSave, reportRead, runWeeklyNow, runAutomations } from "./advisor.js";
 import { listEventLog, saveEventLog, deleteEventLog, setTicketGoal } from "./eventlog.js";
 import { listSubscribers, removeSubscriber } from "./subscribers.js";
 import { startCheckout } from "./checkout.js";
@@ -82,6 +83,15 @@ async function admin(request, env, url) {
     if (p === "/admin/api/nl/subscribers") return json(await nlSubscribers(env));
     if (p === "/admin/api/nl/campaign") return json(await campaignGet(env, url.searchParams.get("id")));
     if (p === "/admin/api/nl/campaign-stats") return json(await campaignStats(env, url.searchParams.get("id")));
+    if (p === "/admin/api/advisor") return json(await advisorState(env, url.searchParams.get("scope")));
+    if (p.startsWith("/admin/api/advisor/") && request.method === "POST") {
+      try {
+        const d = await request.json(), a = p.slice(19);
+        const fn = { chat: advisorChat, reset: advisorReset, "queue-save": queueSave, "queue-send": queueSend, "queue-dismiss": queueDismiss, "queue-count": queueRecipients, auto: autoSave, "report-read": reportRead, "weekly-now": runWeeklyNow }[a];
+        if (fn) return json({ ok: true, ...(await fn(env, d)) });
+        return json({ ok: false, error: "Unknown action" }, 404);
+      } catch (e) { return json({ ok: false, error: e.message }); }
+    }
     if (p.startsWith("/admin/api/nl/") && request.method === "POST") {
       try {
         const d = await request.json(), a = p.slice(14);
@@ -180,7 +190,10 @@ function withAnalytics(response, env, path) {
 
 export default {
   // Every 5 minutes: send newsletter issues that were scheduled for now
-  async scheduled(event, env, ctx) { ctx.waitUntil(runScheduled(env).catch(e => console.log("scheduled send failed", e.message))); },
+  async scheduled(event, env, ctx) {
+    ctx.waitUntil(runScheduled(env).catch(e => console.log("scheduled send failed", e.message)));
+    ctx.waitUntil(runAutomations(env).catch(e => console.log("automations failed", e.message)));
+  },
   async fetch(request, env, ctx) {
     const response = await route(request, env, ctx);
     return withAnalytics(response, env, new URL(request.url).pathname);

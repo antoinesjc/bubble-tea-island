@@ -219,6 +219,7 @@ body{background:#f7f3ee}
       <button type="button" data-section="bookings" aria-current="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span>Bookings</span><i class="sn" id="sidepend"></i></button>
       <button type="button" data-section="events" aria-current="false"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9a2 2 0 0 0 0 4v4a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-4a2 2 0 0 0 0-4V7a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2z"/><path d="M14 5v14" stroke-dasharray="2 2"/></svg><span>Our events</span></button>
       <div class="sidev" id="sideev"></div>
+      <button type="button" data-section="advisor" aria-current="false"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg><span>Advisor</span></button>
       <button type="button" data-section="newsletter" aria-current="false"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg><span>Newsletter</span></button>
       <button type="button" data-section="stats" aria-current="false"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><span>Website stats</span></button>
     </nav>
@@ -239,7 +240,7 @@ body{background:#f7f3ee}
 <script>
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-let S=null, tab=(location.hash==="#messages"?"messages":"requests"), mbox="inbox", openMsg=null, replying=false, section=(location.hash==="#stats"?"stats":location.hash.startsWith("#events")?"events":location.hash==="#newsletter"?"newsletter":"bookings"), statDays=28, statAll=false, ST=null;
+let S=null, tab=(location.hash==="#messages"?"messages":"requests"), mbox="inbox", openMsg=null, replying=false, section=(location.hash==="#stats"?"stats":location.hash.startsWith("#events")?"events":location.hash==="#advisor"?"advisor":location.hash==="#newsletter"?"newsletter":"bookings"), statDays=28, statAll=false, ST=null;
 const DAYS=["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
 const EVENTS_CAL="2651694a5e293f57447e57f35500e8fbdd09bcbf3fa93510d223e63c0d799bd9@group.calendar.google.com";
 function toast(t){const e=$("#toast");e.textContent=t;e.style.display="block";clearTimeout(e._t);e._t=setTimeout(()=>e.style.display="none",3500)}
@@ -267,6 +268,7 @@ function render(){
   if(section==="stats"){renderStats();return}
   if(section==="events"){renderEvents();return}
   if(section==="newsletter"){renderNewsletter();return}
+  if(section==="advisor"){renderAdvisor();return}
   document.querySelectorAll("[data-tab]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.tab===tab));
   {const a=document.querySelector(`[data-tab="${tab}"]`),bar=$("#subtabs");if(a&&bar.scrollWidth>bar.clientWidth)bar.scrollLeft=a.offsetLeft-bar.offsetLeft-16}
   const pend=S.bookings.filter(b=>b.status==="pending"), up=S.bookings.filter(b=>b.status==="accepted"&&b.end_utc>S.now);
@@ -448,7 +450,7 @@ document.addEventListener("click",async e=>{
   if(t.dataset.send){const id=+t.dataset.send,body=$("#rtext").value;if(body.trim().length<2)return toast("Write a reply first.");
     t.disabled=true;t.textContent="Sending…";try{await api("/admin/api/reply",{id,body});replying=false;toast("Reply sent.");await load()}catch(err){toast(err.message);t.disabled=false;t.textContent="Send reply"}return}
   if(t.dataset.empty){if(!confirm(`Delete everything in ${t.dataset.empty} for good? This can't be undone.`))return;t.disabled=true;try{await api("/admin/api/empty",{box:t.dataset.empty});toast("Emptied.");await load()}catch(err){toast(err.message);t.disabled=false}return}
-  if(t.dataset.section){section=t.dataset.section;if(section==="events"&&window.evHome)window.evHome();history.replaceState(null,"",section==="stats"?"#stats":section==="events"?"#events":section==="newsletter"?"#newsletter":location.pathname+location.search);if(section==="stats"&&!ST)loadStats();else render();return}
+  if(t.dataset.section){section=t.dataset.section;if(section==="events"&&window.evHome)window.evHome();history.replaceState(null,"",section==="stats"?"#stats":section==="events"?"#events":section==="newsletter"?"#newsletter":section==="advisor"?"#advisor":location.pathname+location.search);if(section==="stats"&&!ST)loadStats();else render();return}
   if(t.dataset.days){statDays=+t.dataset.days;loadStats();return}
   if(t.dataset.real){statAll=t.dataset.real==="0";loadStats();return}
   const run=async(fn,msg)=>{t.disabled=true;try{await fn();toast(msg);await load()}catch(err){toast(err.message);t.disabled=false}};
@@ -473,5 +475,6 @@ load().then(()=>{if(section==="stats")loadStats()}).catch(e=>$("#app").innerHTML
 </script>
 <script src="/admin/events.js"></script>
 <script src="/admin/newsletter.js"></script>
+<script src="/admin/advisor.js"></script>
 </body>
 </html>

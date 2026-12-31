@@ -1,0 +1,3 @@
+CREATE TABLE IF NOT EXISTS advisor_chats (scope TEXT PRIMARY KEY, messages TEXT NOT NULL DEFAULT '[]', updated_at TEXT DEFAULT (datetime('now')));
+CREATE TABLE IF NOT EXISTS advisor_queue (id INTEGER PRIMARY KEY AUTOINCREMENT, kind TEXT NOT NULL, event_id INTEGER, title TEXT DEFAULT '', subject TEXT DEFAULT '', body TEXT DEFAULT '', status TEXT DEFAULT 'pending', source TEXT DEFAULT '', meta TEXT DEFAULT '{}', result TEXT DEFAULT '', created_at TEXT DEFAULT (datetime('now')), done_at TEXT);
+CREATE TABLE IF NOT EXISTS advisor_reports (id INTEGER PRIMARY KEY AUTOINCREMENT, kind TEXT NOT NULL, event_id INTEGER, title TEXT DEFAULT '', body TEXT DEFAULT '', created_at TEXT DEFAULT (datetime('now')), read_at TEXT);
