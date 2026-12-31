@@ -5,7 +5,7 @@ import { allSettings, getSetting, setSetting } from "./store.js";
 import { authUrl, connected, exchangeCode, listCalendars } from "./google.js";
 import { accept, cancel, config, decline, openSlots, requestBooking } from "./booking.js";
 import { eventCover } from "./covers.js";
-import { websiteStats } from "./stats.js";
+import { websiteStats, trafficSegments} from "./stats.js";
 import { emptyBox, listMessages, messageAction, replyToMessage, spamSenders } from "./messages.js";
 import { ticketSales } from "./sales.js";
 import { subscribe, confirmPage, unsubscribePage, trackOpen, trackClick, nlOverview, nlSubscribers, nlSubscriberSave, nlImport, nlSettingsSave,
@@ -69,6 +69,7 @@ async function admin(request, env, url) {
     }
     if (p === "/admin/api/slots") return json(await openSlots(env, { fresh: true }));
     if (p === "/admin/api/stats") return json(await websiteStats(env, url.searchParams.get("days")));
+    if (p === "/admin/api/stats-segments") { try { return json(await trafficSegments(env, url.searchParams.get("days"))); } catch (e) { return json({ ok: false, error: e.message }); } }
     if (p === "/admin/api/odoo") return odooPage(url.searchParams.get("path") || "");
     if (p === "/admin/api/legacy-list") {
       const { results } = await env.DB.prepare("SELECT slug, old_path, title, length(html) AS size FROM legacy_posts ORDER BY slug").all();

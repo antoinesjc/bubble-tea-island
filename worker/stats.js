@@ -97,3 +97,15 @@ export async function websiteStats(env, days) {
     own: { bookings: own?.bookings || 0, messages: own?.messages || 0 },
   };
 }
+
+// Breakdown used to tell real visitors from automated traffic: visits and engaged visits by country, city, device and channel
+export async function trafficSegments(env, days) {
+  days = [7, 28, 90].includes(+days) ? +days : 28;
+  const property = (await getSetting(env, "ga_property_id")) || env.GA_PROPERTY_ID || "";
+  const [r] = await gaBatch(env, property, [{
+    dateRanges: [{ startDate: `${days - 1}daysAgo`, endDate: "today" }],
+    dimensions: [{ name: "country" }, { name: "city" }, { name: "deviceCategory" }, { name: "sessionDefaultChannelGroup" }],
+    metrics: [{ name: "sessions" }, { name: "engagedSessions" }, { name: "activeUsers" }, { name: "averageSessionDuration" }],
+    orderBys: [{ metric: { metricName: "sessions" }, desc: true }], limit: 60 }]);
+  return rows(r, 4).map(x => ({ country: x.dims[0], city: x.dims[1], device: x.dims[2], channel: x.dims[3], sessions: x.vals[0], engaged: x.vals[1], users: x.vals[2], avg: Math.round(x.vals[3]) }));
+}
