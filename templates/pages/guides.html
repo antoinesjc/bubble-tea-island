@@ -29,6 +29,13 @@ key: guides
 .gc .more{margin-top:auto;font:500 14px Poppins,sans-serif;color:var(--green)}
 .gc.big b{font-size:20px}
 .gc[hidden]{display:none}
+.gpager{display:flex;align-items:center;justify-content:center;gap:18px;margin-top:36px}
+.gpager .pg{font:500 16px Poppins,sans-serif;border:0;border-radius:999px;padding:13px 24px;cursor:pointer;background:var(--sand);color:var(--ink)}
+.gpager .pg.prev{background:#fff;border:1px solid #ddd}
+.gpager .pg:hover{filter:brightness(.96)}
+.gpager .pg[disabled]{visibility:hidden}
+.gpager .pgnum{font:600 16px Poppins,sans-serif;color:#555;min-width:56px;text-align:center}
+@media(max-width:600px){.gpager{gap:10px}.gpager .pg{padding:12px 16px;font-size:15px}}
 .none{padding:32px;border:1px dashed #ccc;border-radius:12px;text-align:center;font-weight:400}
 @media(max-width:1000px){.grid3,.starts{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){.grid3,.starts{grid-template-columns:1fr}}
@@ -46,6 +53,7 @@ key: guides
     <div class="head"><h2>All guides</h2><span class="count" id="gcount" aria-live="polite" style="font:500 14px Poppins,sans-serif;color:#666"></span></div>
     <div class="tabs" role="group" aria-label="Filter guides by topic">{{GUIDE_TABS}}</div>
     <div class="grid3" id="glist">{{GUIDE_CARDS}}</div>
+    <nav class="gpager" id="gpager" aria-label="Guide pages" hidden><button type="button" class="pg prev" data-pg="prev">&larr; Previous</button><span class="pgnum" id="gpnum" aria-live="polite"></span><button type="button" class="pg next" data-pg="next">Next guides &rarr;</button></nav>
     <div class="none" id="gnone" hidden>No guides match that search yet. <a href="/contact/?topic=guide">Tell us what you'd like us to cover.</a></div>
   </div>
 </section>
@@ -70,10 +78,11 @@ key: guides
 <script>
 {
 const cards=[...document.querySelectorAll('#glist .gc')],tabs=[...document.querySelectorAll('.tab')],q=document.getElementById('gq');
-let cur='';
-function draw(){const t=q.value.trim().toLowerCase();let n=0;cards.forEach(c=>{const ok=(!cur||c.dataset.c===cur)&&(!t||c.textContent.toLowerCase().includes(t));c.hidden=!ok;if(ok)n++});document.getElementById('gcount').textContent=n+(n===1?' guide':' guides');document.getElementById('gnone').hidden=n>0}
-tabs.forEach(b=>b.addEventListener('click',()=>{cur=b.dataset.c;tabs.forEach(x=>x.setAttribute('aria-pressed',x===b));draw()}));
-q.addEventListener('input',()=>{draw();if(q.value.length===1)document.getElementById('all').scrollIntoView({behavior:'smooth',block:'start'})});
+let cur='',page=1;const PER=9,pager=document.getElementById('gpager');
+function draw(){const t=q.value.trim().toLowerCase();const hits=cards.filter(c=>(!cur||c.dataset.c===cur)&&(!t||c.textContent.toLowerCase().includes(t)));const n=hits.length,pages=Math.max(1,Math.ceil(n/PER));if(page>pages)page=pages;cards.forEach(c=>c.hidden=true);hits.forEach((c,i)=>{c.hidden=!(i>=(page-1)*PER&&i<page*PER)});document.getElementById('gcount').textContent=n+(n===1?' guide':' guides');document.getElementById('gnone').hidden=n>0;pager.hidden=pages<2;document.getElementById('gpnum').textContent=page+' / '+pages;pager.querySelector('.prev').disabled=page<=1;pager.querySelector('.next').disabled=page>=pages}
+pager.addEventListener('click',e=>{const b=e.target.closest('[data-pg]');if(!b)return;page+=b.dataset.pg==='next'?1:-1;draw();document.getElementById('all').scrollIntoView({behavior:'smooth',block:'start'})});
+tabs.forEach(b=>b.addEventListener('click',()=>{cur=b.dataset.c;page=1;tabs.forEach(x=>x.setAttribute('aria-pressed',x===b));draw()}));
+q.addEventListener('input',()=>{page=1;draw();if(q.value.length===1)document.getElementById('all').scrollIntoView({behavior:'smooth',block:'start'})});
 const tp=new URLSearchParams(location.search).get('topic');if(tp){const b=tabs.find(t=>t.dataset.c===tp);if(b)b.click()}
 draw();
 }
