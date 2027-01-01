@@ -1,3 +1,4 @@
+import { recordLinkEvent, linkReport } from "./linkclicks.js";
 // API for the website: contact form, consultation booking, and the private /admin dashboard.
 // Everything else is served from ./site.
 import { accessEmail } from "./access.js";
@@ -71,6 +72,7 @@ async function admin(request, env, url) {
     }
     if (p === "/admin/api/slots") return json(await openSlots(env, { fresh: true }));
     if (p === "/admin/api/stats") return json(await websiteStats(env, url.searchParams.get("days"), url.searchParams.get("all") === "1"));
+    if (p === "/admin/api/link-clicks") { try { return json(await linkReport(env, url.searchParams.get("days"))); } catch (e) { return json({ ok: false, error: e.message }); } }
     if (p === "/admin/api/stats-segments") { try { return json(await trafficSegments(env, url.searchParams.get("days"))); } catch (e) { return json({ ok: false, error: e.message }); } }
     if (p === "/admin/api/odoo") return odooPage(url.searchParams.get("path") || "");
     if (p === "/admin/api/legacy-list") {
@@ -207,6 +209,9 @@ async function route(request, env, ctx) {
     // One main address: other bubbleteaisland.com hostnames redirect to it (set CANONICAL_HOST in wrangler.jsonc)
     if (env.CANONICAL_HOST && url.hostname !== env.CANONICAL_HOST && /(^|\.)bubbleteaisland\.com$/.test(url.hostname))
       return Response.redirect(`https://${env.CANONICAL_HOST}${p}${url.search}`, 301);
+    if (p === "/api/lclick" && request.method === "POST") {
+      try { return await recordLinkEvent(request, env); } catch (e) { console.log("lclick", e.message); return new Response(null, { status: 204 }); }
+    }
     if (p === "/api/contact") {
       if (request.method !== "POST") return json({ ok: false, error: "Use POST" }, 405);
       return contact(request, env);

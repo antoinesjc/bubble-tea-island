@@ -160,7 +160,7 @@ if(navw)navw.querySelectorAll('nav a').forEach(a=>{if(a.dataset.k===document.bod
 // Newsletter sign-up forms (any form with data-subscribe): subscribes straight away (no confirmation email)
 document.querySelectorAll('form[data-subscribe]').forEach(f=>f.addEventListener('submit',async e=>{e.preventDefault();const b=f.querySelector('button'),m=f.querySelector('.nlmsg');const d=Object.fromEntries(new FormData(f));b.disabled=true;
 try{const r=await fetch('/api/subscribe',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(d)});const j=await r.json();
-if(m)m.textContent=j.ok?(j.already?"You're already subscribed. Thanks!":"You're subscribed. Thanks! The next newsletter will land in your inbox."):(j.error||'Something went wrong.');if(j.ok){try{localStorage.setItem('bti_nl','sub')}catch(_){};if(f.hasAttribute('data-pop'))setTimeout(()=>window.btiPopClose&&btiPopClose(),2200)}if(j.ok&&!j.already)f.reset();if(j.ok&&window.gtag)gtag('event','generate_lead',{form:'newsletter'})}
+if(m)m.textContent=j.ok?(j.already?"You're already subscribed. Thanks!":"You're subscribed. Thanks! The next newsletter will land in your inbox."):(j.error||'Something went wrong.');if(j.ok){try{localStorage.setItem('bti_nl','sub')}catch(_){};if(f.hasAttribute('data-pop'))setTimeout(()=>window.btiPopClose&&btiPopClose(),2200)}if(j.ok&&!j.already)f.reset();if(j.ok&&window.gtag)gtag('event','generate_lead',{form:'newsletter'});if(j.ok&&!j.already&&window.btiLinkSignup)btiLinkSignup()}
 catch(x){if(m)m.textContent='Something went wrong. Please try again.'}b.disabled=false}));
 // Newsletter pop-up: after 20 s, once; hidden 30 days after closing, never after subscribing
 {const P=document.getElementById('nlpop');

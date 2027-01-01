@@ -145,6 +145,19 @@ f.addEventListener('submit',async e=>{e.preventDefault();st.className='st';st.te
   finally{btn.disabled=false;btn.textContent='Send message'}});
 }
 </script>
+<script>
+// Click counting for the dashboard: one beacon per view, click and signup. No cookies, nothing personal.
+{
+const send=d=>{try{const b=JSON.stringify(d);navigator.sendBeacon?navigator.sendBeacon('/api/lclick',new Blob([b],{type:'text/plain'})):fetch('/api/lclick',{method:'POST',body:b,keepalive:true})}catch(e){}};
+const q=new URLSearchParams(location.search);
+send({k:'view',r:document.referrer,s:q.get('src')||q.get('utm_source')||''});
+document.addEventListener('click',e=>{const a=e.target.closest('a[href]');if(!a)return;
+  const l=(a.querySelector('b')?a.querySelector('b').firstChild.textContent:(a.getAttribute('aria-label')||a.textContent)).trim();
+  send({k:'click',u:a.getAttribute('href'),l:l||a.getAttribute('href')})},true);
+window.btiLinkSignup=()=>send({k:'signup'});
+}
+</script>
+
 
 </main>
 
@@ -170,7 +183,7 @@ if(navw)navw.querySelectorAll('nav a').forEach(a=>{if(a.dataset.k===document.bod
 // Newsletter sign-up forms (any form with data-subscribe): subscribes straight away (no confirmation email)
 document.querySelectorAll('form[data-subscribe]').forEach(f=>f.addEventListener('submit',async e=>{e.preventDefault();const b=f.querySelector('button'),m=f.querySelector('.nlmsg');const d=Object.fromEntries(new FormData(f));b.disabled=true;
 try{const r=await fetch('/api/subscribe',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(d)});const j=await r.json();
-if(m)m.textContent=j.ok?(j.already?"You're already subscribed. Thanks!":"You're subscribed. Thanks! The next newsletter will land in your inbox."):(j.error||'Something went wrong.');if(j.ok){try{localStorage.setItem('bti_nl','sub')}catch(_){};if(f.hasAttribute('data-pop'))setTimeout(()=>window.btiPopClose&&btiPopClose(),2200)}if(j.ok&&!j.already)f.reset();if(j.ok&&window.gtag)gtag('event','generate_lead',{form:'newsletter'})}
+if(m)m.textContent=j.ok?(j.already?"You're already subscribed. Thanks!":"You're subscribed. Thanks! The next newsletter will land in your inbox."):(j.error||'Something went wrong.');if(j.ok){try{localStorage.setItem('bti_nl','sub')}catch(_){};if(f.hasAttribute('data-pop'))setTimeout(()=>window.btiPopClose&&btiPopClose(),2200)}if(j.ok&&!j.already)f.reset();if(j.ok&&window.gtag)gtag('event','generate_lead',{form:'newsletter'});if(j.ok&&!j.already&&window.btiLinkSignup)btiLinkSignup()}
 catch(x){if(m)m.textContent='Something went wrong. Please try again.'}b.disabled=false}));
 // Newsletter pop-up: after 20 s, once; hidden 30 days after closing, never after subscribing
 {const P=document.getElementById('nlpop');

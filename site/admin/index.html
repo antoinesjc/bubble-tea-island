@@ -240,7 +240,7 @@ body{background:#f7f3ee}
 <script>
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-let S=null, tab=(location.hash==="#messages"?"messages":"requests"), mbox="inbox", openMsg=null, replying=false, section=(location.hash==="#stats"?"stats":location.hash.startsWith("#events")?"events":location.hash==="#advisor"?"advisor":location.hash==="#newsletter"?"newsletter":"bookings"), statDays=28, statAll=false, ST=null;
+let S=null, tab=(location.hash==="#messages"?"messages":"requests"), mbox="inbox", openMsg=null, replying=false, section=(location.hash==="#stats"?"stats":location.hash.startsWith("#events")?"events":location.hash==="#advisor"?"advisor":location.hash==="#newsletter"?"newsletter":"bookings"), statDays=28, statAll=false, ST=null, LK=null;
 const DAYS=["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
 const EVENTS_CAL="2651694a5e293f57447e57f35500e8fbdd09bcbf3fa93510d223e63c0d799bd9@group.calendar.google.com";
 function toast(t){const e=$("#toast");e.textContent=t;e.style.display="block";clearTimeout(e._t);e._t=setTimeout(()=>e.style.display="none",3500)}
@@ -369,8 +369,9 @@ function delta(cur,prev){
 }
 async function loadStats(){
   ST={loading:true};render();
+  const lk=api("/admin/api/link-clicks?days="+statDays).catch(e=>({ok:false,error:e.message}));
   try{ST=await api("/admin/api/stats?days="+statDays+(statAll?"&all=1":""))}catch(e){ST={state:"error",error:e.message}}
-  render();
+  LK=await lk;render();
 }
 function statsBar(){
   return `<div class="stbar"><div class="seg">${[7,28,90].map(d=>`<button type="button" data-days="${d}" aria-pressed="${d===statDays}">Last ${d} days</button>`).join("")}</div>
@@ -394,12 +395,26 @@ function chart(daily){
   const hits=daily.map((d,i)=>`<rect x="${x(i)-(W-P.l-P.r)/n/2}" y="${P.t}" width="${(W-P.l-P.r)/n}" height="${H-P.t-P.b}" fill="transparent" data-i="${i}"/>`).join("");
   return `<div class="chart" id="chart"><svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" role="img" aria-label="Visitors per day">${grid}<path d="${area}" fill="#41754e" fill-opacity=".12"/><path d="${line}" fill="none" stroke="#41754e" stroke-width="2.5" vector-effect="non-scaling-stroke"/>${lab}${hits}</svg><div class="tip" id="tip"></div></div>`;
 }
+function linkCard(){
+  if(!LK)return"";
+  if(!LK.ok)return`<div class="card"><h3 class="t">Links page</h3><p class="note">Couldn't load link clicks: ${esc(LK.error||"unknown error")}</p></div>`;
+  const P=LK.previous||{},rate=LK.views?LK.clicks/LK.views:0;
+  const d=(c,p)=>{if(!p)return c?'<small class="up">new</small>':"";const x=(c-p)/p;return Math.abs(x)<0.005?'<small>same as before</small>':`<small class="${x>0?"up":"down"}">${x>0?"▲":"▼"} ${Math.abs(x*100).toFixed(0)}%</small>`};
+  const nm=u=>u.startsWith("/")?u:u.replace(/^https?:\/\/(www\.)?/,"");
+  const max=Math.max(1,...LK.links.map(x=>x.n));
+  const rows=LK.links.length?`<div class="bars">${LK.links.map(x=>`<div class="r"><span class="nm" title="${esc(x.url)}"><b>${esc(x.label||nm(x.url))}</b> <small style="color:#888">${esc(nm(x.url))}</small></span><span class="v">${nf(x.n)}</span><span class="bar"><i style="width:${(x.n/max*100).toFixed(1)}%"></i></span></div>`).join("")}</div>`:'<p class="note">No clicks yet in this period. Counting started on 1 January 2027.</p>';
+  return `<div class="card"><h3 class="t">Links page <small>bubbleteaisland.com/links, last ${statDays} days</small></h3>
+  <div class="conv"><div><b>${nf(LK.views)}</b><span>Visits ${d(LK.views,P.views)}</span></div><div><b>${nf(LK.clicks)}</b><span>Link clicks ${d(LK.clicks,P.clicks)}</span></div><div><b>${LK.views?pct(rate):"–"}</b><span>Clicks per visit</span></div><div><b>${nf(LK.signups)}</b><span>Newsletter signups ${d(LK.signups,P.signups)}</span></div></div>
+  <div class="cols" style="margin-top:14px"><div><h4 style="margin:0 0 8px;font:600 14px Poppins,sans-serif">Clicks by link</h4>${rows}</div>
+  <div><h4 style="margin:0 0 8px;font:600 14px Poppins,sans-serif">Where visits came from</h4>${bars(LK.sources,"name","n",n=>({linkedin:"LinkedIn",x:"X",line:"LINE"})[n]||n[0].toUpperCase()+n.slice(1))}</div></div>
+  <p class="note">Counted by your own server, so clicks to your own pages (like event tickets) count too. Add <code>?src=name</code> to the link you share, for example <code>/links/?src=ig-story</code>, to see where visits come from.</p></div>`;
+}
 function renderStats(){
   let h="";
   if(!ST||ST.loading){$("#app").innerHTML=statsBar()+'<div class="card empty">Loading stats from Google Analytics…</div>';return}
   if(ST.state==="not-connected"||ST.state==="needs-reconnect"){
     $("#app").innerHTML=statsBar()+`<div class="banner warn"><div><b>${ST.state==="needs-reconnect"?"One more step: reconnect Google.":"Google isn't connected yet."}</b> The dashboard needs read-only access to Google Analytics to show your website stats. Reconnecting keeps bookings working as before.</div><a class="pill" href="/admin/oauth/start">${ST.state==="needs-reconnect"?"Reconnect Google":"Connect Google"}</a></div>`;return}
-  if(ST.state!=="ok"){$("#app").innerHTML=statsBar()+`<div class="banner warn"><div><b>Couldn't load stats.</b> ${esc(ST.error||ST.state)}</div><button class="btn s" type="button" data-days="${statDays}">Try again</button></div>`;return}
+  if(ST.state!=="ok"){$("#app").innerHTML=statsBar()+`<div class="banner warn"><div><b>Couldn't load stats.</b> ${esc(ST.error||ST.state)}</div><button class="btn s" type="button" data-days="${statDays}">Try again</button></div>`+linkCard();return}
   const t=ST.totals,p=ST.previous||{};
   const k=(label,key,f)=>`<div class="kpi"><span>${label}</span><b>${f(t[key])}</b>${delta(t[key],ST.previous?p[key]:null)}</div>`;
   const ev=ST.events||{};
@@ -413,6 +428,7 @@ function renderStats(){
     <div><b>${nf(ev.click||0)}</b><span>Clicks to other sites</span></div>
     <div><b>${nf(ev.file_download||0)}</b><span>File downloads</span></div></div>
     <p class="note">Requests and messages are counted from your own booking system, so they're exact.</p></div>`;
+  h+=linkCard();
   h+=`<div class="card"><h3 class="t">Most viewed pages</h3>${ST.pages.length?`<table class="pages"><thead><tr><th>Page</th><th>Views</th><th>Visitors</th><th>Avg. time</th></tr></thead><tbody>${ST.pages.map(r=>`<tr><td><b>${esc(r.title||r.path)}</b><a href="${esc(r.path)}" target="_blank" rel="noopener">${esc(r.path)}</a></td><td>${nf(r.views)}</td><td>${nf(r.users)}</td><td>${dur(r.time)}</td></tr>`).join("")}</tbody></table>`:'<p class="note">No data yet for this period.</p>'}</div>`;
   const chName={"Organic Search":"Google and other search","Direct":"Direct (typed or bookmarked)","Organic Social":"Social media","Referral":"Links from other sites","Unassigned":"Unknown","Organic Video":"Video sites","Email":"Email and newsletter"};
   h+=`<div class="cols">
