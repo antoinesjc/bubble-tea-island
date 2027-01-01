@@ -19,6 +19,8 @@ Many nationalities can visit Taiwan without a visa: 90 days for most of Europe, 
 
 Since October 2025, every foreign visitor must complete the **Taiwan Arrival Card (TWAC)** online before immigration. It's free, it's done on the National Immigration Agency's website within three days before arrival, and they can still do it by scanning a QR code at the airport if they forget. Tell them to ignore any website that charges for it.
 
+!cta visa
+
 ### What to tell them to bring (and not bring)
 
 - **Travel insurance** that covers hospital care.
@@ -63,6 +65,8 @@ The Taipei 101 observatory on the 89th floor is open daily from 10:00 to 21:00, 
 
 For the view *of* Taipei 101, take them up **Elephant Mountain (象山)** around sunset. It's a short, steep climb on stone steps from Xiangshan MRT station, and free.
 
+![Taipei 101 and the city skyline on a clear day, seen from the hills](/img/guides/in/taipei-skyline-from-hills.webp "On a clear day, the hiking trails on the east side of the city give the best view of Taipei 101.")
+
 ### Night markets
 
 Night markets are usually the highlight. Go hungry, bring cash, and share everything so you can try more.
@@ -83,10 +87,14 @@ Start them off with the classics: pepper buns (胡椒餅), oyster omelettes (蚵
 
 A Taiwanese breakfast shop (soy milk, egg crepe, rice rolls), a bowl of beef noodle soup, a hot pot dinner, and a trip through a convenience store, which visitors find strangely fascinating. If anyone's vegetarian, see [being vegetarian in Taiwan](/guides/being-vegetarian-in-taiwan-easier-than-you-think/).
 
+![A latte with a bear drawn in the milk foam](/img/guides/in/bear-latte.webp "Taipei's independent cafés are worth a slow morning, and the latte art is part of the fun.")
+
 ### Tea and hot springs
 
 - **Maokong (貓空):** take the gondola up from the zoo for tea houses with a view. A single ride costs NT$180 (visitors pay the full fare), and the gondola closes for maintenance for a few weeks each year.
 - **Beitou (北投):** hot springs at the end of the red MRT line, from public baths to hotels with private rooms.
+
+![The National Theater in Taipei, with its orange tiled roof under a blue sky](/img/guides/in/national-theater.webp "The National Theater at Liberty Square, an easy stop in central Taipei.")
 
 ## Easy day trips
 
@@ -94,6 +102,8 @@ A Taiwanese breakfast shop (soy milk, egg crepe, rice rolls), a bowl of beef noo
 - **Pingxi Line (平溪線):** a small railway through the hills to Shifen's waterfall and sky lanterns, and the Pingxi and Jingtong villages.
 - **Tamsui (淡水):** the riverside old town at the end of the red MRT line, for an easy afternoon and the sunset.
 - **Yangmingshan (陽明山):** hiking, volcanic landscapes and flower seasons, just north of the city.
+
+!cta events
 
 ## Hosting without burning out
 

@@ -33,6 +33,8 @@ Any part of a 30-minute block counts as a full block.
 
 Since 1 January 2026, all YouBike users in Taipei, New Taipei and Taoyuan, members and Single Rental users alike, must enrol in the public bicycle injury insurance before they can rent a YouBike 2.0 or 2.0E. You do it once in the YouBike app (update it to the latest version first). Without it, the bike won't unlock.
 
+!svg youbike-steps Every ride works the same way, whether you're a member or using Single Rental (which scans a QR code instead of a card).
+
 ## Option 1: register as a member (best if you live here)
 
 This is the way to get the free 30 minutes. You need:
@@ -75,6 +77,8 @@ Before you set off, check the app for the number of bikes and free docks at both
 - **Riverside bike paths:** Taipei's riverside parks along the Tamsui, Keelung and Xindian rivers have long, flat, car-free paths. Dadaocheng Wharf at sunset is a favourite.
 - **Short hops:** the most common use is the last kilometre, from the MRT to home or the office.
 - **Around the city:** many main roads have bike lanes or shared sidewalks marked for bikes. Elsewhere, stay alert: scooters are everywhere.
+
+!cta events
 
 ## Safety and rules
 

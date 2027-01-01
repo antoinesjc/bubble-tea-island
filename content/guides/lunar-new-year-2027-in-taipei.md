@@ -66,6 +66,8 @@ The MRT runs throughout the holiday. Long-distance trains and buses are another 
 
 See [getting around Taipei](/guides/getting-around-taipei-mrt-easycard-tpass/) for the booking apps.
 
+![Red and gold lanterns on a Taipei temple at night](/img/guides/in/lny-temple-lanterns.webp "Lanterns go up on temples across the city in the weeks before the New Year.")
+
 ## Customs worth knowing
 
 You don't need to follow any of these, but knowing them helps you understand what's going on around you, and what your Taiwanese friends, colleagues and landlord might expect.
@@ -87,12 +89,17 @@ Before the holiday, Dihua Street (迪化街) in Dadaocheng holds its New Year ma
 
 ## If you're not going home
 
-Lunar New Year is about family, and if yours is on the other side of the world, New Year's Eve can be a long evening when everything around you is closed. A few good options:
+Lunar New Year is about family, and if yours is on the other side of the world, New Year's Eve can be a long evening when everything around you is closed. That's why we host a [New Year's Eve dinner](/our-events/chinese-new-years-eve-dinner-2027/) for everyone spending it here, with an optional temple visit afterwards. You don't need to speak Chinese.
 
-- **Join our New Year's Eve dinner.** On Friday 5 February from 19:00, Bubble Tea Island is holding a [Chinese New Year's Eve dinner](/our-events/chinese-new-years-eve-dinner-2027/) in Datong District: food, drinks, cultural activities and a little red envelope, with an optional temple visit afterwards. Come alone or bring a friend; you don't need to speak Chinese.
+!cta event chinese-new-years-eve-dinner-2027
+
+Other good options:
+
 - **Enjoy an empty city.** With many residents away, Taipei is calm for a few days. It's a good time for hikes, long walks and the riverside bike paths (see [how to rent a YouBike](/guides/how-to-rent-a-youbike-in-taipei/)). Check opening hours before visiting museums, as some close on New Year's Eve.
 - **Travel, but book early.** Hotels across Taiwan fill up and raise prices, and flights abroad are expensive. If you want to go somewhere, book now.
 - **Keep the Lantern Festival in mind.** Two weeks later, the sky lantern releases in Pingxi District are on Saturday 20 February (Shifen) and Saturday 27 February (Pingxi). The national Taiwan Lantern Festival runs from 20 February to 7 March in Miaoli, near Miaoli high-speed rail station.
+
+!cta newsletter
 
 !list Before 4 February
 - Renew anything that expires in early February (ARC, visa, work permit)

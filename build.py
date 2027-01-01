@@ -69,6 +69,38 @@ def inline(s):
 def slugify(s):
     return re.sub(r"[^a-z0-9]+", "-", s.lower()).strip("-")[:60]
 
+EVENT_CTA = {
+    "chinese-new-years-eve-dinner-2027": dict(title="Not going home for New Year's Eve? Spend it with us",
+        text="Food, drinks, cultural activities and a little red envelope, with people from all over. Come alone or bring a friend.",
+        meta=["Fri 5 Feb, 19:00", "Datong District", "NT$688"], poster="/media/poster/pmy1b8f3y1w9qc0y",
+        until="2027-02-05T19:00:00+08:00", button="Get your ticket"),
+}
+
+def cta(kind, arg=""):
+    """In-article animated call-to-action: !cta event <slug> | visa | events | newsletter"""
+    if kind == "event":
+        e = EVENT_CTA[arg]
+        meta = "".join(f"<span>{esc(m)}</span>" for m in e["meta"])
+        return (f'<aside class="xcta ev" data-until="{e["until"]}"><i class="lan l1"></i><i class="lan l2"></i><i class="lan l3"></i>'
+                f'<span class="pst" style="background-image:url(\'{e["poster"]}\')" role="img" aria-label="Event poster"></span>'
+                f'<div><h3>{esc(e["title"])}</h3><div class="meta">{meta}</div><p>{esc(e["text"])}</p>'
+                f'<a class="pill" href="/our-events/{arg}/">{esc(e["button"])}</a></div></aside>')
+    if kind == "visa":
+        return ('<aside class="xcta vi"><div class="pp" aria-hidden="true"><div class="shadow"></div><div class="book"><div class="page"><div class="stamp">TAIWAN<small>APPROVED</small></div></div>'
+                '<div class="cover"><div class="f"><b>PASSPORT</b><i></i><span></span></div><div class="bk"></div></div></div><em class="spark s1"></em><em class="spark s2"></em><em class="spark s3"></em></div>'
+                '<div><h3>Which visa fits you?</h3><p>Pick why you\'re coming, answer two or three questions, and see the routes that fit, with the guide for each.</p>'
+                '<a class="pill" href="/visa-finder/">Find your visa</a></div></aside>')
+    if kind == "events":
+        return ('<aside class="xcta ca"><div class="cal" aria-hidden="true"><span class="rings"></span><i><b>12</b></i><i class="flip"><b>11</b></i></div>'
+                '<div><h3>What\'s on in Taipei this week</h3><p>Meetups, language exchanges, talks, parties and festivals, in one calendar that\'s updated every week.</p>'
+                '<a class="pill" href="/events/">See this week\'s events</a></div></aside>')
+    if kind == "newsletter":
+        return ('<aside class="xcta nl"><div class="env" aria-hidden="true"><i></i><b></b></div>'
+                '<div><h3>Get guides like this by email</h3><p>New guides, the best events in Taipei and who\'s hiring. Free, and you can leave any time.</p>'
+                '<form data-subscribe><label class="sr" for="nl-in">Your email</label><input id="nl-in" name="email" type="email" placeholder="you@example.com" required autocomplete="email">'
+                '<input type="text" name="website" tabindex="-1" autocomplete="off" class="hp" aria-hidden="true"><button class="pill" type="submit">Subscribe</button><div class="nlmsg" role="status"></div></form></div></aside>')
+    raise ValueError("unknown cta " + kind)
+
 def md(text):
     out, toc = [], []
     blocks = re.split(r"\n\s*\n", text.strip())
@@ -89,6 +121,13 @@ def md(text):
             kind, rest = first[1:].split(" ", 1)
             body = " ".join([rest] + lines[1:])
             out.append(f'<div class="call {kind}">{inline(body)}</div>')
+        elif first.startswith("!cta "):
+            parts = first.split()
+            out.append(cta(parts[1], parts[2] if len(parts) > 2 else ""))
+        elif first.startswith("!svg "):
+            name, cap = (first[5:].split(" ", 1) + [""])[:2]
+            svg = (T / "svg" / f"{name}.svg").read_text().strip()
+            out.append(f'<figure class="dia">{svg}' + (f"<figcaption>{inline(cap)}</figcaption>" if cap else "") + "</figure>")
         elif first.startswith("!list"):
             title = first[5:].strip()
             items = "".join(f"<li>{inline(l[2:])}</li>" for l in lines[1:] if l.startswith("- "))

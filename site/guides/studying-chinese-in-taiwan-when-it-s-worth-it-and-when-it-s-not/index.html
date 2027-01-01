@@ -132,6 +132,7 @@ function onScroll(){
   links.forEach((a,i)=>a.classList.toggle('on',i===cur));
 }
 addEventListener('scroll',onScroll,{passive:true}); onScroll();
+document.querySelectorAll('.xcta[data-until]').forEach(el=>{if(Date.now()>Date.parse(el.dataset.until))el.remove()});
 }
 </script>
 

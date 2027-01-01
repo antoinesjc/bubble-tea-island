@@ -43,6 +43,8 @@ The government's 2027 calendar has 121 days off in total, including weekends, an
 - **27 February to 1 March:** the 228 Peace Memorial Day long weekend, which commemorates the victims of the 28 February 1947 incident and the repression that followed.
 - **Cherry blossoms** start appearing on Yangmingshan and in parks around Taipei from February into March.
 
+!cta event chinese-new-years-eve-dinner-2027
+
 ## March
 
 - **Cherry blossom season** continues, and the weather starts to warm up.
@@ -88,6 +90,8 @@ The government's 2027 calendar has 121 days off in total, including weekends, an
 - **Taiwan Pride** in Taipei, one of the largest in Asia, is usually held in late October.
 - Autumn is one of the most pleasant times of year for hiking.
 
+![Liberty Square in Taipei lined with Taiwanese flags](/img/guides/in/liberty-square.webp "Liberty Square, lined with flags, in central Taipei.")
+
 ## November
 
 - Cooler, drier weather, and a good month for day trips.
@@ -98,6 +102,10 @@ The government's 2027 calendar has 121 days off in total, including weekends, an
 - **22 December: Winter solstice (冬至).** Families eat tangyuan (湯圓), glutinous rice balls in sweet soup.
 - **24 to 26 December:** the Constitution Day long weekend, which in 2027 lines up with Christmas. Christmas itself isn't a traditional holiday in Taiwan, but it's widely celebrated in shops and restaurants.
 - **31 December:** a day off, in place of New Year's Day 2028 (a Saturday). At midnight, the Taipei 101 fireworks see in the new year. Here's where people watched them last year: [the Taipei 101 fireworks guide](/taipei-101-fireworks/).
+
+![The Christmas tree in Xinyi at night, with Taipei 101 behind it](/img/guides/in/xinyi-christmas-tree.webp "The Christmas tree in Xinyi, with Taipei 101 lit up behind it.")
+
+!cta events
 
 ## Tips for planning the year
 

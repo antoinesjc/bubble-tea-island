@@ -1,0 +1,22 @@
+<svg viewBox="0 0 720 320" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="ps-t ps-d"><title id="ps-t">Standard parcel size check</title><desc id="ps-d">A 30 by 25 by 20 cm box adds up to 75 cm and is accepted. A 45 by 35 by 30 cm box adds up to 110 cm and is refused, because the three sides together must be 105 cm or less.</desc>
+<g font-size="15" fill="#2b2f33">
+<text x="24" y="34" font-size="17" font-weight="700">The standard parcel check</text>
+<text x="24" y="58" fill="#5b5147">Longest side 45 cm or less, all three sides added up 105 cm or less, 10 kg at most</text>
+<!-- ok box -->
+<g transform="translate(70,100)">
+<polygon points="0,40 120,40 120,140 0,140" fill="#eec399"/>
+<polygon points="0,40 40,10 160,10 120,40" fill="#f6e0ca"/>
+<polygon points="120,40 160,10 160,110 120,140" fill="#d9a877"/>
+<path d="M0 80 H120 M120 80 L160 50" stroke="#856e57" stroke-width="2" opacity=".5"/>
+<text x="60" y="160" text-anchor="middle" font-size="13">30 cm</text><text x="168" y="70" font-size="13">20 cm</text><text x="150" y="10" font-size="13" text-anchor="end">25 cm</text>
+</g>
+<g transform="translate(70,298)"><circle cx="12" cy="-5" r="12" fill="#41754e"/><path d="M6 -5 l4 4 l8 -8" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round"/><text x="32" y="0" font-weight="600">30 + 25 + 20 = 75 cm, accepted</text></g>
+<!-- no box -->
+<g transform="translate(400,88)">
+<polygon points="0,52 170,52 170,162 0,162" fill="#eec399"/>
+<polygon points="0,52 50,14 220,14 170,52" fill="#f6e0ca"/>
+<polygon points="170,52 220,14 220,124 170,162" fill="#d9a877"/>
+<text x="85" y="182" text-anchor="middle" font-size="13">45 cm</text><text x="228" y="90" font-size="13">30 cm</text><text x="210" y="8" font-size="13" text-anchor="end">35 cm</text>
+</g>
+<g transform="translate(400,298)"><circle cx="12" cy="-5" r="12" fill="#b3261e"/><path d="M7 -10 l10 10 M17 -10 l-10 10" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/><text x="32" y="0" font-weight="600">45 + 35 + 30 = 110 cm, too big</text></g>
+</g></svg>

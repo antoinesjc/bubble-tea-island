@@ -28,6 +28,8 @@ Prices checked in late 2026. 7-Eleven adjusts them from time to time, and there'
 
 A standard parcel must meet all the limits at once: the longest side can't be over 45 cm, and the three sides added together can't be over 105 cm. A 30 × 25 × 20 cm box (75 cm) is fine; a 45 × 35 × 30 cm box (110 cm) isn't.
 
+!svg parcel-size A standard parcel has to pass both size limits, plus the 10 kg weight limit.
+
 The parcel also needs flat top and bottom surfaces, so the 10 × 14 cm shipping label can be stuck on properly. Items must be fully wrapped, and you can't tape several boxes together as one parcel.
 
 ### What you can't send
@@ -68,6 +70,8 @@ If you're selling things in a Facebook group or on a second-hand app, the awkwar
 - 賣貨便 sometimes has promotional shipping prices lower than the regular ones.
 
 !warn Furniture, mattresses and other big items are far too large for store-to-store shipping. For those, use a delivery van app or a moving company, or arrange for the buyer to collect. For getting rid of bulky items, see [rubbish and recycling in Taipei](/guides/rubbish-and-recycling-in-taipei/).
+
+!cta newsletter
 
 ## Other ways to send things
 
