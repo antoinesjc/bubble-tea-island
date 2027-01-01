@@ -57,4 +57,4 @@ Bring the card to every visit. Most clinics don't need an appointment: walk in, 
 
 ## Related guides
 
-Health insurance is one of the first-month tasks in our [moving to Taipei plan](/moving-to-taipei/). You'll need an [ARC](/guides/arc-aprc-work-permit-re-entry-taiwan-explained/) before you can join. Over-the-counter medicine is covered in our [pharmacy guide](/guides/where-to-buy-over-the-counter-medicine-in-taiwan/).
+Health insurance is one of the first-month tasks in our [moving to Taipei plan](/moving-to-taipei/). You'll need an [ARC](/guides/arc-aprc-work-permit-re-entry-taiwan-explained/) before you can join.

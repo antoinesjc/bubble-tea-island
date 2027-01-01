@@ -11,6 +11,27 @@ Taiwan's healthcare is excellent and cheap, but the language can make it feel ha
 
 If you haven't joined the national health insurance yet, start with our [NHI guide](/guides/national-health-insurance-taiwan-nhi-card/).
 
+## Before you move: vaccines and medicines
+
+Taiwan doesn't require any vaccines to enter. It's still worth seeing a doctor or travel clinic four to six weeks before you move:
+
+- **Check your routine vaccines** are up to date, such as measles, tetanus and flu.
+- **Ask about hepatitis A and B**, which UK and US travel health services suggest for many people moving to Taiwan. Vaccines for Japanese encephalitis and rabies are usually only advised if you'll spend a lot of time in rural areas or around animals.
+- **Bring your medical history**, ideally in English, with the generic names of your medicines. Local doctors will know the drug names, not the brand names from home.
+
+### Bringing your own medicine
+
+Carry medicines in your hand luggage, in their original packaging, with a copy of the prescription.
+
+| You bring | The limit |
+| Prescription medicine with a prescription or doctor's letter | Up to six months' supply |
+| Prescription medicine without documents | Up to two months' supply |
+| Controlled drugs, such as strong painkillers, sleeping pills and some ADHD medicines | Only with a prescription or doctor's certificate, carried by you, never posted, and no more than six months' supply |
+
+!warn Some medicines that are sold over the counter elsewhere are controlled in Taiwan, such as cold remedies containing codeine. If you're unsure about a medicine, check with the Taiwan Food and Drug Administration before you travel, and don't post medicines to yourself.
+
+Once you're settled, a local doctor can usually prescribe an equivalent, and with health insurance the medicine costs very little.
+
 ## Clinics or hospitals?
 
 | Go to | When |
@@ -28,7 +49,7 @@ Clinics are fast: walk in, hand over your health insurance card, wait your turn.
 - **The American Institute in Taiwan** publishes a list of English-speaking hospitals and clinics. It's written for Americans but useful for everyone.
 - **Ask around.** Expat groups and colleagues are the best source of clinic recommendations near you.
 
-!note Bring your passport or ARC and your health insurance card to every appointment. If you're nervous about language, write your symptoms down beforehand, or use a translation app. Pharmacies can help with minor problems too: see [buying medicine in Taiwan](/guides/where-to-buy-over-the-counter-medicine-in-taiwan/).
+!note Bring your passport or ARC and your health insurance card to every appointment. If you're nervous about language, write your symptoms down beforehand, or use a translation app. Pharmacies can help with minor problems too.
 
 ## Health insurance questions
 

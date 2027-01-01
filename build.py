@@ -124,6 +124,9 @@ def md(text):
         elif first.startswith("!cta "):
             parts = first.split()
             out.append(cta(parts[1], parts[2] if len(parts) > 2 else ""))
+        elif first.startswith("!html "):
+            name = first[6:].strip()
+            out.append((T / "embeds" / f"{name}.html").read_text().replace("{{TAIPEI_MAP}}", (T / "embeds" / "taipei-map.json").read_text() if (T / "embeds" / "taipei-map.json").exists() else "{}"))
         elif first.startswith("!svg "):
             name, cap = (first[5:].split(" ", 1) + [""])[:2]
             svg = (T / "svg" / f"{name}.svg").read_text().strip()

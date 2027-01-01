@@ -1,0 +1,99 @@
+<div class="tdm" id="tdm">
+<div class="tdm-filters" role="group" aria-label="Highlight districts that suit">
+<span>Highlight:</span>
+<button type="button" data-tag="central">Central and well connected</button>
+<button type="button" data-tag="food">Food and nightlife</button>
+<button type="button" data-tag="families">Families</button>
+<button type="button" data-tag="green">Quieter and greener</button>
+<button type="button" data-tag="budget">Lower rent</button>
+<button type="button" data-tag="tech">Near tech jobs</button>
+</div>
+<div class="tdm-body">
+<div class="tdm-map"><svg id="tdm-svg" role="group" aria-label="Map of Taipei's 12 districts. Select a district to read about it."></svg><p class="tdm-hint">Tap a district to open its overview.</p></div>
+<div class="tdm-panel" id="tdm-panel" aria-live="polite">
+<div class="tdm-empty"><b>Pick a district</b><p>Taipei City has 12 districts. Choose one on the map, or use the buttons above to see which areas suit you.</p></div>
+</div>
+</div>
+<p class="tdm-src">Map: district boundaries from Taiwan's Ministry of the Interior, via the taiwan-atlas project (MIT licence). Rent medians: Ministry of the Interior rent subsidy contracts, first half of 2026, reported by Taiwan Realty. They come from tenants below an income limit, so typical market rents are higher.</p>
+</div>
+<style>
+.tdm{margin:32px 0;font-family:Roboto,sans-serif}
+.tdm-filters{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:14px}
+.tdm-filters span{font:600 14px Poppins,sans-serif;color:#5b5147;margin-right:2px}
+.tdm-filters button{font:500 14px Poppins,sans-serif;padding:8px 14px;border-radius:999px;border:1.5px solid #e3d6c6;background:#fff;color:#2b2f33;cursor:pointer;min-height:40px}
+.tdm-filters button[aria-pressed=true]{background:var(--green,#41754e);border-color:var(--green,#41754e);color:#fff}
+.tdm-filters button:focus-visible{outline:3px solid #eec399;outline-offset:2px}
+.tdm path{outline:none}.tdm path:focus-visible{stroke:#2b2f33;stroke-width:3.5}
+.tdm-body{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:22px;align-items:start}
+.tdm-map{background:#eef4ef;border-radius:18px;padding:14px}
+.tdm svg{width:100%;height:auto;display:block;overflow:visible}
+.tdm path{fill:#b9ccbd;stroke:#fff;stroke-width:2.2;stroke-linejoin:round;cursor:pointer;transition:fill .25s}
+.tdm path:hover{fill:#9fbba6}
+.tdm path.dim{fill:#dfe8e1}
+.tdm path.hi{fill:#eec399}
+.tdm path.on{fill:var(--green,#41754e)}
+.tdm text{font:600 21px Poppins,sans-serif;fill:#2b2f33;pointer-events:none;text-anchor:middle;paint-order:stroke;stroke:rgba(255,255,255,.75);stroke-width:3px}
+.tdm text.on{fill:#fff;stroke:rgba(0,0,0,.15)}
+.tdm-hint{margin:8px 4px 0;font-size:13px;color:#6b6258}
+.tdm-panel{background:#fff;border:1.5px solid #ece6df;border-radius:18px;padding:22px 24px;min-height:300px;position:sticky;top:90px}
+.tdm-empty b{font:700 19px Poppins,sans-serif;display:block;margin-bottom:6px}
+.tdm-empty p{margin:0;color:#5b5147;line-height:1.55}
+.tdm-panel h3{margin:0;font:700 24px/1.2 Poppins,sans-serif}
+.tdm-panel h3 small{font:500 16px Poppins,sans-serif;color:#856e57;margin-left:8px}
+.tdm-panel .lede{margin:8px 0 16px;font-size:16px;line-height:1.55}
+.tdm-panel dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:10px 14px;font-size:15px;line-height:1.5}
+.tdm-panel dt{font:600 14px Poppins,sans-serif;color:#5b5147;padding-top:1px}
+.tdm-panel dd{margin:0}
+.tdm-lines{display:flex;flex-wrap:wrap;gap:6px}
+.tdm-lines i{font-style:normal;font:500 13px Poppins,sans-serif;padding:2px 10px 2px 8px;border-radius:999px;background:#f4f1ee;display:inline-flex;align-items:center;gap:6px}
+.tdm-lines i::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--c)}
+.tdm-rent{display:inline-block;font:600 14px Poppins,sans-serif;padding:2px 10px;border-radius:999px;background:#f6e0ca;color:#5b3d1f}
+.tdm-panel .in{animation:tdmin .35s ease-out}
+@keyframes tdmin{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.tdm-src{font-size:12.5px;color:#7a7067;line-height:1.5;margin:12px 2px 0}
+@media(max-width:820px){.tdm-body{grid-template-columns:1fr}.tdm-panel{position:static;min-height:0}.tdm text{font-size:23px}}
+@media (prefers-reduced-motion:reduce){.tdm *{animation:none!important;transition:none!important}}
+</style>
+<script>
+(()=>{
+const MAP={{TAIPEI_MAP}};
+const L={red:["Red","#e3002c"],blue:["Blue","#0070bd"],green:["Green","#008659"],orange:["Orange","#f8b61c"],brown:["Brown","#c48c31"]};
+const D={
+"Da'an":{zh:"大安",lede:"Leafy, central and the most popular district with foreigners. Tree-lined streets, cafés, two big universities and Da'an Forest Park in the middle.",good:"Almost everyone: students, young professionals and families who want to walk everywhere.",think:"Among the highest rents in the city. Many buildings are older walk-ups, so newer flats with a lift cost more.",rent:"Studio median NT$18,000",tier:"Higher",lines:["red","blue","brown"],see:"Da'an Forest Park, Yongkang Street, Shida night market, National Taiwan University",tags:["central","food","families"]},
+"Xinyi":{zh:"信義",lede:"Taipei's modern business district, built around Taipei 101, City Hall and a cluster of malls and department stores.",good:"Professionals working nearby, and anyone who wants new buildings, gyms and shopping on the doorstep.",think:"The newest flats and top rents are here. The area near the malls can feel corporate; the side streets east of the mountains are calmer.",rent:"Studio median NT$18,000",tier:"Higher",lines:["red","blue"],see:"Taipei 101, Elephant Mountain, Songshan Cultural and Creative Park, Wufenpu",tags:["central","food","green"]},
+"Zhongshan":{zh:"中山",lede:"Busy and central, with more rental listings than any other district. Cafés and boutiques around Zhongshan station, bars along Linsen North Road, and quieter streets further north.",good:"Newcomers who want to be in the middle of things, with lots of choice.",think:"Quality varies a lot from street to street. The nightlife blocks can be noisy.",rent:"Higher than the city median",tier:"Higher",lines:["red","green","orange","brown"],see:"Chifeng Street, Taipei Fine Arts Museum, Expo Park, the Dazhi riverside",tags:["central","food"]},
+"Songshan":{zh:"松山",lede:"Calm and well run, with some of the nicest residential streets in the city around Minsheng Community, plus the domestic airport.",good:"Families and anyone who wants quiet streets without leaving the centre.",think:"Rents are high for what you get. Flight paths into Songshan Airport are noticeable in some streets.",rent:"Studio median NT$19,000",tier:"Higher",lines:["green","brown"],see:"Minsheng Community, Raohe night market, Rainbow Bridge, Taipei Arena",tags:["families","central","food"]},
+"Zhongzheng":{zh:"中正",lede:"The government and transport heart of the city, around Taipei Main Station, Liberty Square and the Presidential Office.",good:"Commuters, and anyone who travels around Taiwan often: the high-speed rail, trains, airport MRT and buses all leave from here.",think:"Parts of it empty out at night. Homes near the station are mostly older buildings.",rent:"Shared rooms often under NT$10,000",tier:"Middle",lines:["red","blue","green","orange"],see:"Liberty Square, 228 Peace Park, Nanmen Market, Treasure Hill",tags:["central","budget"]},
+"Datong":{zh:"大同",lede:"Old Taipei on the river, full of character: tea merchants, temples and shophouses around Dadaocheng and Dihua Street.",good:"People who like history, old buildings and a local feel close to the centre.",think:"Housing is mostly old and small, and good flats are scarce. Near the stations, rents can be surprisingly high.",rent:"Close to the city median",tier:"Middle",lines:["red","orange","green"],see:"Dihua Street, Dadaocheng Wharf, Ningxia night market, Taipei Confucius Temple",tags:["food","central"]},
+"Wanhua":{zh:"萬華",lede:"Taipei's oldest district, home to Ximending's shopping streets and the Longshan Temple area.",good:"Tight budgets, and people who want to be near the centre for less.",think:"Many buildings are old, and some streets near the temple are rougher around the edges. Check flats carefully for damp.",rent:"Shared rooms often under NT$10,000",tier:"Lower",lines:["blue","green"],see:"Ximending, Longshan Temple, Bopiliao, the riverside parks",tags:["budget","food"]},
+"Wenshan":{zh:"文山",lede:"Green, hilly and residential, at the south end of the city, with the zoo, tea farms and two universities.",good:"Students, families and anyone who wants more space and fresh air for the money.",think:"It's further out, and the brown line gets crowded at rush hour. Some areas are steep.",rent:"Shared rooms often under NT$10,000",tier:"Lower",lines:["brown","green"],see:"Maokong gondola and tea houses, Taipei Zoo, Jingmei night market",tags:["budget","families","green"]},
+"Neihu":{zh:"內湖",lede:"A mix of hillside homes, lakes and the Neihu Science Park, one of Taipei's biggest office areas.",good:"People working in the science park or tech companies nearby.",think:"Rush-hour traffic is notorious, and the brown line is the only MRT line. Demand from the science park pushes studio rents up.",rent:"Studio median NT$19,500, the highest in the city",tier:"Higher",lines:["brown"],see:"Dahu Park, Bishan Temple, the hiking trails above the district",tags:["tech","green","families"]},
+"Nangang":{zh:"南港",lede:"The fastest-changing part of the city: new towers, the exhibition centre and a major rail hub where the high-speed rail starts.",good:"Tech and biotech workers, and frequent travellers who want a high-speed rail station nearby.",think:"Newer areas can feel like a building site in places, and the older streets are quiet at night.",rent:"Close to the city median",tier:"Middle",lines:["blue","brown"],see:"Nangang Exhibition Center, Academia Sinica, Nangang Park",tags:["tech","green"]},
+"Shilin":{zh:"士林",lede:"A big district stretching from the night market up into Yangmingshan, including Tianmu, where many international schools and long-term foreign families are.",good:"Families who want international schools nearby, and people who love hiking.",think:"Much of Tianmu isn't on the MRT, so you rely on buses. Houses there cost far more than the district's rent median suggests.",rent:"Shared rooms often under NT$10,000",tier:"Lower",lines:["red"],see:"Shilin night market, National Palace Museum, Tianmu, Yangmingshan",tags:["families","green","food","budget"]},
+"Beitou":{zh:"北投",lede:"Hot springs, mountains and a slower pace at the north end of the red line.",good:"People who want nature and space, and don't mind a longer ride into the centre.",think:"It's about half an hour by MRT to Taipei Main Station, and the hills are damp. Check for mould.",rent:"Shared rooms often under NT$10,000",tier:"Lower",lines:["red"],see:"Xinbeitou hot springs, Beitou Library, Thermal Valley, Guandu Nature Park",tags:["green","budget","families"]}
+};
+const NUDGE={"Shilin":[10,10],"Beitou":[-10,0],"Nangang":[-6,0],"Wanhua":[-18,34],"Zhongzheng":[12,-18],"Da'an":[6,18],"Datong":[-10,-2],"Zhongshan":[0,-6],"Songshan":[6,14],"Xinyi":[4,8]};
+const svg=document.getElementById("tdm-svg"),panel=document.getElementById("tdm-panel"),ns="http://www.w3.org/2000/svg";
+svg.setAttribute("viewBox",`-6 -6 ${MAP.w+12} ${MAP.h+12}`);
+const paths={},labels={};
+Object.entries(MAP.d).forEach(([n,o])=>{
+  const p=document.createElementNS(ns,"path");p.setAttribute("d",o.d);p.setAttribute("tabindex","0");p.setAttribute("role","button");p.setAttribute("aria-label",n+" District");
+  p.addEventListener("click",()=>show(n));p.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();show(n)}});
+  svg.appendChild(p);paths[n]=p;
+});
+Object.entries(MAP.d).forEach(([n,o])=>{const t=document.createElementNS(ns,"text"),d=NUDGE[n]||[0,0];t.setAttribute("x",o.cx+d[0]);t.setAttribute("y",o.cy+d[1]+4);t.textContent=n;svg.appendChild(t);labels[n]=t});
+function show(n){
+  const d=D[n];Object.keys(paths).forEach(k=>{paths[k].classList.toggle("on",k===n);labels[k].classList.toggle("on",k===n)});
+  const lines=d.lines.map(l=>`<i style="--c:${L[l][1]}">${L[l][0]}</i>`).join("");
+  panel.innerHTML=`<div class="in"><h3>${n}<small lang="zh-Hant">${d.zh}區</small></h3><p class="lede">${d.lede}</p><dl><dt>Good for</dt><dd>${d.good}</dd><dt>Think about</dt><dd>${d.think}</dd><dt>Rent</dt><dd><span class="tdm-rent">${d.tier}</span> ${d.rent}</dd><dt>MRT</dt><dd><span class="tdm-lines">${lines}</span></dd><dt>Don't miss</dt><dd>${d.see}</dd></dl></div>`;
+  if(matchMedia("(max-width:820px)").matches)panel.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth",block:"nearest"});
+}
+document.querySelectorAll(".tdm-filters button").forEach(b=>b.addEventListener("click",()=>{
+  const on=b.getAttribute("aria-pressed")!=="true";
+  document.querySelectorAll(".tdm-filters button").forEach(x=>x.setAttribute("aria-pressed","false"));
+  b.setAttribute("aria-pressed",on?"true":"false");
+  Object.keys(paths).forEach(k=>{const m=D[k].tags.includes(b.dataset.tag);paths[k].classList.toggle("hi",on&&m);paths[k].classList.toggle("dim",on&&!m)});
+}));
+document.querySelectorAll(".tdm-filters button").forEach(b=>b.setAttribute("aria-pressed","false"));
+})();
+</script>

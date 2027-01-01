@@ -1,0 +1,37 @@
+<div class="ckp" id="ckp" hidden>
+<div class="ckp-bar"><i id="ckp-fill"></i></div>
+<span id="ckp-txt">0 of 0 done</span>
+<button type="button" id="ckp-reset">Clear ticks</button>
+</div>
+<style>
+.ckp{position:sticky;top:76px;z-index:5;display:flex;align-items:center;gap:14px;background:#fff;border:1.5px solid #ece6df;border-radius:999px;padding:10px 18px;margin:24px 0;box-shadow:0 6px 18px rgba(0,0,0,.06);font:500 14px Poppins,sans-serif}
+.ckp-bar{flex:1;height:10px;border-radius:5px;background:#eef4ef;overflow:hidden}
+.ckp-bar i{display:block;height:100%;width:0;background:#41754e;border-radius:5px;transition:width .35s ease}
+.ckp button{font:500 13px Poppins,sans-serif;border:0;background:none;color:#856e57;cursor:pointer;text-decoration:underline;padding:6px 0}
+#prose .box.ck li{list-style:none;position:relative;padding-left:34px;cursor:pointer;margin:10px 0}
+#prose .box.ck ul{padding-left:0}
+#prose .box.ck li::before{content:"";position:absolute;left:0;top:1px;width:22px;height:22px;border:2px solid #b9ccbd;border-radius:7px;background:#fff;transition:background .2s,border-color .2s}
+#prose .box.ck li.done::before{background:#41754e;border-color:#41754e}
+#prose .box.ck li.done::after{content:"";position:absolute;left:7px;top:5px;width:7px;height:12px;border:solid #fff;border-width:0 2.5px 2.5px 0;transform:rotate(45deg)}
+#prose .box.ck li.done{color:#6b6258}
+#prose .box.ck li:focus-visible{outline:3px solid #eec399;outline-offset:3px;border-radius:6px}
+@media (prefers-reduced-motion:reduce){.ckp-bar i,#prose .box.ck li::before{transition:none}}
+</style>
+<script>
+addEventListener("DOMContentLoaded",()=>{
+const key="bti-ck:"+location.pathname,items=[...document.querySelectorAll("#prose .box li")];
+if(!items.length)return;
+let saved={};try{saved=JSON.parse(localStorage.getItem(key)||"{}")}catch(e){}
+const bar=document.getElementById("ckp");bar.hidden=false;
+items.forEach((li,i)=>{
+  li.closest(".box").classList.add("ck");li.tabIndex=0;li.setAttribute("role","checkbox");
+  const set=on=>{li.classList.toggle("done",on);li.setAttribute("aria-checked",on)};set(!!saved[i]);
+  const tog=e=>{if(e.target.closest("a"))return;saved[i]=!saved[i];set(saved[i]);store()};
+  li.addEventListener("click",tog);li.addEventListener("keydown",e=>{if(e.key===" "||e.key==="Enter"){e.preventDefault();tog(e)}});
+});
+function store(){try{localStorage.setItem(key,JSON.stringify(saved))}catch(e){}upd()}
+function upd(){const n=items.filter(li=>li.classList.contains("done")).length;document.getElementById("ckp-fill").style.width=n/items.length*100+"%";document.getElementById("ckp-txt").textContent=n+" of "+items.length+" done"}
+document.getElementById("ckp-reset").addEventListener("click",()=>{saved={};items.forEach(li=>{li.classList.remove("done");li.setAttribute("aria-checked","false")});store()});
+upd();
+});
+</script>

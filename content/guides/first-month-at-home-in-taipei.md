@@ -1,5 +1,5 @@
 title: Your First Month at Home in Taipei: Utilities, the Receipt Lottery and Furnishing Your Flat
-desc: Water, electricity and gas bills in Taiwan, paying with your phone, the receipt lottery and the e-invoice barcode, and where to buy furniture in Taipei.
+desc: Water, electricity and gas bills in Taiwan, dealing with damp, cold winters and gas water heaters, paying with your phone, the receipt lottery and the e-invoice barcode, and where to buy furniture in Taipei.
 cat: life
 date: 2026-12-16
 cover: /img/guides/first-month-at-home-in-taipei.webp
@@ -60,6 +60,26 @@ Instead of collecting slips of paper, download the Ministry of Finance's **e-inv
 - No more wallet full of paper
 
 !tip Link your barcode to LINE Pay or your payment app, and one scan does both. If you're asked "載具?" at the till, that's the cashier asking for your barcode.
+
+## Living with the climate
+
+Taiwanese flats are built for hot, humid summers, and that shapes a few things you'll notice quickly.
+
+### Damp and mould
+
+Taipei is humid most of the year, especially in spring and during the long rains. **A dehumidifier is the most useful thing you can buy** for a new flat. Run it in the bedroom and wardrobe, empty it daily, and keep windows closed while it works. Leather shoes, bags and books go mouldy surprisingly fast in a closed cupboard.
+
+### No central heating
+
+Winters are mild outside but can feel cold indoors, since almost no homes have heating or insulation. An electric heater, a warm duvet and a good pair of slippers get most people through January and February. Many air conditioners also have a heating mode; check the remote.
+
+### Gas water heaters
+
+Many flats heat water with a gas heater, often on the balcony. It needs fresh air to burn safely, so **never close in the balcony or block its ventilation**, and keep a window open if the heater is indoors. Carbon monoxide poisoning from badly ventilated heaters happens every winter in Taiwan. If you feel dizzy or get a headache in the shower, turn it off, open the windows and tell your landlord.
+
+### Laundry
+
+Most flats have a washing machine but no dryer. People dry clothes on the balcony or inside with the dehumidifier running. For duvets and rainy weeks, use a **coin laundry (自助洗衣)**, found in most neighbourhoods, which have large dryers.
 
 ## Furnishing your flat
 
