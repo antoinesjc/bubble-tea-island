@@ -1,5 +1,5 @@
 // Website stats for the admin dashboard, read from Google Analytics (GA4) with the owner's Google connection.
-import { connected, gaBatch, gaRealtime, hasAnalyticsAccess } from "./google.js";
+import { connected, gaBatch, gaRealtime, gaTimeZone, hasAnalyticsAccess } from "./google.js";
 import { getSetting } from "./store.js";
 
 const rows = (rep, nDims) => (rep.rows || []).map(r => ({
@@ -44,7 +44,7 @@ export async function websiteStats(env, days, all) {
   if (!(await hasAnalyticsAccess(env))) return { ...base, state: "needs-reconnect" };
 
   const KPI = ["activeUsers", "newUsers", "sessions", "screenPageViews", "averageSessionDuration", "engagementRate"];
-  const cur = { startDate: `${days - 1}daysAgo`, endDate: "today", name: "cur" };
+  const cur = { startDate: hourly ? "today" : `${days - 1}daysAgo`, endDate: "today", name: "cur" };
   const prev = { startDate: `${2 * days - 1}daysAgo`, endDate: `${days}daysAgo`, name: "prev" };
   const d = { days: days - 1 };
 
@@ -78,8 +78,9 @@ export async function websiteStats(env, days, all) {
   }
   let botVisits = null;
   if (real) { try { const [bv] = await gaBatch(env, property, [{ dateRanges: [cur], metrics: [{ name: "sessions" }], dimensionFilter: { andGroup: { expressions: [NOT_404, BOTS] } } }]); botVisits = +(bv.rows?.[0]?.metricValues?.[0]?.value || 0); } catch {} }
-  let active = null;
+  let active = null, timeZone = "";
   try { active = await gaRealtime(env, property); } catch {}
+  try { timeZone = await gaTimeZone(env, property); } catch (e) { timeZone = "unknown: " + e.message.slice(0, 120); }
 
   // Fill missing days with zeros so the chart has one point per day
   const byDate = Object.fromEntries(rows(a[1], 1).map(r => [r.dims[0], r.vals]));
@@ -102,7 +103,7 @@ export async function websiteStats(env, days, all) {
             (SELECT COUNT(*) FROM messages WHERE date(created_at) >= ?1) AS messages`).bind(since).first();
 
   return {
-    ...base, state: "ok", active, real, botVisits, hourly,
+    ...base, state: "ok", active, real, botVisits, hourly, timeZone,
     totals: tot.cur || Object.fromEntries(KPI.map(k => [k, 0])),
     previous: tot.prev || null,
     daily,

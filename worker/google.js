@@ -128,6 +128,11 @@ export async function gaBatch(env, property, requests) {
   });
   return j.reports || [];
 }
+// The property's reporting time zone (GA decides what "today" means in this zone)
+export async function gaTimeZone(env, property) {
+  const j = await api(env, `https://analyticsadmin.googleapis.com/v1beta/properties/${property}`);
+  return j.timeZone || "";
+}
 export async function gaRealtime(env, property) {
   const j = await api(env, `https://analyticsdata.googleapis.com/v1beta/properties/${property}:runRealtimeReport`, {
     method: "POST", body: JSON.stringify({ metrics: [{ name: "activeUsers" }] }),
