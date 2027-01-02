@@ -35,7 +35,8 @@ async function batch(env, property, reqs, real) {
 
 export async function websiteStats(env, days, all) {
   const real = !all;
-  days = [7, 28, 90].includes(+days) ? +days : 28;
+  days = [1, 7, 28, 90].includes(+days) ? +days : 28;
+  const hourly = days === 1;
   const property = (await getSetting(env, "ga_property_id")) || env.GA_PROPERTY_ID || "";
   const base = { property, measurementId: env.GA_MEASUREMENT_ID || "", days };
   if (!property) return { ...base, state: "no-property" };
@@ -49,9 +50,11 @@ export async function websiteStats(env, days, all) {
 
   const [a, b] = await Promise.all([
     batch(env, property, [
-      { dateRanges: [cur, prev], metrics: KPI.map(name => ({ name })) },
-      { dateRanges: [cur], dimensions: [{ name: "date" }], metrics: [{ name: "activeUsers" }, { name: "screenPageViews" }],
-        orderBys: [{ dimension: { dimensionName: "date" } }], limit: 100 },
+      { dateRanges: [cur, prev], metrics: KPI.map(name => ({ name })),
+        // Today: compare with yesterday up to the same hour, not the whole of yesterday
+        ...(hourly ? { dimensionFilter: { filter: { fieldName: "hour", inListFilter: { values: Array.from({ length: new Date(Date.now() + 8 * 3600e3).getUTCHours() + 1 }, (_, h) => String(h).padStart(2, "0")) } } } } : {}) },
+      { dateRanges: [cur], dimensions: [{ name: hourly ? "hour" : "date" }], metrics: [{ name: "activeUsers" }, { name: "screenPageViews" }],
+        orderBys: [{ dimension: { dimensionName: hourly ? "hour" : "date" } }], limit: 100 },
       { dateRanges: [cur], dimensions: [{ name: "pagePath" }, { name: "pageTitle" }],
         metrics: [{ name: "screenPageViews" }, { name: "activeUsers" }, { name: "userEngagementDuration" }],
         orderBys: [{ metric: { metricName: "screenPageViews" }, desc: true }], limit: 15 },
@@ -81,7 +84,11 @@ export async function websiteStats(env, days, all) {
   // Fill missing days with zeros so the chart has one point per day
   const byDate = Object.fromEntries(rows(a[1], 1).map(r => [r.dims[0], r.vals]));
   const daily = [];
-  for (let i = days - 1; i >= 0; i--) {
+  if (hourly) {
+    // Today, hour by hour (Taipei time), up to the current hour
+    const nowH = Math.max(new Date(Date.now() + 8 * 3600e3).getUTCHours(), ...Object.keys(byDate).map(Number).filter(n => n < 24));
+    for (let h = 0; h <= nowH; h++) { const key = String(h).padStart(2, "0"); const v = byDate[key] || [0, 0]; daily.push({ hour: key, users: v[0], views: v[1] }); }
+  } else for (let i = days - 1; i >= 0; i--) {
     const t = new Date(Date.now() - i * 864e5);
     const key = t.toISOString().slice(0, 10).replace(/-/g, "");
     const v = byDate[key] || [0, 0];
@@ -89,13 +96,13 @@ export async function websiteStats(env, days, all) {
   }
 
   // Real form submissions from the site's own database over the same period
-  const since = new Date(Date.now() - (days - 1) * 864e5).toISOString().slice(0, 10);
+  const since = new Date(Date.now() + 8 * 3600e3 - (days - 1) * 864e5).toISOString().slice(0, 10);
   const own = await env.DB.prepare(
     `SELECT (SELECT COUNT(*) FROM bookings WHERE date(created_at) >= ?1) AS bookings,
             (SELECT COUNT(*) FROM messages WHERE date(created_at) >= ?1) AS messages`).bind(since).first();
 
   return {
-    ...base, state: "ok", active, real, botVisits,
+    ...base, state: "ok", active, real, botVisits, hourly,
     totals: tot.cur || Object.fromEntries(KPI.map(k => [k, 0])),
     previous: tot.prev || null,
     daily,
@@ -112,7 +119,7 @@ export async function websiteStats(env, days, all) {
 
 // Breakdown used to tell real visitors from automated traffic: visits and engaged visits by country, city, device and channel
 export async function trafficSegments(env, days) {
-  days = [7, 28, 90].includes(+days) ? +days : 28;
+  days = [1, 7, 28, 90].includes(+days) ? +days : 28;
   const property = (await getSetting(env, "ga_property_id")) || env.GA_PROPERTY_ID || "";
   const [r] = await gaBatch(env, property, [{
     dateRanges: [{ startDate: `${days - 1}daysAgo`, endDate: "today" }],

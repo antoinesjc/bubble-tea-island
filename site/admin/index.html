@@ -359,13 +359,14 @@ async function loadWeek(){
 }
 /* ---------- Website stats (Google Analytics) ---------- */
 const nf=n=>Math.round(n).toLocaleString("en-GB");
+const per=()=>statDays===1?"today":"last "+statDays+" days";
 const dur=s=>{s=Math.round(s||0);return s>=60?Math.floor(s/60)+"m "+String(s%60).padStart(2,"0")+"s":s+"s"};
 const pct=n=>(n*100).toFixed(n<0.1?1:0)+"%";
 function delta(cur,prev){
   if(prev==null)return"";
   if(!prev)return cur?'<small class="up">new</small>':'<small>no change</small>';
   const d=(cur-prev)/prev;if(Math.abs(d)<0.005)return'<small>same as before</small>';
-  return`<small class="${d>0?"up":"down"}">${d>0?"▲":"▼"} ${Math.abs(d*100).toFixed(0)}%<span class="vs"> vs previous ${statDays} days</span></small>`;
+  return`<small class="${d>0?"up":"down"}">${d>0?"▲":"▼"} ${Math.abs(d*100).toFixed(0)}%<span class="vs"> vs ${statDays===1?"yesterday at this time":"previous "+statDays+" days"}</span></small>`;
 }
 async function loadStats(){
   ST={loading:true};render();
@@ -374,7 +375,7 @@ async function loadStats(){
   LK=await lk;render();
 }
 function statsBar(){
-  return `<div class="stbar"><div class="seg">${[7,28,90].map(d=>`<button type="button" data-days="${d}" aria-pressed="${d===statDays}">Last ${d} days</button>`).join("")}</div>
+  return `<div class="stbar"><div class="seg">${[1,7,28,90].map(d=>`<button type="button" data-days="${d}" aria-pressed="${d===statDays}">${d===1?"Today":"Last "+d+" days"}</button>`).join("")}</div>
   <div class="seg" role="group" aria-label="Which traffic"><button type="button" data-real="1" aria-pressed="${!statAll}">Real visitors</button><button type="button" data-real="0" aria-pressed="${statAll}">All traffic</button></div>
   ${ST&&ST.active!=null?`<span class="live"><i></i>${ST.active} on the site now</span>`:""}
   ${ST&&ST.property?`<a class="ga" href="https://analytics.google.com/analytics/web/#/p${esc(ST.property)}/reports/intelligenthome" target="_blank" rel="noopener">Open Google Analytics ↗</a>`:""}</div>`;
@@ -391,9 +392,9 @@ function chart(daily){
   const line=pts.map((p,i)=>(i?"L":"M")+p[0].toFixed(1)+" "+p[1].toFixed(1)).join(" ");
   const area=line+` L${x(n-1)} ${H-P.b} L${x(0)} ${H-P.b} Z`;
   const grid=[0,1,2,3,4].map(k=>{const v=top*k/4;return`<line x1="${P.l}" x2="${W-P.r}" y1="${y(v)}" y2="${y(v)}" stroke="#efe9e2"/><text x="${P.l-8}" y="${y(v)+4}" text-anchor="end" font-size="11" fill="#999">${nf(v)}</text>`}).join("");
-  const step=Math.ceil(n/8),lab=daily.map((d,i)=>i%step===0||i===n-1?`<text x="${x(i)}" y="${H-6}" text-anchor="${i===n-1?"end":i===0?"start":"middle"}" font-size="11" fill="#999">${d.date.slice(6)}/${d.date.slice(4,6)}</text>`:"").join("");
+  const step=Math.ceil(n/8),lab=daily.map((d,i)=>i%step===0||i===n-1?`<text x="${x(i)}" y="${H-6}" text-anchor="${i===n-1?"end":i===0?"start":"middle"}" font-size="11" fill="#999">${d.hour!=null?d.hour+":00":d.date.slice(6)+"/"+d.date.slice(4,6)}</text>`:"").join("");
   const hits=daily.map((d,i)=>`<rect x="${x(i)-(W-P.l-P.r)/n/2}" y="${P.t}" width="${(W-P.l-P.r)/n}" height="${H-P.t-P.b}" fill="transparent" data-i="${i}"/>`).join("");
-  return `<div class="chart" id="chart"><svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" role="img" aria-label="Visitors per day">${grid}<path d="${area}" fill="#41754e" fill-opacity=".12"/><path d="${line}" fill="none" stroke="#41754e" stroke-width="2.5" vector-effect="non-scaling-stroke"/>${lab}${hits}</svg><div class="tip" id="tip"></div></div>`;
+  return `<div class="chart" id="chart"><svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" role="img" aria-label="${daily[0]&&daily[0].hour!=null?"Visitors per hour":"Visitors per day"}">${grid}<path d="${area}" fill="#41754e" fill-opacity=".12"/><path d="${line}" fill="none" stroke="#41754e" stroke-width="2.5" vector-effect="non-scaling-stroke"/>${lab}${hits}</svg><div class="tip" id="tip"></div></div>`;
 }
 function linkCard(){
   if(!LK)return"";
@@ -403,7 +404,7 @@ function linkCard(){
   const nm=u=>u.startsWith("/")?u:u.replace(/^https?:\/\/(www\.)?/,"");
   const max=Math.max(1,...LK.links.map(x=>x.n));
   const rows=LK.links.length?`<div class="bars">${LK.links.map(x=>`<div class="r"><span class="nm" title="${esc(x.url)}"><b>${esc(x.label||nm(x.url))}</b> <small style="color:#888">${esc(nm(x.url))}</small></span><span class="v">${nf(x.n)}</span><span class="bar"><i style="width:${(x.n/max*100).toFixed(1)}%"></i></span></div>`).join("")}</div>`:'<p class="note">No clicks yet in this period. Counting started on 1 January 2027.</p>';
-  return `<div class="card"><h3 class="t">Links page <small>bubbleteaisland.com/links, last ${statDays} days</small></h3>
+  return `<div class="card"><h3 class="t">Links page <small>bubbleteaisland.com/links, ${per()}</small></h3>
   <div class="conv"><div><b>${nf(LK.views)}</b><span>Visits ${d(LK.views,P.views)}</span></div><div><b>${nf(LK.clicks)}</b><span>Link clicks ${d(LK.clicks,P.clicks)}</span></div><div><b>${LK.views?pct(rate):"–"}</b><span>Clicks per visit</span></div><div><b>${nf(LK.signups)}</b><span>Newsletter signups ${d(LK.signups,P.signups)}</span></div></div>
   <div class="cols" style="margin-top:14px"><div><h4 style="margin:0 0 8px;font:600 14px Poppins,sans-serif">Clicks by link</h4>${rows}</div>
   <div><h4 style="margin:0 0 8px;font:600 14px Poppins,sans-serif">Where visits came from</h4>${bars(LK.sources,"name","n",n=>({linkedin:"LinkedIn",x:"X",line:"LINE"})[n]||n[0].toUpperCase()+n.slice(1))}</div></div>
@@ -421,8 +422,8 @@ function renderStats(){
   h+=statsBar();
   h+=`<div class="kpis">${k("Visitors","activeUsers",nf)}${k("New visitors","newUsers",nf)}${k("Visits","sessions",nf)}${k("Page views","screenPageViews",nf)}${k("Avg. visit length","averageSessionDuration",dur)}${k("Engaged visits","engagementRate",pct)}</div>`;
   if(ST.real&&ST.botVisits)h+=`<p class="note" style="margin:-4px 0 14px">Leaving out ${nf(ST.botVisits)} automated visits (desktop visits with no source from outside Taiwan, almost none of which stay on the page). Switch to "All traffic" to include them.</p>`;
-  h+=`<div class="card"><h3 class="t">Visitors per day <small>hover a day for details</small></h3>${chart(ST.daily)}</div>`;
-  h+=`<div class="card"><h3 class="t">Leads <small>last ${statDays} days</small></h3><div class="conv">
+  h+=`<div class="card"><h3 class="t">${ST.hourly?"Visitors per hour <small>hover an hour for details</small>":"Visitors per day <small>hover a day for details</small>"}</h3>${chart(ST.daily)}</div>`;
+  h+=`<div class="card"><h3 class="t">Leads <small>${per()}</small></h3><div class="conv">
     <div><b>${nf(ST.own.bookings)}</b><span>Consultation requests</span></div>
     <div><b>${nf(ST.own.messages)}</b><span>Contact messages</span></div>
     <div><b>${nf(ev.click||0)}</b><span>Clicks to other sites</span></div>
@@ -441,7 +442,7 @@ function renderStats(){
   </div>`;
   $("#app").innerHTML=h;
   const c=$("#chart");if(c){const tip=$("#tip");c.addEventListener("mousemove",e=>{const r=e.target.closest("[data-i]");if(!r){tip.style.display="none";return}const d=ST.daily[+r.dataset.i],b=c.getBoundingClientRect(),rb=r.getBoundingClientRect();
-    tip.innerHTML=`${new Date(d.date.slice(0,4)+"-"+d.date.slice(4,6)+"-"+d.date.slice(6)+"T12:00:00Z").toLocaleDateString("en-GB",{weekday:"short",day:"numeric",month:"short"})}: <b>${nf(d.users)}</b> visitors · ${nf(d.views)} views`;
+    tip.innerHTML=`${d.hour!=null?d.hour+":00 to "+d.hour+":59":new Date(d.date.slice(0,4)+"-"+d.date.slice(4,6)+"-"+d.date.slice(6)+"T12:00:00Z").toLocaleDateString("en-GB",{weekday:"short",day:"numeric",month:"short"})}: <b>${nf(d.users)}</b> visitors · ${nf(d.views)} views`;
     tip.style.left=(rb.left+rb.width/2-b.left)+"px";tip.style.top=(e.clientY-b.top)+"px";tip.style.display="block"});c.addEventListener("mouseleave",()=>tip.style.display="none")}
 }
 
